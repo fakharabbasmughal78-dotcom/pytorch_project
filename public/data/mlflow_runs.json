@@ -1,0 +1,1876 @@
+{
+  "experiment": "f1-tyre-degradation",
+  "experiment_id": "1",
+  "tracking_uri": "sqlite:///mlflow.db",
+  "mlflow_ui_cmd": "mlflow ui --backend-store-uri sqlite:///mlflow.db",
+  "total_runs": 34,
+  "runs": [
+    {
+      "run_id": "70c36824a164476389771b962a454d49",
+      "run_name": "final_test",
+      "status": "FINISHED",
+      "run_kind": "final_test",
+      "state": "FINISHED",
+      "is_best_trial": false,
+      "parent_run_id": null,
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/70c36824a164476389771b962a454d49/artifacts",
+      "start_time_ms": 1797876783958,
+      "end_time_ms": 1797876784204,
+      "duration_s": 0.25,
+      "params": {},
+      "metrics": {
+        "test_mae": 0.517547,
+        "test_rmse": 0.812765,
+        "test_huber_loss": 0.230888,
+        "baseline_test_mae": 0.601934,
+        "baseline_test_rmse": 0.880147,
+        "improvement_pct": 14.019329,
+        "test_rows": 11081.0,
+        "test_races": 11.0
+      },
+      "tags": {
+        "run_kind": "final_test",
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "source_best_run_id": "9292ebedb64443d993582a822337a415"
+      },
+      "artifacts": [
+        {
+          "path": "pred_vs_actual.png",
+          "size_bytes": 132556
+        },
+        {
+          "path": "residuals.png",
+          "size_bytes": 28915
+        },
+        {
+          "path": "test_results.json",
+          "size_bytes": 178721
+        }
+      ]
+    },
+    {
+      "run_id": "30b95a55de6b4755933d23012e617774",
+      "run_name": "overfit_without_regularization",
+      "status": "FINISHED",
+      "run_kind": "overfit_ablation",
+      "state": "FINISHED",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/30b95a55de6b4755933d23012e617774/artifacts",
+      "start_time_ms": 1797875477848,
+      "end_time_ms": 1797875508417,
+      "duration_s": 30.57,
+      "params": {
+        "lr": "0.0008368581353515609",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.0",
+        "weight_decay": "0.0",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "35"
+      },
+      "metrics": {
+        "train_loss": 0.278026,
+        "val_loss": 0.324912,
+        "val_mae": 0.649893,
+        "val_rmse": 0.966493,
+        "lr": 3e-06,
+        "best_val_mae": 0.606357,
+        "best_val_loss": 0.301276,
+        "best_epoch": 2.0,
+        "final_train_loss": 0.278026,
+        "final_val_loss": 0.324912,
+        "generalization_gap": 0.046887,
+        "overfitting_epoch": 3.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "overfit_ablation",
+        "variant": "without_regularization"
+      },
+      "artifacts": [
+        {
+          "path": "overfit_without_regularization_loss.png",
+          "size_bytes": 60201
+        }
+      ]
+    },
+    {
+      "run_id": "f43bccb90ae949d28e565496c220817b",
+      "run_name": "overfit_with_regularization",
+      "status": "FINISHED",
+      "run_kind": "overfit_ablation",
+      "state": "FINISHED",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/f43bccb90ae949d28e565496c220817b/artifacts",
+      "start_time_ms": 1797875448926,
+      "end_time_ms": 1797875477819,
+      "duration_s": 28.89,
+      "params": {
+        "lr": "0.0008368581353515609",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.1239351008991594",
+        "weight_decay": "5.9000912810764507e-05",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "35"
+      },
+      "metrics": {
+        "train_loss": 0.288139,
+        "val_loss": 0.316676,
+        "val_mae": 0.635143,
+        "val_rmse": 0.96012,
+        "lr": 3e-06,
+        "best_val_mae": 0.602639,
+        "best_val_loss": 0.300412,
+        "best_epoch": 2.0,
+        "final_train_loss": 0.288139,
+        "final_val_loss": 0.316676,
+        "generalization_gap": 0.028538,
+        "overfitting_epoch": 3.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "overfit_ablation",
+        "variant": "with_regularization"
+      },
+      "artifacts": [
+        {
+          "path": "overfit_with_regularization_loss.png",
+          "size_bytes": 60139
+        }
+      ]
+    },
+    {
+      "run_id": "f2c6954c0c864d419424d7fc03853cb7",
+      "run_name": "trial_029",
+      "status": "FAILED",
+      "run_kind": "optuna_trial",
+      "state": "PRUNED",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/f2c6954c0c864d419424d7fc03853cb7/artifacts",
+      "start_time_ms": 1797875437132,
+      "end_time_ms": 1797875448889,
+      "duration_s": 11.76,
+      "params": {
+        "lr": "0.00011139289724161904",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.17803922306177247",
+        "weight_decay": "1.3332889863514198e-05",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "1121"
+      },
+      "metrics": {
+        "train_loss": 0.315835,
+        "val_loss": 0.300706,
+        "val_mae": 0.597849,
+        "val_rmse": 0.954937,
+        "lr": 0.000111,
+        "best_val_mae": 0.597849,
+        "best_val_loss": 0.300706,
+        "best_epoch": 14.0,
+        "epochs_run": 14.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "29",
+        "state": "PRUNED"
+      },
+      "artifacts": [
+        {
+          "path": "trial_029_config.json",
+          "size_bytes": 490
+        },
+        {
+          "path": "trial_029_loss_curve.png",
+          "size_bytes": 59310
+        }
+      ]
+    },
+    {
+      "run_id": "f7cdf19497fd4aee8c4631c5db2bdc29",
+      "run_name": "trial_028",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/f7cdf19497fd4aee8c4631c5db2bdc29/artifacts",
+      "start_time_ms": 1797875429106,
+      "end_time_ms": 1797875437100,
+      "duration_s": 7.99,
+      "params": {
+        "lr": "0.0010119248572864818",
+        "n_layers": "2",
+        "units": "32",
+        "dropout": "0.23992642970770806",
+        "weight_decay": "0.0006761374101735494",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "2177"
+      },
+      "metrics": {
+        "train_loss": 0.285384,
+        "val_loss": 0.301798,
+        "val_mae": 0.610154,
+        "val_rmse": 0.939595,
+        "lr": 0.001012,
+        "best_val_mae": 0.601144,
+        "best_val_loss": 0.301502,
+        "best_epoch": 1.0,
+        "epochs_run": 9.0,
+        "overfitting_epoch": 2.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "28",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_028_config.json",
+          "size_bytes": 485
+        },
+        {
+          "path": "trial_028_loss_curve.png",
+          "size_bytes": 62214
+        }
+      ]
+    },
+    {
+      "run_id": "b7f0c4bd77164546baa138fcd4cfa1e7",
+      "run_name": "trial_027",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/b7f0c4bd77164546baa138fcd4cfa1e7/artifacts",
+      "start_time_ms": 1797875421602,
+      "end_time_ms": 1797875429074,
+      "duration_s": 7.47,
+      "params": {
+        "lr": "0.0025420645474845834",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.06504772796937115",
+        "weight_decay": "2.8989391255444106e-05",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "1121"
+      },
+      "metrics": {
+        "train_loss": 0.278103,
+        "val_loss": 0.308151,
+        "val_mae": 0.622317,
+        "val_rmse": 0.945162,
+        "lr": 0.001271,
+        "best_val_mae": 0.605622,
+        "best_val_loss": 0.301909,
+        "best_epoch": 1.0,
+        "epochs_run": 9.0,
+        "overfitting_epoch": 2.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "27",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_027_config.json",
+          "size_bytes": 486
+        },
+        {
+          "path": "trial_027_loss_curve.png",
+          "size_bytes": 62521
+        }
+      ]
+    },
+    {
+      "run_id": "f1ca30a5d9ed4bdeb286981aefb02233",
+      "run_name": "trial_026",
+      "status": "FAILED",
+      "run_kind": "optuna_trial",
+      "state": "PRUNED",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/f1ca30a5d9ed4bdeb286981aefb02233/artifacts",
+      "start_time_ms": 1797875412321,
+      "end_time_ms": 1797875421564,
+      "duration_s": 9.24,
+      "params": {
+        "lr": "0.0007343090601945985",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.14084768706518347",
+        "weight_decay": "0.0001504759799209961",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "1121"
+      },
+      "metrics": {
+        "train_loss": 0.290832,
+        "val_loss": 0.308471,
+        "val_mae": 0.616651,
+        "val_rmse": 0.955975,
+        "lr": 0.000367,
+        "best_val_mae": 0.601927,
+        "best_val_loss": 0.301196,
+        "best_epoch": 3.0,
+        "epochs_run": 11.0,
+        "overfitting_epoch": 5.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "26",
+        "state": "PRUNED"
+      },
+      "artifacts": [
+        {
+          "path": "trial_026_config.json",
+          "size_bytes": 484
+        },
+        {
+          "path": "trial_026_loss_curve.png",
+          "size_bytes": 62330
+        }
+      ]
+    },
+    {
+      "run_id": "9292ebedb64443d993582a822337a415",
+      "run_name": "trial_025",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": true,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/9292ebedb64443d993582a822337a415/artifacts",
+      "start_time_ms": 1797875403522,
+      "end_time_ms": 1797875529949,
+      "duration_s": 126.43,
+      "params": {
+        "lr": "0.0008368581353515609",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.1239351008991594",
+        "weight_decay": "5.9000912810764507e-05",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "1121"
+      },
+      "metrics": {
+        "train_loss": 0.291572,
+        "val_loss": 0.305877,
+        "val_mae": 0.617358,
+        "val_rmse": 0.9493,
+        "lr": 0.000418,
+        "best_val_mae": 0.592266,
+        "best_val_loss": 0.295014,
+        "best_epoch": 2.0,
+        "epochs_run": 10.0,
+        "overfitting_epoch": 3.0,
+        "baseline_train_mean": 0.107665,
+        "baseline_val_mae": 0.653642,
+        "baseline_val_rmse": 1.002354,
+        "param_count": 1121.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "25",
+        "state": "COMPLETE",
+        "is_best_trial": "true",
+        "trace_total_params": "1121"
+      },
+      "artifacts": [
+        {
+          "path": "batch_trace.json",
+          "size_bytes": 1775
+        },
+        {
+          "path": "preprocessor.joblib",
+          "size_bytes": 4103
+        },
+        {
+          "path": "requirements.txt",
+          "size_bytes": 3826
+        },
+        {
+          "path": "splits.json",
+          "size_bytes": 3043
+        },
+        {
+          "path": "trial_025_config.json",
+          "size_bytes": 486
+        },
+        {
+          "path": "trial_025_loss_curve.png",
+          "size_bytes": 58836
+        }
+      ]
+    },
+    {
+      "run_id": "70306223926d48e2bf0b414e5f595611",
+      "run_name": "trial_024",
+      "status": "FAILED",
+      "run_kind": "optuna_trial",
+      "state": "PRUNED",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/70306223926d48e2bf0b414e5f595611/artifacts",
+      "start_time_ms": 1797875392755,
+      "end_time_ms": 1797875403483,
+      "duration_s": 10.73,
+      "params": {
+        "lr": "0.00038476965453672964",
+        "n_layers": "2",
+        "units": "32",
+        "dropout": "0.3479646217458763",
+        "weight_decay": "4.387646991713885e-06",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "2177"
+      },
+      "metrics": {
+        "train_loss": 0.304587,
+        "val_loss": 0.30352,
+        "val_mae": 0.608176,
+        "val_rmse": 0.949246,
+        "lr": 0.000192,
+        "best_val_mae": 0.601721,
+        "best_val_loss": 0.30147,
+        "best_epoch": 6.0,
+        "epochs_run": 11.0,
+        "overfitting_epoch": 6.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "24",
+        "state": "PRUNED"
+      },
+      "artifacts": [
+        {
+          "path": "trial_024_config.json",
+          "size_bytes": 484
+        },
+        {
+          "path": "trial_024_loss_curve.png",
+          "size_bytes": 61670
+        }
+      ]
+    },
+    {
+      "run_id": "bd849bd5f8f04c489c06ce954e12e125",
+      "run_name": "trial_023",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/bd849bd5f8f04c489c06ce954e12e125/artifacts",
+      "start_time_ms": 1797875383985,
+      "end_time_ms": 1797875392717,
+      "duration_s": 8.73,
+      "params": {
+        "lr": "0.0011704475091407912",
+        "n_layers": "1",
+        "units": "128",
+        "dropout": "0.379357991207733",
+        "weight_decay": "3.2002895430761618e-06",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "4481"
+      },
+      "metrics": {
+        "train_loss": 0.284546,
+        "val_loss": 0.309005,
+        "val_mae": 0.619021,
+        "val_rmse": 0.953193,
+        "lr": 0.000585,
+        "best_val_mae": 0.60317,
+        "best_val_loss": 0.302326,
+        "best_epoch": 1.0,
+        "epochs_run": 9.0,
+        "overfitting_epoch": 2.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "23",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_023_config.json",
+          "size_bytes": 485
+        },
+        {
+          "path": "trial_023_loss_curve.png",
+          "size_bytes": 61371
+        }
+      ]
+    },
+    {
+      "run_id": "c927caeda921423e86508590fccbc674",
+      "run_name": "trial_022",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/c927caeda921423e86508590fccbc674/artifacts",
+      "start_time_ms": 1797875360195,
+      "end_time_ms": 1797875383951,
+      "duration_s": 23.76,
+      "params": {
+        "lr": "0.00015943848901098557",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.4846029588647128",
+        "weight_decay": "3.839362900234727e-05",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "1121"
+      },
+      "metrics": {
+        "train_loss": 0.310835,
+        "val_loss": 0.298478,
+        "val_mae": 0.598964,
+        "val_rmse": 0.948773,
+        "lr": 8e-05,
+        "best_val_mae": 0.596938,
+        "best_val_loss": 0.297885,
+        "best_epoch": 18.0,
+        "epochs_run": 26.0,
+        "overfitting_epoch": 15.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "22",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_022_config.json",
+          "size_bytes": 488
+        },
+        {
+          "path": "trial_022_loss_curve.png",
+          "size_bytes": 65550
+        }
+      ]
+    },
+    {
+      "run_id": "e337c59bfc8e431c9c72a0017eb52c9f",
+      "run_name": "trial_021",
+      "status": "FAILED",
+      "run_kind": "optuna_trial",
+      "state": "PRUNED",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/e337c59bfc8e431c9c72a0017eb52c9f/artifacts",
+      "start_time_ms": 1797875355805,
+      "end_time_ms": 1797875360159,
+      "duration_s": 4.35,
+      "params": {
+        "lr": "0.000110130805574417",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.3711440140359511",
+        "weight_decay": "4.937498697891006e-06",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "1121"
+      },
+      "metrics": {
+        "train_loss": 0.348673,
+        "val_loss": 0.318334,
+        "val_mae": 0.618824,
+        "val_rmse": 0.981962,
+        "lr": 0.00011,
+        "best_val_mae": 0.618824,
+        "best_val_loss": 0.318334,
+        "best_epoch": 5.0,
+        "epochs_run": 5.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "21",
+        "state": "PRUNED"
+      },
+      "artifacts": [
+        {
+          "path": "trial_021_config.json",
+          "size_bytes": 484
+        },
+        {
+          "path": "trial_021_loss_curve.png",
+          "size_bytes": 55394
+        }
+      ]
+    },
+    {
+      "run_id": "9355addd710441f7a36fa291d821be25",
+      "run_name": "trial_020",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/9355addd710441f7a36fa291d821be25/artifacts",
+      "start_time_ms": 1797875346577,
+      "end_time_ms": 1797875355772,
+      "duration_s": 9.2,
+      "params": {
+        "lr": "0.0006803953235121448",
+        "n_layers": "2",
+        "units": "32",
+        "dropout": "0.40367277568223725",
+        "weight_decay": "1.4035184240274186e-05",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "2177"
+      },
+      "metrics": {
+        "train_loss": 0.301585,
+        "val_loss": 0.301832,
+        "val_mae": 0.605771,
+        "val_rmse": 0.949453,
+        "lr": 0.00034,
+        "best_val_mae": 0.600999,
+        "best_val_loss": 0.300903,
+        "best_epoch": 2.0,
+        "epochs_run": 10.0,
+        "overfitting_epoch": 3.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "20",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_020_config.json",
+          "size_bytes": 487
+        },
+        {
+          "path": "trial_020_loss_curve.png",
+          "size_bytes": 60197
+        }
+      ]
+    },
+    {
+      "run_id": "b49a1a48271548d28abfe5ca21157e63",
+      "run_name": "trial_019",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/b49a1a48271548d28abfe5ca21157e63/artifacts",
+      "start_time_ms": 1797875334133,
+      "end_time_ms": 1797875346544,
+      "duration_s": 12.41,
+      "params": {
+        "lr": "0.00023470345283947298",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.46159803741500005",
+        "weight_decay": "1.7752191906154554e-05",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "1121"
+      },
+      "metrics": {
+        "train_loss": 0.309289,
+        "val_loss": 0.297512,
+        "val_mae": 0.598723,
+        "val_rmse": 0.944431,
+        "lr": 0.000117,
+        "best_val_mae": 0.595239,
+        "best_val_loss": 0.296502,
+        "best_epoch": 9.0,
+        "epochs_run": 17.0,
+        "overfitting_epoch": 8.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "19",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_019_config.json",
+          "size_bytes": 488
+        },
+        {
+          "path": "trial_019_loss_curve.png",
+          "size_bytes": 64439
+        }
+      ]
+    },
+    {
+      "run_id": "6b9c9cf7e4ba4ac88720787a817a14d6",
+      "run_name": "trial_018",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/6b9c9cf7e4ba4ac88720787a817a14d6/artifacts",
+      "start_time_ms": 1797875326129,
+      "end_time_ms": 1797875334103,
+      "duration_s": 7.97,
+      "params": {
+        "lr": "0.0006017780767507767",
+        "n_layers": "2",
+        "units": "32",
+        "dropout": "0.06874223012368764",
+        "weight_decay": "5.9341096248418605e-05",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "2177"
+      },
+      "metrics": {
+        "train_loss": 0.283679,
+        "val_loss": 0.313305,
+        "val_mae": 0.630931,
+        "val_rmse": 0.947186,
+        "lr": 0.000301,
+        "best_val_mae": 0.601514,
+        "best_val_loss": 0.30059,
+        "best_epoch": 1.0,
+        "epochs_run": 9.0,
+        "overfitting_epoch": 3.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "18",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_018_config.json",
+          "size_bytes": 486
+        },
+        {
+          "path": "trial_018_loss_curve.png",
+          "size_bytes": 63396
+        }
+      ]
+    },
+    {
+      "run_id": "11591c9756be42dfa2ddb7359e9feb5c",
+      "run_name": "trial_017",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/11591c9756be42dfa2ddb7359e9feb5c/artifacts",
+      "start_time_ms": 1797875316122,
+      "end_time_ms": 1797875326098,
+      "duration_s": 9.98,
+      "params": {
+        "lr": "0.0004167053379745991",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.18132925774976721",
+        "weight_decay": "3.902633967682864e-06",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "1121"
+      },
+      "metrics": {
+        "train_loss": 0.300747,
+        "val_loss": 0.307144,
+        "val_mae": 0.615797,
+        "val_rmse": 0.954577,
+        "lr": 0.000208,
+        "best_val_mae": 0.60237,
+        "best_val_loss": 0.301977,
+        "best_epoch": 3.0,
+        "epochs_run": 11.0,
+        "overfitting_epoch": 4.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "17",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_017_config.json",
+          "size_bytes": 486
+        },
+        {
+          "path": "trial_017_loss_curve.png",
+          "size_bytes": 60612
+        }
+      ]
+    },
+    {
+      "run_id": "8a890afdca0d49ee8f533bd3cb60c4e1",
+      "run_name": "trial_016",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/8a890afdca0d49ee8f533bd3cb60c4e1/artifacts",
+      "start_time_ms": 1797875296923,
+      "end_time_ms": 1797875316049,
+      "duration_s": 19.13,
+      "params": {
+        "lr": "0.0001903915728500628",
+        "n_layers": "2",
+        "units": "256",
+        "dropout": "0.24037154580788755",
+        "weight_decay": "1.356069190596685e-06",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "74753"
+      },
+      "metrics": {
+        "train_loss": 0.280002,
+        "val_loss": 0.308006,
+        "val_mae": 0.620517,
+        "val_rmse": 0.950993,
+        "lr": 9.5e-05,
+        "best_val_mae": 0.60173,
+        "best_val_loss": 0.299095,
+        "best_epoch": 2.0,
+        "epochs_run": 10.0,
+        "overfitting_epoch": 3.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "16",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_016_config.json",
+          "size_bytes": 486
+        },
+        {
+          "path": "trial_016_loss_curve.png",
+          "size_bytes": 58992
+        }
+      ]
+    },
+    {
+      "run_id": "9ddc9d30e4214e2492b55d77640e8646",
+      "run_name": "trial_015",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/9ddc9d30e4214e2492b55d77640e8646/artifacts",
+      "start_time_ms": 1797875287808,
+      "end_time_ms": 1797875296881,
+      "duration_s": 9.07,
+      "params": {
+        "lr": "0.002812775764526935",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.44486007853393844",
+        "weight_decay": "0.00021705703828844608",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "1121"
+      },
+      "metrics": {
+        "train_loss": 0.295434,
+        "val_loss": 0.309386,
+        "val_mae": 0.619663,
+        "val_rmse": 0.947667,
+        "lr": 0.001406,
+        "best_val_mae": 0.600787,
+        "best_val_loss": 0.301986,
+        "best_epoch": 1.0,
+        "epochs_run": 9.0,
+        "overfitting_epoch": 2.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "15",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_015_config.json",
+          "size_bytes": 484
+        },
+        {
+          "path": "trial_015_loss_curve.png",
+          "size_bytes": 67602
+        }
+      ]
+    },
+    {
+      "run_id": "9f9d5a39c61f40f491a0e32e3e4f7f80",
+      "run_name": "trial_014",
+      "status": "FAILED",
+      "run_kind": "optuna_trial",
+      "state": "PRUNED",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/9f9d5a39c61f40f491a0e32e3e4f7f80/artifacts",
+      "start_time_ms": 1797875276549,
+      "end_time_ms": 1797875287767,
+      "duration_s": 11.22,
+      "params": {
+        "lr": "0.00023327957600693808",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.013183710719230385",
+        "weight_decay": "4.4804190955419195e-05",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "1121"
+      },
+      "metrics": {
+        "train_loss": 0.29574,
+        "val_loss": 0.30567,
+        "val_mae": 0.615299,
+        "val_rmse": 0.951744,
+        "lr": 0.000117,
+        "best_val_mae": 0.60187,
+        "best_val_loss": 0.300807,
+        "best_epoch": 5.0,
+        "epochs_run": 13.0,
+        "overfitting_epoch": 8.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "14",
+        "state": "PRUNED"
+      },
+      "artifacts": [
+        {
+          "path": "trial_014_config.json",
+          "size_bytes": 487
+        },
+        {
+          "path": "trial_014_loss_curve.png",
+          "size_bytes": 63704
+        }
+      ]
+    },
+    {
+      "run_id": "15b0940845274200a36ffbc931bd1375",
+      "run_name": "trial_013",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/15b0940845274200a36ffbc931bd1375/artifacts",
+      "start_time_ms": 1797875266521,
+      "end_time_ms": 1797875276510,
+      "duration_s": 9.99,
+      "params": {
+        "lr": "0.000474555512765883",
+        "n_layers": "2",
+        "units": "32",
+        "dropout": "0.21421887760277128",
+        "weight_decay": "4.03732002763675e-05",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "2177"
+      },
+      "metrics": {
+        "train_loss": 0.295396,
+        "val_loss": 0.30491,
+        "val_mae": 0.611571,
+        "val_rmse": 0.951117,
+        "lr": 0.000237,
+        "best_val_mae": 0.6032,
+        "best_val_loss": 0.302526,
+        "best_epoch": 2.0,
+        "epochs_run": 10.0,
+        "overfitting_epoch": 4.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "13",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_013_config.json",
+          "size_bytes": 484
+        },
+        {
+          "path": "trial_013_loss_curve.png",
+          "size_bytes": 60737
+        }
+      ]
+    },
+    {
+      "run_id": "1ae3b711474c4f44aca410309a4280a2",
+      "run_name": "trial_012",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/1ae3b711474c4f44aca410309a4280a2/artifacts",
+      "start_time_ms": 1797875258327,
+      "end_time_ms": 1797875266452,
+      "duration_s": 8.12,
+      "params": {
+        "lr": "0.0016874168169164422",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.289356883853634",
+        "weight_decay": "1.5272855322944367e-05",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "1121"
+      },
+      "metrics": {
+        "train_loss": 0.29168,
+        "val_loss": 0.310014,
+        "val_mae": 0.622452,
+        "val_rmse": 0.949244,
+        "lr": 0.000844,
+        "best_val_mae": 0.601344,
+        "best_val_loss": 0.301655,
+        "best_epoch": 1.0,
+        "epochs_run": 9.0,
+        "overfitting_epoch": 3.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "12",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_012_config.json",
+          "size_bytes": 484
+        },
+        {
+          "path": "trial_012_loss_curve.png",
+          "size_bytes": 59735
+        }
+      ]
+    },
+    {
+      "run_id": "a804c5e6e6e24101a9d77005d8f34183",
+      "run_name": "trial_011",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/a804c5e6e6e24101a9d77005d8f34183/artifacts",
+      "start_time_ms": 1797875246816,
+      "end_time_ms": 1797875258289,
+      "duration_s": 11.47,
+      "params": {
+        "lr": "0.00028822228495496515",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.4708791352102358",
+        "weight_decay": "1.2994067702937356e-06",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "1121"
+      },
+      "metrics": {
+        "train_loss": 0.308816,
+        "val_loss": 0.299772,
+        "val_mae": 0.600338,
+        "val_rmse": 0.949678,
+        "lr": 0.000288,
+        "best_val_mae": 0.598621,
+        "best_val_loss": 0.300445,
+        "best_epoch": 6.0,
+        "epochs_run": 14.0,
+        "overfitting_epoch": 11.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "11",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_011_config.json",
+          "size_bytes": 487
+        },
+        {
+          "path": "trial_011_loss_curve.png",
+          "size_bytes": 62735
+        }
+      ]
+    },
+    {
+      "run_id": "e1c764e44dfd48f79c3b32f745caecbe",
+      "run_name": "trial_010",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/e1c764e44dfd48f79c3b32f745caecbe/artifacts",
+      "start_time_ms": 1797875236956,
+      "end_time_ms": 1797875246777,
+      "duration_s": 9.82,
+      "params": {
+        "lr": "0.00028843087043502587",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.37390190937677076",
+        "weight_decay": "3.7928309267393027e-06",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "1121"
+      },
+      "metrics": {
+        "train_loss": 0.306893,
+        "val_loss": 0.300775,
+        "val_mae": 0.603694,
+        "val_rmse": 0.949289,
+        "lr": 0.000144,
+        "best_val_mae": 0.595145,
+        "best_val_loss": 0.298174,
+        "best_epoch": 5.0,
+        "epochs_run": 13.0,
+        "overfitting_epoch": 7.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "10",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_010_config.json",
+          "size_bytes": 487
+        },
+        {
+          "path": "trial_010_loss_curve.png",
+          "size_bytes": 61946
+        }
+      ]
+    },
+    {
+      "run_id": "8fc0d42653214eacaa8fe3cf720c4f87",
+      "run_name": "trial_009",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/8fc0d42653214eacaa8fe3cf720c4f87/artifacts",
+      "start_time_ms": 1797875224139,
+      "end_time_ms": 1797875236911,
+      "duration_s": 12.77,
+      "params": {
+        "lr": "0.00023612399244412623",
+        "n_layers": "3",
+        "units": "128",
+        "dropout": "0.05502596226383838",
+        "weight_decay": "8.160948743089919e-06",
+        "batch_size": "256",
+        "optimizer": "AdamW",
+        "max_epochs": "60",
+        "param_count": "37505"
+      },
+      "metrics": {
+        "train_loss": 0.267817,
+        "val_loss": 0.307907,
+        "val_mae": 0.614766,
+        "val_rmse": 0.952337,
+        "lr": 0.000118,
+        "best_val_mae": 0.607606,
+        "best_val_loss": 0.301272,
+        "best_epoch": 1.0,
+        "epochs_run": 9.0,
+        "overfitting_epoch": 2.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "9",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_009_config.json",
+          "size_bytes": 486
+        },
+        {
+          "path": "trial_009_loss_curve.png",
+          "size_bytes": 62499
+        }
+      ]
+    },
+    {
+      "run_id": "ac0ae316ad64493e88009e9d6a95a04c",
+      "run_name": "trial_008",
+      "status": "FAILED",
+      "run_kind": "optuna_trial",
+      "state": "PRUNED",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/ac0ae316ad64493e88009e9d6a95a04c/artifacts",
+      "start_time_ms": 1797875212538,
+      "end_time_ms": 1797875224110,
+      "duration_s": 11.57,
+      "params": {
+        "lr": "0.006533305220227739",
+        "n_layers": "1",
+        "units": "64",
+        "dropout": "0.144875726456884",
+        "weight_decay": "4.414536876494481e-06",
+        "batch_size": "64",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "2241"
+      },
+      "metrics": {
+        "train_loss": 0.267252,
+        "val_loss": 0.337026,
+        "val_mae": 0.657952,
+        "val_rmse": 0.986747,
+        "lr": 0.006533,
+        "best_val_mae": 0.623772,
+        "best_val_loss": 0.30621,
+        "best_epoch": 3.0,
+        "epochs_run": 5.0,
+        "overfitting_epoch": 4.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "8",
+        "state": "PRUNED"
+      },
+      "artifacts": [
+        {
+          "path": "trial_008_config.json",
+          "size_bytes": 478
+        },
+        {
+          "path": "trial_008_loss_curve.png",
+          "size_bytes": 65182
+        }
+      ]
+    },
+    {
+      "run_id": "1b4b47d21ef5436994cb3dee42d90439",
+      "run_name": "trial_007",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/1b4b47d21ef5436994cb3dee42d90439/artifacts",
+      "start_time_ms": 1797875199375,
+      "end_time_ms": 1797875212474,
+      "duration_s": 13.1,
+      "params": {
+        "lr": "0.0026698666742744613",
+        "n_layers": "3",
+        "units": "64",
+        "dropout": "0.21377050917927481",
+        "weight_decay": "1.263794633808288e-06",
+        "batch_size": "256",
+        "optimizer": "AdamW",
+        "max_epochs": "60",
+        "param_count": "10561"
+      },
+      "metrics": {
+        "train_loss": 0.254044,
+        "val_loss": 0.312395,
+        "val_mae": 0.61534,
+        "val_rmse": 0.969956,
+        "lr": 0.001335,
+        "best_val_mae": 0.598953,
+        "best_val_loss": 0.298282,
+        "best_epoch": 1.0,
+        "epochs_run": 9.0,
+        "overfitting_epoch": 3.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "7",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_007_config.json",
+          "size_bytes": 485
+        },
+        {
+          "path": "trial_007_loss_curve.png",
+          "size_bytes": 68781
+        }
+      ]
+    },
+    {
+      "run_id": "d1e16981c721468aaad2e23a8187803e",
+      "run_name": "trial_006",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/d1e16981c721468aaad2e23a8187803e/artifacts",
+      "start_time_ms": 1797875184090,
+      "end_time_ms": 1797875199336,
+      "duration_s": 15.25,
+      "params": {
+        "lr": "0.0005211124595788264",
+        "n_layers": "1",
+        "units": "32",
+        "dropout": "0.1554911608578311",
+        "weight_decay": "1.99863407785289e-05",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "1121"
+      },
+      "metrics": {
+        "train_loss": 0.294146,
+        "val_loss": 0.305425,
+        "val_mae": 0.611836,
+        "val_rmse": 0.951733,
+        "lr": 0.000261,
+        "best_val_mae": 0.594859,
+        "best_val_loss": 0.29613,
+        "best_epoch": 4.0,
+        "epochs_run": 12.0,
+        "overfitting_epoch": 5.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "6",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_006_config.json",
+          "size_bytes": 483
+        },
+        {
+          "path": "trial_006_loss_curve.png",
+          "size_bytes": 63107
+        }
+      ]
+    },
+    {
+      "run_id": "7744dfdf606b4be3bbe9b055d29fbaca",
+      "run_name": "trial_005",
+      "status": "FAILED",
+      "run_kind": "optuna_trial",
+      "state": "PRUNED",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/7744dfdf606b4be3bbe9b055d29fbaca/artifacts",
+      "start_time_ms": 1797875174065,
+      "end_time_ms": 1797875184060,
+      "duration_s": 9.99,
+      "params": {
+        "lr": "0.001217284708112243",
+        "n_layers": "1",
+        "units": "128",
+        "dropout": "0.0993578407670862",
+        "weight_decay": "1.0521761868451139e-06",
+        "batch_size": "64",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "4481"
+      },
+      "metrics": {
+        "train_loss": 0.272891,
+        "val_loss": 0.322223,
+        "val_mae": 0.634618,
+        "val_rmse": 0.966106,
+        "lr": 0.001217,
+        "best_val_mae": 0.624287,
+        "best_val_loss": 0.311818,
+        "best_epoch": 2.0,
+        "epochs_run": 5.0,
+        "overfitting_epoch": 3.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "5",
+        "state": "PRUNED"
+      },
+      "artifacts": [
+        {
+          "path": "trial_005_config.json",
+          "size_bytes": 481
+        },
+        {
+          "path": "trial_005_loss_curve.png",
+          "size_bytes": 63898
+        }
+      ]
+    },
+    {
+      "run_id": "0090981a9734481ca22c104ae09c4ab0",
+      "run_name": "trial_004",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/0090981a9734481ca22c104ae09c4ab0/artifacts",
+      "start_time_ms": 1797875163667,
+      "end_time_ms": 1797875174033,
+      "duration_s": 10.37,
+      "params": {
+        "lr": "0.007568292060167619",
+        "n_layers": "3",
+        "units": "64",
+        "dropout": "0.022613644455269033",
+        "weight_decay": "2.0013420622879995e-05",
+        "batch_size": "256",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "10561"
+      },
+      "metrics": {
+        "train_loss": 0.234658,
+        "val_loss": 0.390967,
+        "val_mae": 0.702404,
+        "val_rmse": 1.199389,
+        "lr": 0.003784,
+        "best_val_mae": 0.605711,
+        "best_val_loss": 0.306389,
+        "best_epoch": 1.0,
+        "epochs_run": 9.0,
+        "overfitting_epoch": 2.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "4",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_004_config.json",
+          "size_bytes": 485
+        },
+        {
+          "path": "trial_004_loss_curve.png",
+          "size_bytes": 60932
+        }
+      ]
+    },
+    {
+      "run_id": "8e484d7cd0fb4ff69bbfed901352d341",
+      "run_name": "trial_003",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/8e484d7cd0fb4ff69bbfed901352d341/artifacts",
+      "start_time_ms": 1797875153948,
+      "end_time_ms": 1797875163635,
+      "duration_s": 9.69,
+      "params": {
+        "lr": "0.0007591104805282694",
+        "n_layers": "1",
+        "units": "128",
+        "dropout": "0.331261142176991",
+        "weight_decay": "1.7654048052495086e-05",
+        "batch_size": "128",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "4481"
+      },
+      "metrics": {
+        "train_loss": 0.285257,
+        "val_loss": 0.311653,
+        "val_mae": 0.62346,
+        "val_rmse": 0.956657,
+        "lr": 0.00038,
+        "best_val_mae": 0.601385,
+        "best_val_loss": 0.299681,
+        "best_epoch": 1.0,
+        "epochs_run": 9.0,
+        "overfitting_epoch": 2.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "3",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_003_config.json",
+          "size_bytes": 484
+        },
+        {
+          "path": "trial_003_loss_curve.png",
+          "size_bytes": 61429
+        }
+      ]
+    },
+    {
+      "run_id": "bd992d331b55438b917b69efdefcd503",
+      "run_name": "trial_002",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/bd992d331b55438b917b69efdefcd503/artifacts",
+      "start_time_ms": 1797875133312,
+      "end_time_ms": 1797875153920,
+      "duration_s": 20.61,
+      "params": {
+        "lr": "0.00025081156860452336",
+        "n_layers": "2",
+        "units": "128",
+        "dropout": "0.03252579649263976",
+        "weight_decay": "0.006245139574743076",
+        "batch_size": "64",
+        "optimizer": "AdamW",
+        "max_epochs": "60",
+        "param_count": "20993"
+      },
+      "metrics": {
+        "train_loss": 0.261091,
+        "val_loss": 0.315707,
+        "val_mae": 0.62687,
+        "val_rmse": 0.957374,
+        "lr": 0.000125,
+        "best_val_mae": 0.599267,
+        "best_val_loss": 0.294356,
+        "best_epoch": 1.0,
+        "epochs_run": 9.0,
+        "overfitting_epoch": 2.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "2",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_002_config.json",
+          "size_bytes": 483
+        },
+        {
+          "path": "trial_002_loss_curve.png",
+          "size_bytes": 67451
+        }
+      ]
+    },
+    {
+      "run_id": "768c2cb6e23f40b5b4fa9564f183147a",
+      "run_name": "trial_001",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/768c2cb6e23f40b5b4fa9564f183147a/artifacts",
+      "start_time_ms": 1797875122722,
+      "end_time_ms": 1797875133281,
+      "duration_s": 10.56,
+      "params": {
+        "lr": "0.00026587543983272726",
+        "n_layers": "1",
+        "units": "128",
+        "dropout": "0.14561457009902096",
+        "weight_decay": "0.0002801635158716264",
+        "batch_size": "256",
+        "optimizer": "AdamW",
+        "max_epochs": "60",
+        "param_count": "4481"
+      },
+      "metrics": {
+        "train_loss": 0.291426,
+        "val_loss": 0.307118,
+        "val_mae": 0.616935,
+        "val_rmse": 0.953105,
+        "lr": 0.000133,
+        "best_val_mae": 0.603183,
+        "best_val_loss": 0.300323,
+        "best_epoch": 4.0,
+        "epochs_run": 12.0,
+        "overfitting_epoch": 5.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "1",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_001_config.json",
+          "size_bytes": 487
+        },
+        {
+          "path": "trial_001_loss_curve.png",
+          "size_bytes": 60448
+        }
+      ]
+    },
+    {
+      "run_id": "af02c9789a714505bc2c11494f351c6b",
+      "run_name": "trial_000",
+      "status": "FINISHED",
+      "run_kind": "optuna_trial",
+      "state": "COMPLETE",
+      "is_best_trial": false,
+      "parent_run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/af02c9789a714505bc2c11494f351c6b/artifacts",
+      "start_time_ms": 1797875110787,
+      "end_time_ms": 1797875122692,
+      "duration_s": 11.9,
+      "params": {
+        "lr": "0.0005611516415334506",
+        "n_layers": "3",
+        "units": "32",
+        "dropout": "0.02904180608409973",
+        "weight_decay": "0.0029154431891537554",
+        "batch_size": "128",
+        "optimizer": "Adam",
+        "max_epochs": "60",
+        "param_count": "3233"
+      },
+      "metrics": {
+        "train_loss": 0.281874,
+        "val_loss": 0.299342,
+        "val_mae": 0.606296,
+        "val_rmse": 0.93935,
+        "lr": 0.000281,
+        "best_val_mae": 0.599159,
+        "best_val_loss": 0.298021,
+        "best_epoch": 1.0,
+        "epochs_run": 9.0,
+        "overfitting_epoch": 3.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "optuna_trial",
+        "trial_number": "0",
+        "state": "COMPLETE"
+      },
+      "artifacts": [
+        {
+          "path": "trial_000_config.json",
+          "size_bytes": 482
+        },
+        {
+          "path": "trial_000_loss_curve.png",
+          "size_bytes": 61817
+        }
+      ]
+    },
+    {
+      "run_id": "e0fecb538fa3467dbaa7df7ec9f28027",
+      "run_name": "optuna_study_30t",
+      "status": "FINISHED",
+      "run_kind": "study_parent",
+      "state": "FINISHED",
+      "is_best_trial": false,
+      "parent_run_id": null,
+      "artifact_uri": "file:///C:/pytorch_project/mlartifacts/e0fecb538fa3467dbaa7df7ec9f28027/artifacts",
+      "start_time_ms": 1797875110653,
+      "end_time_ms": 1797875508620,
+      "duration_s": 397.97,
+      "params": {
+        "n_trials": "30",
+        "max_epochs": "60",
+        "early_stop_patience": "8",
+        "huber_delta": "1.0",
+        "train_rows": "45246",
+        "val_rows": "9477",
+        "train_races": "49",
+        "val_races": "10",
+        "input_dim": "33"
+      },
+      "metrics": {
+        "baseline_val_mae": 0.653642,
+        "baseline_val_rmse": 1.002354,
+        "best_val_mae": 0.592266,
+        "trials_completed": 23.0,
+        "trials_pruned": 7.0
+      },
+      "tags": {
+        "model_type": "TyreMLP",
+        "dataset_version": "f1_db_dry_race_v1",
+        "git_commit": "fc782e9",
+        "seed": "42",
+        "run_kind": "study_parent",
+        "best_run_id": "9292ebedb64443d993582a822337a415"
+      },
+      "artifacts": [
+        {
+          "path": "overfit_summary.json",
+          "size_bytes": 17808
+        },
+        {
+          "path": "tuning_summary.json",
+          "size_bytes": 19612
+        }
+      ]
+    }
+  ]
+}

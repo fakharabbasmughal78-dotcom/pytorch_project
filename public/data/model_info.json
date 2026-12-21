@@ -1,0 +1,298 @@
+{
+  "meta": {
+    "splits": {
+      "group_col": "session_key",
+      "seed": 42,
+      "total_rows": 65804,
+      "train": {
+        "rows": 45246,
+        "pct_rows": 68.76,
+        "races": 49,
+        "race_keys": [
+          9480,
+          9488,
+          9496,
+          9523,
+          9531,
+          9539,
+          9566,
+          9582,
+          9590,
+          9598,
+          9617,
+          9644,
+          9655,
+          9662,
+          9693,
+          9839,
+          9850,
+          9858,
+          9869,
+          9877,
+          9888,
+          9912,
+          9928,
+          9947,
+          9955,
+          9963,
+          9971,
+          9979,
+          9987,
+          9998,
+          10006,
+          10014,
+          10033,
+          11245,
+          11280,
+          11291,
+          11299,
+          11307,
+          11326,
+          11334,
+          11361,
+          11369,
+          11377,
+          11396,
+          11404,
+          11412,
+          11420,
+          11436,
+          11731
+        ],
+        "drivers": 30,
+        "years": [
+          2024,
+          2025,
+          2026
+        ]
+      },
+      "val": {
+        "rows": 9477,
+        "pct_rows": 14.4,
+        "races": 10,
+        "race_keys": [
+          9515,
+          9558,
+          9606,
+          9625,
+          9896,
+          9904,
+          9939,
+          11234,
+          11388,
+          11428
+        ],
+        "drivers": 28,
+        "years": [
+          2024,
+          2025,
+          2026
+        ]
+      },
+      "test": {
+        "rows": 11081,
+        "pct_rows": 16.84,
+        "races": 11,
+        "race_keys": [
+          9472,
+          9507,
+          9550,
+          9574,
+          9673,
+          9920,
+          10022,
+          11253,
+          11315,
+          11342,
+          11353
+        ],
+        "drivers": 28,
+        "years": [
+          2024,
+          2025,
+          2026
+        ]
+      }
+    },
+    "baseline": {
+      "train_mean": 0.107665,
+      "val_mae": 0.653642,
+      "val_rmse": 1.002354
+    },
+    "input_dim": 33,
+    "numeric_features": [
+      "tyre_age",
+      "lap_number",
+      "track_temperature",
+      "air_temperature",
+      "humidity"
+    ],
+    "categorical_features": [
+      "compound",
+      "circuit"
+    ],
+    "feature_names": [
+      "tyre_age",
+      "lap_number",
+      "track_temperature",
+      "air_temperature",
+      "humidity",
+      "compound_HARD",
+      "compound_MEDIUM",
+      "compound_SOFT",
+      "circuit_Austin",
+      "circuit_Baku",
+      "circuit_Catalunya",
+      "circuit_Hungaroring",
+      "circuit_Imola",
+      "circuit_Interlagos",
+      "circuit_Jeddah",
+      "circuit_Kuala Lumpur",
+      "circuit_Las Vegas",
+      "circuit_Lusail",
+      "circuit_Madring",
+      "circuit_Melbourne",
+      "circuit_Mexico City",
+      "circuit_Miami",
+      "circuit_Monte Carlo",
+      "circuit_Montreal",
+      "circuit_Monza",
+      "circuit_Sakhir",
+      "circuit_Shanghai",
+      "circuit_Silverstone",
+      "circuit_Spa-Francorchamps",
+      "circuit_Spielberg",
+      "circuit_Suzuka",
+      "circuit_Yas Marina Circuit",
+      "circuit_Zandvoort"
+    ],
+    "target_col": "delta_s",
+    "group_col": "session_key"
+  },
+  "batch_trace": {
+    "batch_size": 256,
+    "input_dim": 33,
+    "total_params": 1121,
+    "n_layers": 1,
+    "units": 32,
+    "dropout": 0.1239,
+    "layers": [
+      {
+        "index": 0,
+        "layer": "Input",
+        "module_type": "Tensor",
+        "input_shape": [
+          256,
+          33
+        ],
+        "output_shape": [
+          256,
+          33
+        ],
+        "params": 0,
+        "mean": 0.0825,
+        "std": 0.3665,
+        "min": -1.7027,
+        "max": 3.2031
+      },
+      {
+        "index": 1,
+        "layer": "Linear(33 -> 32)",
+        "module_type": "Linear",
+        "input_shape": [
+          256,
+          33
+        ],
+        "output_shape": [
+          256,
+          32
+        ],
+        "params": 1088,
+        "mean": 0.0072,
+        "std": 0.2638,
+        "min": -1.2532,
+        "max": 0.8597
+      },
+      {
+        "index": 2,
+        "layer": "ReLU",
+        "module_type": "ReLU",
+        "input_shape": [
+          256,
+          32
+        ],
+        "output_shape": [
+          256,
+          32
+        ],
+        "params": 0,
+        "mean": 0.1095,
+        "std": 0.1485,
+        "min": 0.0,
+        "max": 0.8597
+      },
+      {
+        "index": 3,
+        "layer": "Dropout(p=0.124)",
+        "module_type": "Dropout",
+        "input_shape": [
+          256,
+          32
+        ],
+        "output_shape": [
+          256,
+          32
+        ],
+        "params": 0,
+        "mean": 0.1095,
+        "std": 0.1485,
+        "min": 0.0,
+        "max": 0.8597
+      },
+      {
+        "index": 4,
+        "layer": "Linear(32 -> 1)",
+        "module_type": "Linear",
+        "input_shape": [
+          256,
+          32
+        ],
+        "output_shape": [
+          256,
+          1
+        ],
+        "params": 33,
+        "mean": 0.1147,
+        "std": 0.2339,
+        "min": -0.629,
+        "max": 0.3417
+      }
+    ]
+  },
+  "huber_delta": 1.0,
+  "early_stop_patience": 8,
+  "lr_scheduler_patience": 3,
+  "lr_scheduler_factor": 0.5,
+  "predict_bounds": {
+    "tyre_age": [
+      1,
+      70
+    ],
+    "lap_number": [
+      1,
+      100
+    ],
+    "track_temperature": [
+      -5.0,
+      80.0
+    ],
+    "air_temperature": [
+      -5.0,
+      60.0
+    ],
+    "humidity": [
+      0.0,
+      100.0
+    ]
+  }
+}

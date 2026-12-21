@@ -1,0 +1,245 @@
+{
+  "project": "F1 Tyre Lab",
+  "subtitle": "PyTorch + Optuna + MLflow",
+  "dataset_version": "f1_db_dry_race_v1",
+  "seed": 42,
+  "build_stats": {
+    "db_path": "f1.db",
+    "dataset_version": "f1_db_dry_race_v1",
+    "db_laps_received": 79801,
+    "db_laps_rejected_validation": 112,
+    "validation_rules": {
+      "LAPS_LAP_DURATION_LESS_THAN": 112
+    },
+    "validated_race_laps": 79689,
+    "removed_per_rule": {
+      "LAP_NULL_DURATION": 240,
+      "LAP_PIT_OUT": 2523,
+      "LAP_PIT": 2306,
+      "LAP_SLOW": 6143,
+      "LAP_NO_STINT": 0,
+      "LAP_WET_OR_UNKNOWN_COMPOUND": 2350,
+      "LAP_RAINFALL": 323
+    },
+    "total_removed_cleaning": 13885,
+    "final_rows": 65804,
+    "races": 70,
+    "drivers": 30,
+    "driver_numbers": 32,
+    "circuits": 26,
+    "years": [
+      2024,
+      2025,
+      2026
+    ],
+    "rows_per_year": {
+      "2024": 21713,
+      "2025": 21859,
+      "2026": 22232
+    },
+    "compounds": {
+      "HARD": 30616,
+      "MEDIUM": 24339,
+      "SOFT": 10849
+    },
+    "missing_values": {
+      "track_temperature": 18,
+      "air_temperature": 18,
+      "humidity": 18
+    },
+    "delta_s": {
+      "min": -26.89,
+      "max": 19.487,
+      "mean": 0.107037,
+      "std": 1.059108,
+      "median": 0.0
+    },
+    "columns": [
+      "session_key",
+      "year",
+      "meeting_name",
+      "circuit",
+      "country",
+      "session_date_start",
+      "driver_number",
+      "driver_code",
+      "team_name",
+      "lap_number",
+      "stint_number",
+      "compound",
+      "tyre_age",
+      "lap_duration",
+      "adj_time_s",
+      "driver_median_adj_s",
+      "delta_s",
+      "track_temperature",
+      "air_temperature",
+      "humidity",
+      "rainfall"
+    ],
+    "dtypes": {
+      "session_key": "int64",
+      "year": "int64",
+      "meeting_name": "str",
+      "circuit": "str",
+      "country": "str",
+      "session_date_start": "str",
+      "driver_number": "int64",
+      "driver_code": "str",
+      "team_name": "str",
+      "lap_number": "int64",
+      "stint_number": "int64",
+      "compound": "str",
+      "tyre_age": "int64",
+      "lap_duration": "float64",
+      "adj_time_s": "float64",
+      "driver_median_adj_s": "float64",
+      "delta_s": "float64",
+      "track_temperature": "float64",
+      "air_temperature": "float64",
+      "humidity": "float64",
+      "rainfall": "int64"
+    },
+    "group_col": "session_key",
+    "target_col": "delta_s",
+    "numeric_features": [
+      "tyre_age",
+      "lap_number",
+      "track_temperature",
+      "air_temperature",
+      "humidity"
+    ],
+    "categorical_features": [
+      "compound",
+      "circuit"
+    ]
+  },
+  "splits": {
+    "group_col": "session_key",
+    "seed": 42,
+    "total_rows": 65804,
+    "train": {
+      "rows": 45246,
+      "pct_rows": 68.76,
+      "races": 49,
+      "race_keys": [
+        9480,
+        9488,
+        9496,
+        9523,
+        9531,
+        9539,
+        9566,
+        9582,
+        9590,
+        9598,
+        9617,
+        9644,
+        9655,
+        9662,
+        9693,
+        9839,
+        9850,
+        9858,
+        9869,
+        9877,
+        9888,
+        9912,
+        9928,
+        9947,
+        9955,
+        9963,
+        9971,
+        9979,
+        9987,
+        9998,
+        10006,
+        10014,
+        10033,
+        11245,
+        11280,
+        11291,
+        11299,
+        11307,
+        11326,
+        11334,
+        11361,
+        11369,
+        11377,
+        11396,
+        11404,
+        11412,
+        11420,
+        11436,
+        11731
+      ],
+      "drivers": 30,
+      "years": [
+        2024,
+        2025,
+        2026
+      ]
+    },
+    "val": {
+      "rows": 9477,
+      "pct_rows": 14.4,
+      "races": 10,
+      "race_keys": [
+        9515,
+        9558,
+        9606,
+        9625,
+        9896,
+        9904,
+        9939,
+        11234,
+        11388,
+        11428
+      ],
+      "drivers": 28,
+      "years": [
+        2024,
+        2025,
+        2026
+      ]
+    },
+    "test": {
+      "rows": 11081,
+      "pct_rows": 16.84,
+      "races": 11,
+      "race_keys": [
+        9472,
+        9507,
+        9550,
+        9574,
+        9673,
+        9920,
+        10022,
+        11253,
+        11315,
+        11342,
+        11353
+      ],
+      "drivers": 28,
+      "years": [
+        2024,
+        2025,
+        2026
+      ]
+    }
+  },
+  "baseline": {
+    "train_mean": 0.107665,
+    "val_mae": 0.653642,
+    "val_rmse": 1.002354
+  },
+  "best_run_id": "9292ebedb64443d993582a822337a415",
+  "best_trial_number": 25,
+  "best_val_mae": 0.592266,
+  "best_epoch": 2,
+  "overfitting_epoch": 3,
+  "test_mae": 0.517547,
+  "baseline_test_mae": 0.601934,
+  "improvement_pct": 14.019,
+  "mlflow_ui_cmd": "mlflow ui --backend-store-uri sqlite:///mlflow.db"
+}

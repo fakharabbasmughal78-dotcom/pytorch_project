@@ -1,0 +1,185 @@
+{
+  "questions": [
+    {
+      "id": 1,
+      "question": "Trace one real batch through the network (exact tensor shapes after every layer).",
+      "answer": "Batch size 256, 1,121 trainable params. Shapes: Input (256, 33) -> Linear(33 -> 32) (256, 32) -> ReLU (256, 32) -> Dropout(p=0.124) (256, 32) -> Linear(32 -> 1) (256, 1).",
+      "evidence": [
+        {
+          "index": 0,
+          "layer": "Input",
+          "module_type": "Tensor",
+          "input_shape": [
+            256,
+            33
+          ],
+          "output_shape": [
+            256,
+            33
+          ],
+          "params": 0,
+          "mean": 0.0825,
+          "std": 0.3665,
+          "min": -1.7027,
+          "max": 3.2031
+        },
+        {
+          "index": 1,
+          "layer": "Linear(33 -> 32)",
+          "module_type": "Linear",
+          "input_shape": [
+            256,
+            33
+          ],
+          "output_shape": [
+            256,
+            32
+          ],
+          "params": 1088,
+          "mean": 0.0072,
+          "std": 0.2638,
+          "min": -1.2532,
+          "max": 0.8597
+        },
+        {
+          "index": 2,
+          "layer": "ReLU",
+          "module_type": "ReLU",
+          "input_shape": [
+            256,
+            32
+          ],
+          "output_shape": [
+            256,
+            32
+          ],
+          "params": 0,
+          "mean": 0.1095,
+          "std": 0.1485,
+          "min": 0.0,
+          "max": 0.8597
+        },
+        {
+          "index": 3,
+          "layer": "Dropout(p=0.124)",
+          "module_type": "Dropout",
+          "input_shape": [
+            256,
+            32
+          ],
+          "output_shape": [
+            256,
+            32
+          ],
+          "params": 0,
+          "mean": 0.1095,
+          "std": 0.1485,
+          "min": 0.0,
+          "max": 0.8597
+        },
+        {
+          "index": 4,
+          "layer": "Linear(32 -> 1)",
+          "module_type": "Linear",
+          "input_shape": [
+            256,
+            32
+          ],
+          "output_shape": [
+            256,
+            1
+          ],
+          "params": 33,
+          "mean": 0.1147,
+          "std": 0.2339,
+          "min": -0.629,
+          "max": 0.3417
+        }
+      ],
+      "ref_id": "batch_trace"
+    },
+    {
+      "id": 2,
+      "question": "Why does the training loop call optimizer.zero_grad() every batch?",
+      "answer": "PyTorch accumulates gradients inside each parameter's .grad tensor by default. Without zero_grad(), gradients from earlier mini-batches add onto the current batch, corrupting the update direction. In src/train.py, train_one_epoch() explicitly executes zero_grad -> forward -> loss -> backward -> step every mini-batch using HuberLoss(delta=1.0).",
+      "evidence": [
+        "1. optimizer.zero_grad()",
+        "2. preds = model(xb)",
+        "3. loss = loss_fn(preds, yb)",
+        "4. loss.backward()",
+        "5. optimizer.step()"
+      ],
+      "ref_id": "train_loop"
+    },
+    {
+      "id": 3,
+      "question": "Why do validation and testing use model.eval() and torch.no_grad()?",
+      "answer": "model.eval() disables Dropout (tuned p=0.1239) so every lap receives deterministic predictions using the full network. torch.no_grad() turns off autograd graph recording to cut memory use and speed up CPU scoring. Afterwards, evaluate_loader() restores model.train() so dropout is active again on the next training epoch.",
+      "evidence": [
+        "Best dropout rate: 0.1239",
+        "Val rows scored each epoch: 9,477"
+      ],
+      "ref_id": "val_eval"
+    },
+    {
+      "id": 4,
+      "question": "Which hyperparameters were tuned, over what ranges, and how many trials ran vs pruned?",
+      "answer": "Optuna (TPESampler seed=42 + MedianPruner) ran 30 trials: 23 completed and 7 pruned. Ranges: lr: [0.0001, 0.01] (loguniform); n_layers: [1, 3] (int); units: [32, 64, 128, 256]; dropout: [0.0, 0.5] (float); weight_decay: [1e-06, 0.01] (loguniform); batch_size: [64, 128, 256]; optimizer: ['Adam', 'AdamW']. Winning config (trial 25): {\"lr\": 0.0008368581353515609, \"n_layers\": 1, \"units\": 32, \"dropout\": 0.1239351008991594, \"weight_decay\": 5.9000912810764507e-05, \"batch_size\": 256, \"optimizer\": \"Adam\"}.",
+      "evidence": [
+        "lr = 0.0008368581353515609",
+        "n_layers = 1",
+        "units = 32",
+        "dropout = 0.1239351008991594",
+        "weight_decay = 5.9000912810764507e-05",
+        "batch_size = 256",
+        "optimizer = Adam"
+      ],
+      "ref_id": "optuna_study"
+    },
+    {
+      "id": 5,
+      "question": "Which MLflow run is the best, and how does it compare with the baseline?",
+      "answer": "Best run ID: 9292ebedb64443d993582a822337a415 (trial 25). Best val MAE = 0.5923 s vs baseline val MAE = 0.6536 s. Single-use final_test run (70c36824a164476389771b962a454d49) scored test MAE = 0.5175 s vs baseline test MAE = 0.6019 s (14.02% improvement).",
+      "evidence": [
+        "Parent study run: e0fecb538fa3467dbaa7df7ec9f28027",
+        "Best trial run: 9292ebedb64443d993582a822337a415",
+        "Final test run: 70c36824a164476389771b962a454d49"
+      ],
+      "ref_id": "mlflow_tracking"
+    },
+    {
+      "id": 6,
+      "question": "What artifacts were logged for the best run and where are they stored?",
+      "answer": "Tracking metadata lives in sqlite:///mlflow.db under experiment 'f1-tyre-degradation'. Binary artifacts live at file:///C:/pytorch_project/mlartifacts/9292ebedb64443d993582a822337a415/artifacts and include 6 files.",
+      "evidence": [
+        "batch_trace.json",
+        "preprocessor.joblib",
+        "requirements.txt",
+        "splits.json",
+        "trial_025_config.json",
+        "trial_025_loss_curve.png"
+      ],
+      "ref_id": "mlflow_model_bundle"
+    },
+    {
+      "id": 7,
+      "question": "How do you load the best model and predict a single lap (with input validation)?",
+      "answer": "src/predict.py calls mlflow.pytorch.load_model('runs:/9292ebedb64443d993582a822337a415/model') and downloads preprocessor.joblib from the exact same run via mlflow.artifacts.download_artifacts(). validate_lap_input() checks required fields, finite numbers, integer lap/age, dry compounds, and physical bounds before scoring; the API returns HTTP 422 on invalid input or 404 if no model exists.",
+      "evidence": [
+        "python -m src.predict --example",
+        "POST /api/predict (200 OK | 404 no model | 422 invalid input)"
+      ],
+      "ref_id": "predict_form"
+    },
+    {
+      "id": 8,
+      "question": "When did overfitting appear, and what did the regularisation ablation show?",
+      "answer": "For the winning trial, best epoch was 2 and the first overfitting signal (val loss rising while train loss fell) occurred at epoch 3. In the 35-epoch ablation: WITH regularisation (dropout=0.123935, wd=5.9e-05) achieved val MAE=0.602639 s and gap=0.028538 (overfit ep 3); WITHOUT regularisation (0, 0) achieved val MAE=0.606357 s and gap=0.046887 (overfit ep 3).",
+      "evidence": [
+        "With reg: best_val_mae=0.602639, gap=0.028538",
+        "No reg:   best_val_mae=0.606357, gap=0.046887"
+      ],
+      "ref_id": "overfit_ablation"
+    }
+  ]
+}

@@ -578,18 +578,18 @@
       "name": "load_bundle",
       "kind": "function",
       "start_line": 96,
-      "end_line": 106,
+      "end_line": 109,
       "signature": "load_bundle(run_id)",
       "docstring": "Load PyTorch model and preprocessor.joblib directly from MLflow artifacts.",
-      "snippet": "def load_bundle(run_id: str) -> tuple[torch.nn.Module, Any]:\n    \"\"\"Load PyTorch model and preprocessor.joblib directly from MLflow artifacts.\"\"\"\n    setup_mlflow()\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    model.eval()\n    prep_local = mlflow.artifacts.download_artifacts(\n        run_id=run_id,\n        artifact_path=\"preprocessor.joblib\",\n    )\n    preprocessor = joblib.load(prep_local)\n    return model, preprocessor"
+      "snippet": "def load_bundle(run_id: str) -> tuple[torch.nn.Module, Any]:\n    \"\"\"Load PyTorch model and preprocessor.joblib directly from MLflow artifacts.\"\"\"\n    setup_mlflow()\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    try:\n        model.eval()\n    except NotImplementedError:\n        pass\n    prep_local = mlflow.artifacts.download_artifacts(\n        run_id=run_id,\n        artifact_path=\"preprocessor.joblib\",\n    )\n    preprocessor = joblib.load(prep_local)\n    return model, preprocessor"
     },
     "src/predict.py:predict_one": {
       "file": "src/predict.py",
       "abs_path": "C:/pytorch_project/src/predict.py",
       "name": "predict_one",
       "kind": "function",
-      "start_line": 109,
-      "end_line": 128,
+      "start_line": 112,
+      "end_line": 131,
       "signature": "predict_one(payload, run_id=None)",
       "docstring": "Validate input, load best MLflow model bundle, and predict delta_s.",
       "snippet": "def predict_one(payload: dict[str, Any], run_id: str | None = None) -> dict[str, Any]:\n    \"\"\"Validate input, load best MLflow model bundle, and predict delta_s.\"\"\"\n    cleaned = validate_lap_input(payload)\n    target_run_id = run_id or find_best_model_run()\n    if target_run_id is None:\n        raise FileNotFoundError(\"No trained MLflow model found. Run `python -m src.tune` first.\")\n\n    model, preprocessor = load_bundle(target_run_id)\n    row_df = pd.DataFrame([cleaned], columns=config.FEATURE_COLS)\n    X = preprocessor.transform(row_df).astype(\"float32\")\n\n    with torch.no_grad():\n        pred = float(model(torch.tensor(X, dtype=torch.float32)).item())\n\n    return {"
@@ -599,8 +599,8 @@
       "abs_path": "C:/pytorch_project/src/predict.py",
       "name": "main",
       "kind": "function",
-      "start_line": 131,
-      "end_line": 161,
+      "start_line": 134,
+      "end_line": 164,
       "signature": "main()",
       "docstring": "",
       "snippet": "def main() -> None:\n    parser = argparse.ArgumentParser(description=\"Predict delta_s for one F1 lap from MLflow model.\")\n    parser.add_argument(\"--json\", type=str, default=None, help=\"JSON string describing one lap.\")\n    parser.add_argument(\"--example\", action=\"store_true\", help=\"Run prediction on a valid example lap.\")\n    parser.add_argument(\"--run-id\", type=str, default=None, help=\"Optional MLflow run ID.\")\n    parser.add_argument(\"--tyre-age\", type=int, default=None)\n    parser.add_argument(\"--lap-number\", type=int, default=None)\n    parser.add_argument(\"--track-temperature\", type=float, default=None)\n    parser.add_argument(\"--air-temperature\", type=float, default=None)\n    parser.add_argument(\"--humidity\", type=float, default=None)\n    parser.add_argument(\"--compound\", type=str, default=None)\n    parser.add_argument(\"--circuit\", type=str, default=None)\n    args = parser.parse_args()\n\n    if args.example:"
@@ -677,18 +677,18 @@
       "name": "evaluate_loader",
       "kind": "function",
       "start_line": 88,
-      "end_line": 127,
+      "end_line": 133,
       "signature": "evaluate_loader(model, loader, loss_fn)",
       "docstring": "Evaluate a DataLoader with model.eval() and torch.no_grad(), then restore train mode.",
-      "snippet": "def evaluate_loader(\n    model: nn.Module,\n    loader: DataLoader,\n    loss_fn: nn.Module,\n) -> dict:\n    \"\"\"Evaluate a DataLoader with model.eval() and torch.no_grad(), then restore train mode.\"\"\"\n    was_training = model.training\n    # Switch to eval mode so dropout is disabled during scoring.\n    model.eval()\n\n    total_loss = 0.0\n    total_samples = 0\n    preds_all: list[np.ndarray] = []\n    targets_all: list[np.ndarray] = []\n"
+      "snippet": "def evaluate_loader(\n    model: nn.Module,\n    loader: DataLoader,\n    loss_fn: nn.Module,\n) -> dict:\n    \"\"\"Evaluate a DataLoader with model.eval() and torch.no_grad(), then restore train mode.\"\"\"\n    was_training = getattr(model, \"training\", False)\n    # Switch to eval mode so dropout is disabled during scoring.\n    try:\n        model.eval()\n    except NotImplementedError:\n        pass\n\n    total_loss = 0.0\n    total_samples = 0"
     },
     "src/train.py:find_overfitting_epoch": {
       "file": "src/train.py",
       "abs_path": "C:/pytorch_project/src/train.py",
       "name": "find_overfitting_epoch",
       "kind": "function",
-      "start_line": 130,
-      "end_line": 138,
+      "start_line": 136,
+      "end_line": 144,
       "signature": "find_overfitting_epoch(history)",
       "docstring": "Find the first epoch where validation loss rises while training loss falls.\nReturns the 1-based epoch number, or None if never observed.",
       "snippet": "def find_overfitting_epoch(history: list[dict]) -> int | None:\n    \"\"\"\n    Find the first epoch where validation loss rises while training loss falls.\n    Returns the 1-based epoch number, or None if never observed.\n    \"\"\"\n    for prev, curr in zip(history, history[1:]):\n        if curr[\"train_loss\"] < prev[\"train_loss\"] and curr[\"val_loss\"] > prev[\"val_loss\"]:\n            return int(curr[\"epoch\"])\n    return None"
@@ -698,8 +698,8 @@
       "abs_path": "C:/pytorch_project/src/train.py",
       "name": "fit_model",
       "kind": "function",
-      "start_line": 141,
-      "end_line": 219,
+      "start_line": 147,
+      "end_line": 225,
       "signature": "fit_model(model, train_loader, val_loader, optimizer, loss_fn=None, max_epochs=config.MAX_EPOCHS, patience=config.EARLY_STOP_PATIENCE, lr_patience=config.LR_SCHEDULER_PATIENCE, lr_factor=config.LR_SCHEDULER_FACTOR, epoch_callback=None)",
       "docstring": "Train model with ReduceLROnPlateau and early stopping on val_mae,\nrestoring the best weights at the end.",
       "snippet": "def fit_model(\n    model: nn.Module,\n    train_loader: DataLoader,\n    val_loader: DataLoader,\n    optimizer: torch.optim.Optimizer,\n    loss_fn: nn.Module | None = None,\n    max_epochs: int = config.MAX_EPOCHS,\n    patience: int = config.EARLY_STOP_PATIENCE,\n    lr_patience: int = config.LR_SCHEDULER_PATIENCE,\n    lr_factor: float = config.LR_SCHEDULER_FACTOR,\n    epoch_callback: Callable[[int, dict], bool | None] | None = None,\n) -> dict:\n    \"\"\"\n    Train model with ReduceLROnPlateau and early stopping on val_mae,\n    restoring the best weights at the end."
@@ -709,8 +709,8 @@
       "abs_path": "C:/pytorch_project/src/train.py",
       "name": "plot_loss_curve",
       "kind": "function",
-      "start_line": 222,
-      "end_line": 257,
+      "start_line": 228,
+      "end_line": 263,
       "signature": "plot_loss_curve(history, best_epoch, overfit_epoch, save_path, title='Training vs Validation Huber Loss')",
       "docstring": "Save a clean dark-themed loss curve PNG marking best epoch and overfitting epoch.",
       "snippet": "def plot_loss_curve(\n    history: list[dict],\n    best_epoch: int,\n    overfit_epoch: int | None,\n    save_path: Path,\n    title: str = \"Training vs Validation Huber Loss\",\n) -> Path:\n    \"\"\"Save a clean dark-themed loss curve PNG marking best epoch and overfitting epoch.\"\"\"\n    epochs = [h[\"epoch\"] for h in history]\n    train_l = [h[\"train_loss\"] for h in history]\n    val_l = [h[\"val_loss\"] for h in history]\n\n    fig, ax = plt.subplots(figsize=(7.5, 4.2), facecolor=\"#171a21\")\n    ax.set_facecolor(\"#171a21\")\n    ax.plot(epochs, train_l, color=\"#56B4E9\", linewidth=2, label=\"Train loss\")"
@@ -732,18 +732,18 @@
       "name": "setup_mlflow",
       "kind": "function",
       "start_line": 43,
-      "end_line": 52,
+      "end_line": 56,
       "signature": "setup_mlflow()",
-      "docstring": "Configure MLflow SQLite tracking URI and return the experiment ID.",
-      "snippet": "def setup_mlflow() -> str:\n    \"\"\"Configure MLflow SQLite tracking URI and return the experiment ID.\"\"\"\n    mlflow.set_tracking_uri(config.MLFLOW_TRACKING_URI)\n    exp = mlflow.get_experiment_by_name(config.MLFLOW_EXPERIMENT)\n    if exp is None:\n        return mlflow.create_experiment(\n            name=config.MLFLOW_EXPERIMENT,\n            artifact_location=config.MLFLOW_ARTIFACT_DIR.as_uri(),\n        )\n    return exp.experiment_id"
+      "docstring": "Configure MLflow SQLite tracking URI, activate experiment, and return experiment ID.",
+      "snippet": "def setup_mlflow() -> str:\n    \"\"\"Configure MLflow SQLite tracking URI, activate experiment, and return experiment ID.\"\"\"\n    mlflow.set_tracking_uri(config.MLFLOW_TRACKING_URI)\n    exp = mlflow.get_experiment_by_name(config.MLFLOW_EXPERIMENT)\n    if exp is None:\n        exp_id = mlflow.create_experiment(\n            name=config.MLFLOW_EXPERIMENT,\n            artifact_location=config.MLFLOW_ARTIFACT_DIR.as_uri(),\n        )\n    else:\n        exp_id = exp.experiment_id\n    # Activate experiment globally so nested child runs inherit it (MLflow 3.x).\n    mlflow.set_experiment(config.MLFLOW_EXPERIMENT)\n    return exp_id"
     },
     "src/tune.py:suggest_hyperparams": {
       "file": "src/tune.py",
       "abs_path": "C:/pytorch_project/src/tune.py",
       "name": "suggest_hyperparams",
       "kind": "function",
-      "start_line": 55,
-      "end_line": 68,
+      "start_line": 59,
+      "end_line": 72,
       "signature": "suggest_hyperparams(trial)",
       "docstring": "Sample one hyperparameter configuration from config.SEARCH_SPACE.",
       "snippet": "def suggest_hyperparams(trial: optuna.Trial) -> dict:\n    \"\"\"Sample one hyperparameter configuration from config.SEARCH_SPACE.\"\"\"\n    sp = config.SEARCH_SPACE\n    return {\n        \"lr\": float(trial.suggest_float(\"lr\", sp[\"lr\"][\"low\"], sp[\"lr\"][\"high\"], log=True)),\n        \"n_layers\": int(trial.suggest_int(\"n_layers\", sp[\"n_layers\"][\"low\"], sp[\"n_layers\"][\"high\"])),\n        \"units\": int(trial.suggest_categorical(\"units\", sp[\"units\"][\"choices\"])),\n        \"dropout\": float(trial.suggest_float(\"dropout\", sp[\"dropout\"][\"low\"], sp[\"dropout\"][\"high\"])),\n        \"weight_decay\": float(\n            trial.suggest_float(\"weight_decay\", sp[\"weight_decay\"][\"low\"], sp[\"weight_decay\"][\"high\"], log=True)\n        ),\n        \"batch_size\": int(trial.suggest_categorical(\"batch_size\", sp[\"batch_size\"][\"choices\"])),\n        \"optimizer\": str(trial.suggest_categorical(\"optimizer\", sp[\"optimizer\"][\"choices\"])),\n    }"
@@ -753,8 +753,8 @@
       "abs_path": "C:/pytorch_project/src/tune.py",
       "name": "_compute_importances",
       "kind": "function",
-      "start_line": 71,
-      "end_line": 80,
+      "start_line": 75,
+      "end_line": 84,
       "signature": "_compute_importances(study)",
       "docstring": "Compute Optuna parameter importances safely (needs >= 2 completed trials).",
       "snippet": "def _compute_importances(study: optuna.Study) -> dict[str, float]:\n    \"\"\"Compute Optuna parameter importances safely (needs >= 2 completed trials).\"\"\"\n    completed = [t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE]\n    if len(completed) < 2:\n        return {}\n    try:\n        imp = optuna.importance.get_param_importances(study)\n        return {k: round(float(v), 6) for k, v in imp.items()}\n    except Exception:\n        return {}"
@@ -764,8 +764,8 @@
       "abs_path": "C:/pytorch_project/src/tune.py",
       "name": "_run_overfit_ablation",
       "kind": "function",
-      "start_line": 83,
-      "end_line": 184,
+      "start_line": 87,
+      "end_line": 188,
       "signature": "_run_overfit_ablation(best_params, arrays, input_dim, parent_run_id, common_tags, overfit_epochs=config.OVERFIT_RUN_EPOCHS)",
       "docstring": "Run best config WITH regularisation vs WITHOUT regularisation (dropout=0, weight_decay=0)\nas two nested MLflow runs to quantify the overfitting effect.",
       "snippet": "def _run_overfit_ablation(\n    best_params: dict,\n    arrays: dict,\n    input_dim: int,\n    parent_run_id: str,\n    common_tags: dict[str, str],\n    overfit_epochs: int = config.OVERFIT_RUN_EPOCHS,\n) -> dict:\n    \"\"\"\n    Run best config WITH regularisation vs WITHOUT regularisation (dropout=0, weight_decay=0)\n    as two nested MLflow runs to quantify the overfitting effect.\n    \"\"\"\n    results = {}\n    variants = [\n        (\"with_regularization\", float(best_params[\"dropout\"]), float(best_params[\"weight_decay\"])),"
@@ -775,8 +775,8 @@
       "abs_path": "C:/pytorch_project/src/tune.py",
       "name": "_log_best_model_bundle",
       "kind": "function",
-      "start_line": 187,
-      "end_line": 235,
+      "start_line": 191,
+      "end_line": 239,
       "signature": "_log_best_model_bundle(best_run_id, best_params, best_state, arrays, meta, common_tags)",
       "docstring": "Log the PyTorch model (signature + input_example), preprocessor, trace, and requirements into the best trial run.",
       "snippet": "def _log_best_model_bundle(\n    best_run_id: str,\n    best_params: dict,\n    best_state: dict,\n    arrays: dict,\n    meta: dict,\n    common_tags: dict[str, str],\n) -> None:\n    \"\"\"Log the PyTorch model (signature + input_example), preprocessor, trace, and requirements into the best trial run.\"\"\"\n    input_dim = meta[\"input_dim\"]\n    best_model = TyreMLP(\n        input_dim=input_dim,\n        n_layers=best_params[\"n_layers\"],\n        units=best_params[\"units\"],\n        dropout=best_params[\"dropout\"],"
@@ -786,8 +786,8 @@
       "abs_path": "C:/pytorch_project/src/tune.py",
       "name": "run_tuning",
       "kind": "function",
-      "start_line": 238,
-      "end_line": 462,
+      "start_line": 242,
+      "end_line": 466,
       "signature": "run_tuning(n_trials=config.DEFAULT_TRIALS, max_epochs=config.MAX_EPOCHS)",
       "docstring": "Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.",
       "snippet": "def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.MAX_EPOCHS) -> dict:\n    \"\"\"Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.\"\"\"\n    seed_everything(config.SEED)\n    config.OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=True)\n    input_dim = meta[\"input_dim\"]\n\n    exp_id = setup_mlflow()\n    git_commit = get_git_commit()\n    common_tags = {\n        \"model_type\": \"TyreMLP\",\n        \"dataset_version\": config.DATASET_VERSION,\n        \"git_commit\": git_commit,\n        \"seed\": str(config.SEED),\n    }"
@@ -797,8 +797,8 @@
       "abs_path": "C:/pytorch_project/src/tune.py",
       "name": "main",
       "kind": "function",
-      "start_line": 465,
-      "end_line": 470,
+      "start_line": 469,
+      "end_line": 474,
       "signature": "main()",
       "docstring": "",
       "snippet": "def main() -> None:\n    parser = argparse.ArgumentParser(description=\"Tune F1 Tyre Degradation MLP with Optuna + MLflow.\")\n    parser.add_argument(\"--trials\", type=int, default=config.DEFAULT_TRIALS, help=\"Number of Optuna trials.\")\n    parser.add_argument(\"--max-epochs\", type=int, default=config.MAX_EPOCHS, help=\"Max epochs per trial.\")\n    args = parser.parse_args()\n    run_tuning(n_trials=args.trials, max_epochs=args.max_epochs)"
@@ -1186,10 +1186,10 @@
         "name": "evaluate_loader",
         "kind": "function",
         "start_line": 88,
-        "end_line": 127,
+        "end_line": 133,
         "signature": "evaluate_loader(model, loader, loss_fn)",
         "docstring": "Evaluate a DataLoader with model.eval() and torch.no_grad(), then restore train mode.",
-        "snippet": "def evaluate_loader(\n    model: nn.Module,\n    loader: DataLoader,\n    loss_fn: nn.Module,\n) -> dict:\n    \"\"\"Evaluate a DataLoader with model.eval() and torch.no_grad(), then restore train mode.\"\"\"\n    was_training = model.training\n    # Switch to eval mode so dropout is disabled during scoring.\n    model.eval()\n\n    total_loss = 0.0\n    total_samples = 0\n    preds_all: list[np.ndarray] = []\n    targets_all: list[np.ndarray] = []\n"
+        "snippet": "def evaluate_loader(\n    model: nn.Module,\n    loader: DataLoader,\n    loss_fn: nn.Module,\n) -> dict:\n    \"\"\"Evaluate a DataLoader with model.eval() and torch.no_grad(), then restore train mode.\"\"\"\n    was_training = getattr(model, \"training\", False)\n    # Switch to eval mode so dropout is disabled during scoring.\n    try:\n        model.eval()\n    except NotImplementedError:\n        pass\n\n    total_loss = 0.0\n    total_samples = 0"
       }
     },
     "early_stopping": {
@@ -1209,8 +1209,8 @@
         "abs_path": "C:/pytorch_project/src/train.py",
         "name": "fit_model",
         "kind": "function",
-        "start_line": 141,
-        "end_line": 219,
+        "start_line": 147,
+        "end_line": 225,
         "signature": "fit_model(model, train_loader, val_loader, optimizer, loss_fn=None, max_epochs=config.MAX_EPOCHS, patience=config.EARLY_STOP_PATIENCE, lr_patience=config.LR_SCHEDULER_PATIENCE, lr_factor=config.LR_SCHEDULER_FACTOR, epoch_callback=None)",
         "docstring": "Train model with ReduceLROnPlateau and early stopping on val_mae,\nrestoring the best weights at the end.",
         "snippet": "def fit_model(\n    model: nn.Module,\n    train_loader: DataLoader,\n    val_loader: DataLoader,\n    optimizer: torch.optim.Optimizer,\n    loss_fn: nn.Module | None = None,\n    max_epochs: int = config.MAX_EPOCHS,\n    patience: int = config.EARLY_STOP_PATIENCE,\n    lr_patience: int = config.LR_SCHEDULER_PATIENCE,\n    lr_factor: float = config.LR_SCHEDULER_FACTOR,\n    epoch_callback: Callable[[int, dict], bool | None] | None = None,\n) -> dict:\n    \"\"\"\n    Train model with ReduceLROnPlateau and early stopping on val_mae,\n    restoring the best weights at the end."
@@ -1234,8 +1234,8 @@
         "abs_path": "C:/pytorch_project/src/train.py",
         "name": "find_overfitting_epoch",
         "kind": "function",
-        "start_line": 130,
-        "end_line": 138,
+        "start_line": 136,
+        "end_line": 144,
         "signature": "find_overfitting_epoch(history)",
         "docstring": "Find the first epoch where validation loss rises while training loss falls.\nReturns the 1-based epoch number, or None if never observed.",
         "snippet": "def find_overfitting_epoch(history: list[dict]) -> int | None:\n    \"\"\"\n    Find the first epoch where validation loss rises while training loss falls.\n    Returns the 1-based epoch number, or None if never observed.\n    \"\"\"\n    for prev, curr in zip(history, history[1:]):\n        if curr[\"train_loss\"] < prev[\"train_loss\"] and curr[\"val_loss\"] > prev[\"val_loss\"]:\n            return int(curr[\"epoch\"])\n    return None"
@@ -1258,8 +1258,8 @@
         "abs_path": "C:/pytorch_project/src/train.py",
         "name": "plot_loss_curve",
         "kind": "function",
-        "start_line": 222,
-        "end_line": 257,
+        "start_line": 228,
+        "end_line": 263,
         "signature": "plot_loss_curve(history, best_epoch, overfit_epoch, save_path, title='Training vs Validation Huber Loss')",
         "docstring": "Save a clean dark-themed loss curve PNG marking best epoch and overfitting epoch.",
         "snippet": "def plot_loss_curve(\n    history: list[dict],\n    best_epoch: int,\n    overfit_epoch: int | None,\n    save_path: Path,\n    title: str = \"Training vs Validation Huber Loss\",\n) -> Path:\n    \"\"\"Save a clean dark-themed loss curve PNG marking best epoch and overfitting epoch.\"\"\"\n    epochs = [h[\"epoch\"] for h in history]\n    train_l = [h[\"train_loss\"] for h in history]\n    val_l = [h[\"val_loss\"] for h in history]\n\n    fig, ax = plt.subplots(figsize=(7.5, 4.2), facecolor=\"#171a21\")\n    ax.set_facecolor(\"#171a21\")\n    ax.plot(epochs, train_l, color=\"#56B4E9\", linewidth=2, label=\"Train loss\")"
@@ -1281,8 +1281,8 @@
         "abs_path": "C:/pytorch_project/src/train.py",
         "name": "fit_model",
         "kind": "function",
-        "start_line": 141,
-        "end_line": 219,
+        "start_line": 147,
+        "end_line": 225,
         "signature": "fit_model(model, train_loader, val_loader, optimizer, loss_fn=None, max_epochs=config.MAX_EPOCHS, patience=config.EARLY_STOP_PATIENCE, lr_patience=config.LR_SCHEDULER_PATIENCE, lr_factor=config.LR_SCHEDULER_FACTOR, epoch_callback=None)",
         "docstring": "Train model with ReduceLROnPlateau and early stopping on val_mae,\nrestoring the best weights at the end.",
         "snippet": "def fit_model(\n    model: nn.Module,\n    train_loader: DataLoader,\n    val_loader: DataLoader,\n    optimizer: torch.optim.Optimizer,\n    loss_fn: nn.Module | None = None,\n    max_epochs: int = config.MAX_EPOCHS,\n    patience: int = config.EARLY_STOP_PATIENCE,\n    lr_patience: int = config.LR_SCHEDULER_PATIENCE,\n    lr_factor: float = config.LR_SCHEDULER_FACTOR,\n    epoch_callback: Callable[[int, dict], bool | None] | None = None,\n) -> dict:\n    \"\"\"\n    Train model with ReduceLROnPlateau and early stopping on val_mae,\n    restoring the best weights at the end."
@@ -1305,8 +1305,8 @@
         "abs_path": "C:/pytorch_project/src/tune.py",
         "name": "run_tuning",
         "kind": "function",
-        "start_line": 238,
-        "end_line": 462,
+        "start_line": 242,
+        "end_line": 466,
         "signature": "run_tuning(n_trials=config.DEFAULT_TRIALS, max_epochs=config.MAX_EPOCHS)",
         "docstring": "Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.",
         "snippet": "def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.MAX_EPOCHS) -> dict:\n    \"\"\"Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.\"\"\"\n    seed_everything(config.SEED)\n    config.OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=True)\n    input_dim = meta[\"input_dim\"]\n\n    exp_id = setup_mlflow()\n    git_commit = get_git_commit()\n    common_tags = {\n        \"model_type\": \"TyreMLP\",\n        \"dataset_version\": config.DATASET_VERSION,\n        \"git_commit\": git_commit,\n        \"seed\": str(config.SEED),\n    }"
@@ -1329,8 +1329,8 @@
         "abs_path": "C:/pytorch_project/src/tune.py",
         "name": "suggest_hyperparams",
         "kind": "function",
-        "start_line": 55,
-        "end_line": 68,
+        "start_line": 59,
+        "end_line": 72,
         "signature": "suggest_hyperparams(trial)",
         "docstring": "Sample one hyperparameter configuration from config.SEARCH_SPACE.",
         "snippet": "def suggest_hyperparams(trial: optuna.Trial) -> dict:\n    \"\"\"Sample one hyperparameter configuration from config.SEARCH_SPACE.\"\"\"\n    sp = config.SEARCH_SPACE\n    return {\n        \"lr\": float(trial.suggest_float(\"lr\", sp[\"lr\"][\"low\"], sp[\"lr\"][\"high\"], log=True)),\n        \"n_layers\": int(trial.suggest_int(\"n_layers\", sp[\"n_layers\"][\"low\"], sp[\"n_layers\"][\"high\"])),\n        \"units\": int(trial.suggest_categorical(\"units\", sp[\"units\"][\"choices\"])),\n        \"dropout\": float(trial.suggest_float(\"dropout\", sp[\"dropout\"][\"low\"], sp[\"dropout\"][\"high\"])),\n        \"weight_decay\": float(\n            trial.suggest_float(\"weight_decay\", sp[\"weight_decay\"][\"low\"], sp[\"weight_decay\"][\"high\"], log=True)\n        ),\n        \"batch_size\": int(trial.suggest_categorical(\"batch_size\", sp[\"batch_size\"][\"choices\"])),\n        \"optimizer\": str(trial.suggest_categorical(\"optimizer\", sp[\"optimizer\"][\"choices\"])),\n    }"
@@ -1352,8 +1352,8 @@
         "abs_path": "C:/pytorch_project/src/tune.py",
         "name": "run_tuning",
         "kind": "function",
-        "start_line": 238,
-        "end_line": 462,
+        "start_line": 242,
+        "end_line": 466,
         "signature": "run_tuning(n_trials=config.DEFAULT_TRIALS, max_epochs=config.MAX_EPOCHS)",
         "docstring": "Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.",
         "snippet": "def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.MAX_EPOCHS) -> dict:\n    \"\"\"Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.\"\"\"\n    seed_everything(config.SEED)\n    config.OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=True)\n    input_dim = meta[\"input_dim\"]\n\n    exp_id = setup_mlflow()\n    git_commit = get_git_commit()\n    common_tags = {\n        \"model_type\": \"TyreMLP\",\n        \"dataset_version\": config.DATASET_VERSION,\n        \"git_commit\": git_commit,\n        \"seed\": str(config.SEED),\n    }"
@@ -1375,8 +1375,8 @@
         "abs_path": "C:/pytorch_project/src/tune.py",
         "name": "_compute_importances",
         "kind": "function",
-        "start_line": 71,
-        "end_line": 80,
+        "start_line": 75,
+        "end_line": 84,
         "signature": "_compute_importances(study)",
         "docstring": "Compute Optuna parameter importances safely (needs >= 2 completed trials).",
         "snippet": "def _compute_importances(study: optuna.Study) -> dict[str, float]:\n    \"\"\"Compute Optuna parameter importances safely (needs >= 2 completed trials).\"\"\"\n    completed = [t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE]\n    if len(completed) < 2:\n        return {}\n    try:\n        imp = optuna.importance.get_param_importances(study)\n        return {k: round(float(v), 6) for k, v in imp.items()}\n    except Exception:\n        return {}"
@@ -1399,8 +1399,8 @@
         "abs_path": "C:/pytorch_project/src/tune.py",
         "name": "_run_overfit_ablation",
         "kind": "function",
-        "start_line": 83,
-        "end_line": 184,
+        "start_line": 87,
+        "end_line": 188,
         "signature": "_run_overfit_ablation(best_params, arrays, input_dim, parent_run_id, common_tags, overfit_epochs=config.OVERFIT_RUN_EPOCHS)",
         "docstring": "Run best config WITH regularisation vs WITHOUT regularisation (dropout=0, weight_decay=0)\nas two nested MLflow runs to quantify the overfitting effect.",
         "snippet": "def _run_overfit_ablation(\n    best_params: dict,\n    arrays: dict,\n    input_dim: int,\n    parent_run_id: str,\n    common_tags: dict[str, str],\n    overfit_epochs: int = config.OVERFIT_RUN_EPOCHS,\n) -> dict:\n    \"\"\"\n    Run best config WITH regularisation vs WITHOUT regularisation (dropout=0, weight_decay=0)\n    as two nested MLflow runs to quantify the overfitting effect.\n    \"\"\"\n    results = {}\n    variants = [\n        (\"with_regularization\", float(best_params[\"dropout\"]), float(best_params[\"weight_decay\"])),"
@@ -1424,10 +1424,10 @@
         "name": "setup_mlflow",
         "kind": "function",
         "start_line": 43,
-        "end_line": 52,
+        "end_line": 56,
         "signature": "setup_mlflow()",
-        "docstring": "Configure MLflow SQLite tracking URI and return the experiment ID.",
-        "snippet": "def setup_mlflow() -> str:\n    \"\"\"Configure MLflow SQLite tracking URI and return the experiment ID.\"\"\"\n    mlflow.set_tracking_uri(config.MLFLOW_TRACKING_URI)\n    exp = mlflow.get_experiment_by_name(config.MLFLOW_EXPERIMENT)\n    if exp is None:\n        return mlflow.create_experiment(\n            name=config.MLFLOW_EXPERIMENT,\n            artifact_location=config.MLFLOW_ARTIFACT_DIR.as_uri(),\n        )\n    return exp.experiment_id"
+        "docstring": "Configure MLflow SQLite tracking URI, activate experiment, and return experiment ID.",
+        "snippet": "def setup_mlflow() -> str:\n    \"\"\"Configure MLflow SQLite tracking URI, activate experiment, and return experiment ID.\"\"\"\n    mlflow.set_tracking_uri(config.MLFLOW_TRACKING_URI)\n    exp = mlflow.get_experiment_by_name(config.MLFLOW_EXPERIMENT)\n    if exp is None:\n        exp_id = mlflow.create_experiment(\n            name=config.MLFLOW_EXPERIMENT,\n            artifact_location=config.MLFLOW_ARTIFACT_DIR.as_uri(),\n        )\n    else:\n        exp_id = exp.experiment_id\n    # Activate experiment globally so nested child runs inherit it (MLflow 3.x).\n    mlflow.set_experiment(config.MLFLOW_EXPERIMENT)\n    return exp_id"
       }
     },
     "mlflow_model_bundle": {
@@ -1447,8 +1447,8 @@
         "abs_path": "C:/pytorch_project/src/tune.py",
         "name": "_log_best_model_bundle",
         "kind": "function",
-        "start_line": 187,
-        "end_line": 235,
+        "start_line": 191,
+        "end_line": 239,
         "signature": "_log_best_model_bundle(best_run_id, best_params, best_state, arrays, meta, common_tags)",
         "docstring": "Log the PyTorch model (signature + input_example), preprocessor, trace, and requirements into the best trial run.",
         "snippet": "def _log_best_model_bundle(\n    best_run_id: str,\n    best_params: dict,\n    best_state: dict,\n    arrays: dict,\n    meta: dict,\n    common_tags: dict[str, str],\n) -> None:\n    \"\"\"Log the PyTorch model (signature + input_example), preprocessor, trace, and requirements into the best trial run.\"\"\"\n    input_dim = meta[\"input_dim\"]\n    best_model = TyreMLP(\n        input_dim=input_dim,\n        n_layers=best_params[\"n_layers\"],\n        units=best_params[\"units\"],\n        dropout=best_params[\"dropout\"],"
@@ -1661,8 +1661,8 @@
         "abs_path": "C:/pytorch_project/src/predict.py",
         "name": "predict_one",
         "kind": "function",
-        "start_line": 109,
-        "end_line": 128,
+        "start_line": 112,
+        "end_line": 131,
         "signature": "predict_one(payload, run_id=None)",
         "docstring": "Validate input, load best MLflow model bundle, and predict delta_s.",
         "snippet": "def predict_one(payload: dict[str, Any], run_id: str | None = None) -> dict[str, Any]:\n    \"\"\"Validate input, load best MLflow model bundle, and predict delta_s.\"\"\"\n    cleaned = validate_lap_input(payload)\n    target_run_id = run_id or find_best_model_run()\n    if target_run_id is None:\n        raise FileNotFoundError(\"No trained MLflow model found. Run `python -m src.tune` first.\")\n\n    model, preprocessor = load_bundle(target_run_id)\n    row_df = pd.DataFrame([cleaned], columns=config.FEATURE_COLS)\n    X = preprocessor.transform(row_df).astype(\"float32\")\n\n    with torch.no_grad():\n        pred = float(model(torch.tensor(X, dtype=torch.float32)).item())\n\n    return {"

@@ -97,7 +97,10 @@ def load_bundle(run_id: str) -> tuple[torch.nn.Module, Any]:
     """Load PyTorch model and preprocessor.joblib directly from MLflow artifacts."""
     setup_mlflow()
     model = mlflow.pytorch.load_model(f"runs:/{run_id}/model")
-    model.eval()
+    try:
+        model.eval()
+    except NotImplementedError:
+        pass
     prep_local = mlflow.artifacts.download_artifacts(
         run_id=run_id,
         artifact_path="preprocessor.joblib",

@@ -91,9 +91,12 @@ def evaluate_loader(
     loss_fn: nn.Module,
 ) -> dict:
     """Evaluate a DataLoader with model.eval() and torch.no_grad(), then restore train mode."""
-    was_training = model.training
+    was_training = getattr(model, "training", False)
     # Switch to eval mode so dropout is disabled during scoring.
-    model.eval()
+    try:
+        model.eval()
+    except NotImplementedError:
+        pass
 
     total_loss = 0.0
     total_samples = 0
@@ -113,7 +116,10 @@ def evaluate_loader(
 
     # Restore training mode so subsequent training steps keep dropout active.
     if was_training:
-        model.train()
+        try:
+            model.train()
+        except NotImplementedError:
+            pass
 
     y_pred = np.concatenate(preds_all) if preds_all else np.array([], dtype=np.float32)
     y_true = np.concatenate(targets_all) if targets_all else np.array([], dtype=np.float32)
