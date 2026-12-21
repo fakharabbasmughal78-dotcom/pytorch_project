@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import threading
 from functools import lru_cache
 from typing import Any
 
@@ -92,8 +93,11 @@ def find_best_model_run() -> str | None:
         return None
 
 
+_BUNDLE_LOCK = threading.Lock()
+
+
 @lru_cache(maxsize=2)
-def load_bundle(run_id: str) -> tuple[torch.nn.Module, Any]:
+def _load_bundle_unlocked(run_id: str) -> tuple[torch.nn.Module, Any]:
     """Load PyTorch model and preprocessor.joblib directly from MLflow artifacts."""
     setup_mlflow()
     model = mlflow.pytorch.load_model(f"runs:/{run_id}/model")
@@ -107,6 +111,12 @@ def load_bundle(run_id: str) -> tuple[torch.nn.Module, Any]:
     )
     preprocessor = joblib.load(prep_local)
     return model, preprocessor
+
+
+def load_bundle(run_id: str) -> tuple[torch.nn.Module, Any]:
+    """Thread-safe cached loader for the MLflow PyTorch model and preprocessor."""
+    with _BUNDLE_LOCK:
+        return _load_bundle_unlocked(run_id)
 
 
 def predict_one(payload: dict[str, Any], run_id: str | None = None) -> dict[str, Any]:
