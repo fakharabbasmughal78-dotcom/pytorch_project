@@ -1,0 +1,7 @@
+- Use the .venv interpreter (Python 3.14, CPU-only torch). Seed everything with 42.
+- Read data only from data/. Never download anything from OpenF1.
+- No data leakage: split first, fit scalers/encoders on train only.
+- Test set is used exactly once, in evaluate.py.
+- Short, readable functions with comments explaining each training step.
+- Everything is logged to MLflow (sqlite backend), nothing only printed.
+- Never commit data/f1.db or large CSVs.
