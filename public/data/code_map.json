@@ -1,0 +1,2028 @@
+{
+  "symbols": {
+    "src/build_code_map.py:_format_arg": {
+      "file": "src/build_code_map.py",
+      "abs_path": "C:/pytorch_project/src/build_code_map.py",
+      "name": "_format_arg",
+      "kind": "function",
+      "start_line": 16,
+      "end_line": 23,
+      "signature": "_format_arg(arg, default=None)",
+      "docstring": "",
+      "snippet": "def _format_arg(arg: ast.arg, default: ast.expr | None = None) -> str:\n    txt = arg.arg\n    if default is not None:\n        try:\n            txt += f\"={ast.unparse(default)}\"\n        except Exception:\n            pass\n    return txt"
+    },
+    "src/build_code_map.py:_build_signature": {
+      "file": "src/build_code_map.py",
+      "abs_path": "C:/pytorch_project/src/build_code_map.py",
+      "name": "_build_signature",
+      "kind": "function",
+      "start_line": 26,
+      "end_line": 51,
+      "signature": "_build_signature(node)",
+      "docstring": "",
+      "snippet": "def _build_signature(node: ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef) -> str:\n    if isinstance(node, ast.ClassDef):\n        bases = []\n        for b in node.bases:\n            try:\n                bases.append(ast.unparse(b))\n            except Exception:\n                bases.append(\"...\")\n        return f\"class {node.name}({', '.join(bases)})\" if bases else f\"class {node.name}\"\n\n    args = node.args\n    parts: list[str] = []\n    pos_args = list(args.posonlyargs) + list(args.args)\n    n_defaults = len(args.defaults)\n    defaults_aligned = [None] * (len(pos_args) - n_defaults) + list(args.defaults)"
+    },
+    "src/build_code_map.py:parse_source_file": {
+      "file": "src/build_code_map.py",
+      "abs_path": "C:/pytorch_project/src/build_code_map.py",
+      "name": "parse_source_file",
+      "kind": "function",
+      "start_line": 54,
+      "end_line": 98,
+      "signature": "parse_source_file(py_path, root=config.ROOT)",
+      "docstring": "Parse all top-level functions and classes (plus methods) in one Python file.",
+      "snippet": "def parse_source_file(py_path: Path, root: Path = config.ROOT) -> dict[str, dict]:\n    \"\"\"Parse all top-level functions and classes (plus methods) in one Python file.\"\"\"\n    source = py_path.read_text(encoding=\"utf-8\")\n    lines = source.splitlines()\n    tree = ast.parse(source, filename=str(py_path))\n    rel = py_path.relative_to(root).as_posix()\n    symbols: dict[str, dict] = {}\n\n    for node in tree.body:\n        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):\n            start = int(node.lineno)\n            end = int(getattr(node, \"end_lineno\", start))\n            snippet_lines = lines[start - 1 : min(end, start + 14)]\n            entry = {\n                \"file\": rel,"
+    },
+    "src/build_code_map.py:build_code_map": {
+      "file": "src/build_code_map.py",
+      "abs_path": "C:/pytorch_project/src/build_code_map.py",
+      "name": "build_code_map",
+      "kind": "function",
+      "start_line": 101,
+      "end_line": 147,
+      "signature": "build_code_map(src_dir=None, out_path=None)",
+      "docstring": "Scan src/*.py, merge AST metadata with explain.GLOSSARY, and save code_map.json.",
+      "snippet": "def build_code_map(\n    src_dir: Path | None = None,\n    out_path: Path | None = None,\n) -> dict:\n    \"\"\"Scan src/*.py, merge AST metadata with explain.GLOSSARY, and save code_map.json.\"\"\"\n    src_root = src_dir if src_dir is not None else (config.ROOT / \"src\")\n    dest = out_path if out_path is not None else (config.PUBLIC_DATA_DIR / \"code_map.json\")\n\n    symbols: dict[str, dict] = {}\n    for py_file in sorted(src_root.glob(\"*.py\")):\n        symbols.update(parse_source_file(py_file, root=src_root.parent))\n\n    glossary_resolved: dict[str, dict] = {}\n    missing_refs: list[str] = []\n    for key, entry in GLOSSARY.items():"
+    },
+    "src/build_code_map.py:main": {
+      "file": "src/build_code_map.py",
+      "abs_path": "C:/pytorch_project/src/build_code_map.py",
+      "name": "main",
+      "kind": "function",
+      "start_line": 150,
+      "end_line": 156,
+      "signature": "main()",
+      "docstring": "",
+      "snippet": "def main() -> None:\n    payload = build_code_map()\n    c = payload[\"counts\"]\n    print(\n        f\"Wrote {config.PUBLIC_DATA_DIR / 'code_map.json'}: \"\n        f\"{c['files']} files, {c['symbols']} symbols, {c['glossary_entries']} glossary entries.\"\n    )"
+    },
+    "src/build_dataset.py:_to_bool": {
+      "file": "src/build_dataset.py",
+      "abs_path": "C:/pytorch_project/src/build_dataset.py",
+      "name": "_to_bool",
+      "kind": "function",
+      "start_line": 27,
+      "end_line": 32,
+      "signature": "_to_bool(series)",
+      "docstring": "Parse SQLite TEXT/numeric boolean values reliably.",
+      "snippet": "def _to_bool(series: pd.Series) -> pd.Series:\n    \"\"\"Parse SQLite TEXT/numeric boolean values reliably.\"\"\"\n    if pd.api.types.is_bool_dtype(series):\n        return series.fillna(False)\n    s = series.astype(str).str.strip().str.lower()\n    return s.isin({\"1\", \"1.0\", \"true\", \"t\", \"yes\"})"
+    },
+    "src/build_dataset.py:load_tables": {
+      "file": "src/build_dataset.py",
+      "abs_path": "C:/pytorch_project/src/build_dataset.py",
+      "name": "load_tables",
+      "kind": "function",
+      "start_line": 35,
+      "end_line": 47,
+      "signature": "load_tables(db_path)",
+      "docstring": "Read validated tables from data/f1.db in read-only mode.",
+      "snippet": "def load_tables(db_path: Path) -> dict[str, pd.DataFrame]:\n    \"\"\"Read validated tables from data/f1.db in read-only mode.\"\"\"\n    if not db_path.exists():\n        raise FileNotFoundError(f\"Database not found at {db_path}\")\n    uri = f\"file:{db_path.as_posix()}?mode=ro\"\n    con = sqlite3.connect(uri, uri=True)\n    try:\n        tables = {}\n        for name in (\"sessions\", \"laps\", \"stints\", \"pit\", \"weather\", \"drivers\", \"counts\", \"rejected\"):\n            tables[name] = pd.read_sql_query(f'SELECT * FROM \"{name}\"', con)\n        return tables\n    finally:\n        con.close()"
+    },
+    "src/build_dataset.py:_cast_tables": {
+      "file": "src/build_dataset.py",
+      "abs_path": "C:/pytorch_project/src/build_dataset.py",
+      "name": "_cast_tables",
+      "kind": "function",
+      "start_line": 50,
+      "end_line": 94,
+      "signature": "_cast_tables(raw)",
+      "docstring": "Convert SQLite TEXT columns into proper numeric, bool, and datetime types.",
+      "snippet": "def _cast_tables(raw: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:\n    \"\"\"Convert SQLite TEXT columns into proper numeric, bool, and datetime types.\"\"\"\n    sessions = raw[\"sessions\"].copy()\n    sessions[\"session_key\"] = pd.to_numeric(sessions[\"session_key\"], errors=\"raise\").astype(int)\n    sessions[\"year\"] = pd.to_numeric(sessions[\"year\"], errors=\"raise\").astype(int)\n\n    laps = raw[\"laps\"].copy()\n    for col in (\"session_key\", \"driver_number\", \"lap_number\"):\n        laps[col] = pd.to_numeric(laps[col], errors=\"coerce\").astype(\"Int64\")\n    laps[\"lap_duration\"] = pd.to_numeric(laps[\"lap_duration\"], errors=\"coerce\")\n    laps[\"is_pit_out_lap\"] = _to_bool(laps[\"is_pit_out_lap\"])\n    laps[\"t_start\"] = pd.to_datetime(laps[\"date_start\"], utc=True, format=\"ISO8601\", errors=\"coerce\")\n\n    stints = raw[\"stints\"].copy()\n    for col in (\"session_key\", \"driver_number\", \"stint_number\", \"lap_start\", \"lap_end\"):"
+    },
+    "src/build_dataset.py:join_stints": {
+      "file": "src/build_dataset.py",
+      "abs_path": "C:/pytorch_project/src/build_dataset.py",
+      "name": "join_stints",
+      "kind": "function",
+      "start_line": 97,
+      "end_line": 109,
+      "signature": "join_stints(laps, stints)",
+      "docstring": "Attach stint_number, compound, and tyre_age to each lap.",
+      "snippet": "def join_stints(laps: pd.DataFrame, stints: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Attach stint_number, compound, and tyre_age to each lap.\"\"\"\n    merged = laps.merge(\n        stints[[\"session_key\", \"driver_number\", \"stint_number\", \"compound\", \"lap_start\", \"lap_end\", \"tyre_age_at_start\"]],\n        on=[\"session_key\", \"driver_number\"],\n        how=\"left\",\n    )\n    in_stint = (merged[\"lap_number\"] >= merged[\"lap_start\"]) & (merged[\"lap_number\"] <= merged[\"lap_end\"])\n    matched = merged[in_stint].copy()\n    matched[\"tyre_age\"] = matched[\"tyre_age_at_start\"] + matched[\"lap_number\"] - matched[\"lap_start\"] + 1\n    matched = matched.drop_duplicates([\"session_key\", \"driver_number\", \"lap_number\"])\n    cols = [\"session_key\", \"driver_number\", \"lap_number\", \"stint_number\", \"compound\", \"tyre_age\"]\n    return laps.merge(matched[cols], on=[\"session_key\", \"driver_number\", \"lap_number\"], how=\"left\")"
+    },
+    "src/build_dataset.py:join_earlier_weather": {
+      "file": "src/build_dataset.py",
+      "abs_path": "C:/pytorch_project/src/build_dataset.py",
+      "name": "join_earlier_weather",
+      "kind": "function",
+      "start_line": 112,
+      "end_line": 135,
+      "signature": "join_earlier_weather(laps, weather)",
+      "docstring": "Attach the nearest EARLIER weather sample inside the same session_key.",
+      "snippet": "def join_earlier_weather(laps: pd.DataFrame, weather: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Attach the nearest EARLIER weather sample inside the same session_key.\"\"\"\n    wx = weather.dropna(subset=[\"session_key\", \"w_time\"]).copy()\n    wx[\"session_key\"] = wx[\"session_key\"].astype(int)\n    wx = wx.sort_values([\"w_time\", \"session_key\"]).reset_index(drop=True)\n    wx_cols = [\"session_key\", \"w_time\", \"track_temperature\", \"air_temperature\", \"humidity\", \"rainfall\"]\n\n    has_t = laps[\"t_start\"].notna()\n    left = laps[has_t].copy()\n    left[\"session_key\"] = left[\"session_key\"].astype(int)\n    left = left.sort_values([\"t_start\", \"session_key\"])\n    joined = pd.merge_asof(\n        left,\n        wx[wx_cols],\n        left_on=\"t_start\","
+    },
+    "src/build_dataset.py:build_lap_table": {
+      "file": "src/build_dataset.py",
+      "abs_path": "C:/pytorch_project/src/build_dataset.py",
+      "name": "build_lap_table",
+      "kind": "function",
+      "start_line": 138,
+      "end_line": 328,
+      "signature": "build_lap_table(db_path=config.DB_PATH)",
+      "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
+      "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
+    },
+    "src/build_dataset.py:write_schema_md": {
+      "file": "src/build_dataset.py",
+      "abs_path": "C:/pytorch_project/src/build_dataset.py",
+      "name": "write_schema_md",
+      "kind": "function",
+      "start_line": 331,
+      "end_line": 408,
+      "signature": "write_schema_md(stats, path)",
+      "docstring": "Write human-readable schema documentation to data/lap_table_schema.md.",
+      "snippet": "def write_schema_md(stats: dict, path: Path) -> None:\n    \"\"\"Write human-readable schema documentation to data/lap_table_schema.md.\"\"\"\n    role_map = {\n        \"session_key\": \"Group key (one race) \u2014 used for GroupShuffleSplit\",\n        \"year\": \"Metadata (season)\",\n        \"meeting_name\": \"Metadata (Grand Prix name)\",\n        \"circuit\": \"Categorical feature\",\n        \"country\": \"Metadata\",\n        \"session_date_start\": \"Metadata (UTC race start)\",\n        \"driver_number\": \"Metadata (driver car number)\",\n        \"driver_code\": \"Metadata (3-letter acronym)\",\n        \"team_name\": \"Metadata\",\n        \"lap_number\": \"Numeric feature (also used in fuel correction)\",\n        \"stint_number\": \"Metadata (stint index in race)\",\n        \"compound\": \"Categorical feature (SOFT, MEDIUM, HARD)\","
+    },
+    "src/build_dataset.py:main": {
+      "file": "src/build_dataset.py",
+      "abs_path": "C:/pytorch_project/src/build_dataset.py",
+      "name": "main",
+      "kind": "function",
+      "start_line": 411,
+      "end_line": 432,
+      "signature": "main()",
+      "docstring": "",
+      "snippet": "def main() -> None:\n    df, stats = build_lap_table(config.DB_PATH)\n    config.DATA_DIR.mkdir(parents=True, exist_ok=True)\n    df.to_csv(config.LAP_TABLE_PATH, index=False)\n    write_schema_md(stats, config.SCHEMA_PATH)\n    config.BUILD_STATS_PATH.write_text(json.dumps(stats, indent=2), encoding=\"utf-8\")\n\n    print(\"=== Dataset Build Complete ===\")\n    print(f\"DB laps received (Race sessions): {stats['db_laps_received']}\")\n    print(f\"DB validation rejected:           {stats['db_laps_rejected_validation']}\")\n    print(f\"Validated Race laps:              {stats['validated_race_laps']}\")\n    print(\"Rows removed per cleaning rule:\")\n    for rule, cnt in stats[\"removed_per_rule\"].items():\n        print(f\"  {rule:30s} {cnt}\")\n    print(f\"Final rows:   {stats['final_rows']}\")"
+    },
+    "src/data.py:seed_everything": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "seed_everything",
+      "kind": "function",
+      "start_line": 25,
+      "end_line": 30,
+      "signature": "seed_everything(seed=config.SEED)",
+      "docstring": "Seed Python, NumPy, and PyTorch for reproducible CPU runs.",
+      "snippet": "def seed_everything(seed: int = config.SEED) -> None:\n    \"\"\"Seed Python, NumPy, and PyTorch for reproducible CPU runs.\"\"\"\n    random.seed(seed)\n    np.random.seed(seed)\n    torch.manual_seed(seed)\n    torch.use_deterministic_algorithms(False)"
+    },
+    "src/data.py:load_lap_table": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "load_lap_table",
+      "kind": "function",
+      "start_line": 33,
+      "end_line": 39,
+      "signature": "load_lap_table(path=config.LAP_TABLE_PATH)",
+      "docstring": "Load the cleaned dry-race lap table generated by src/build_dataset.py.",
+      "snippet": "def load_lap_table(path: Path = config.LAP_TABLE_PATH) -> pd.DataFrame:\n    \"\"\"Load the cleaned dry-race lap table generated by src/build_dataset.py.\"\"\"\n    if not path.exists():\n        raise FileNotFoundError(\n            f\"{path} not found. Run `python -m src.build_dataset` first.\"\n        )\n    return pd.read_csv(path)"
+    },
+    "src/data.py:split_races": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "split_races",
+      "kind": "function",
+      "start_line": 42,
+      "end_line": 81,
+      "signature": "split_races(df, group_col=config.GROUP_COL, train_frac=config.TRAIN_FRAC, val_frac=config.VAL_FRAC, test_frac=config.TEST_FRAC, seed=config.SEED)",
+      "docstring": "Split WHOLE RACES into train/val/test (70/15/15) using GroupShuffleSplit.\n\nSplitting by session_key prevents lap-level data leakage across splits:\nno race ever appears in more than one split.",
+      "snippet": "def split_races(\n    df: pd.DataFrame,\n    group_col: str = config.GROUP_COL,\n    train_frac: float = config.TRAIN_FRAC,\n    val_frac: float = config.VAL_FRAC,\n    test_frac: float = config.TEST_FRAC,\n    seed: int = config.SEED,\n) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:\n    \"\"\"\n    Split WHOLE RACES into train/val/test (70/15/15) using GroupShuffleSplit.\n\n    Splitting by session_key prevents lap-level data leakage across splits:\n    no race ever appears in more than one split.\n    \"\"\"\n    if not np.isclose(train_frac + val_frac + test_frac, 1.0):"
+    },
+    "src/data.py:summarize_splits": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "summarize_splits",
+      "kind": "function",
+      "start_line": 84,
+      "end_line": 111,
+      "signature": "summarize_splits(train_df, val_df, test_df, group_col=config.GROUP_COL)",
+      "docstring": "Build a JSON-serializable summary of split row counts and race keys.",
+      "snippet": "def summarize_splits(\n    train_df: pd.DataFrame,\n    val_df: pd.DataFrame,\n    test_df: pd.DataFrame,\n    group_col: str = config.GROUP_COL,\n) -> dict:\n    \"\"\"Build a JSON-serializable summary of split row counts and race keys.\"\"\"\n    total = len(train_df) + len(val_df) + len(test_df)\n\n    def _info(part: pd.DataFrame) -> dict:\n        races = sorted(int(r) for r in part[group_col].unique())\n        return {\n            \"rows\": int(len(part)),\n            \"pct_rows\": round(100.0 * len(part) / total, 2) if total else 0.0,\n            \"races\": len(races),"
+    },
+    "src/data.py:build_preprocessor": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "build_preprocessor",
+      "kind": "function",
+      "start_line": 114,
+      "end_line": 140,
+      "signature": "build_preprocessor(numeric_features=None, categorical_features=None)",
+      "docstring": "Create the scikit-learn ColumnTransformer:\n  - Numeric: median imputation + StandardScaler (z = (x - mean) / std)\n  - Categorical: most-frequent imputation + OneHotEncoder(handle_unknown='ignore')",
+      "snippet": "def build_preprocessor(\n    numeric_features: list[str] | None = None,\n    categorical_features: list[str] | None = None,\n) -> ColumnTransformer:\n    \"\"\"\n    Create the scikit-learn ColumnTransformer:\n      - Numeric: median imputation + StandardScaler (z = (x - mean) / std)\n      - Categorical: most-frequent imputation + OneHotEncoder(handle_unknown='ignore')\n    \"\"\"\n    num_cols = numeric_features if numeric_features is not None else config.NUMERIC_FEATURES\n    cat_cols = categorical_features if categorical_features is not None else config.CATEGORICAL_FEATURES\n\n    num_pipe = Pipeline([\n        (\"imputer\", SimpleImputer(strategy=\"median\")),\n        (\"scaler\", StandardScaler()),"
+    },
+    "src/data.py:fit_and_save_preprocessor": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "fit_and_save_preprocessor",
+      "kind": "function",
+      "start_line": 143,
+      "end_line": 153,
+      "signature": "fit_and_save_preprocessor(train_df, save_path=config.PREPROCESSOR_PATH)",
+      "docstring": "Fit the preprocessor on TRAIN rows ONLY and optionally persist via joblib.",
+      "snippet": "def fit_and_save_preprocessor(\n    train_df: pd.DataFrame,\n    save_path: Path | None = config.PREPROCESSOR_PATH,\n) -> ColumnTransformer:\n    \"\"\"Fit the preprocessor on TRAIN rows ONLY and optionally persist via joblib.\"\"\"\n    preprocessor = build_preprocessor()\n    preprocessor.fit(train_df[config.FEATURE_COLS])\n    if save_path is not None:\n        save_path.parent.mkdir(parents=True, exist_ok=True)\n        joblib.dump(preprocessor, save_path)\n    return preprocessor"
+    },
+    "src/data.py:get_feature_names": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "get_feature_names",
+      "kind": "function",
+      "start_line": 156,
+      "end_line": 166,
+      "signature": "get_feature_names(preprocessor)",
+      "docstring": "Extract ordered transformed feature names from a fitted ColumnTransformer.",
+      "snippet": "def get_feature_names(preprocessor: ColumnTransformer) -> list[str]:\n    \"\"\"Extract ordered transformed feature names from a fitted ColumnTransformer.\"\"\"\n    names = []\n    for name, trans, cols in preprocessor.transformers_:\n        if name == \"drop\" or trans == \"drop\":\n            continue\n        if hasattr(trans, \"get_feature_names_out\"):\n            names.extend(str(n) for n in trans.get_feature_names_out(cols))\n        else:\n            names.extend(str(c) for c in cols)\n    return names"
+    },
+    "src/data.py:LapDataset": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "LapDataset",
+      "kind": "class",
+      "start_line": 169,
+      "end_line": 180,
+      "signature": "class LapDataset(Dataset)",
+      "docstring": "PyTorch Dataset returning float32 (features, target) pairs.",
+      "snippet": "class LapDataset(Dataset):\n    \"\"\"PyTorch Dataset returning float32 (features, target) pairs.\"\"\"\n\n    def __init__(self, X: np.ndarray, y: np.ndarray):\n        self.X = torch.tensor(np.asarray(X, dtype=np.float32), dtype=torch.float32)\n        self.y = torch.tensor(np.asarray(y, dtype=np.float32).reshape(-1, 1), dtype=torch.float32)\n\n    def __len__(self) -> int:\n        return int(self.X.shape[0])\n\n    def __getitem__(self, idx: int) -> tuple[torch.Tensor, torch.Tensor]:\n        return self.X[idx], self.y[idx]"
+    },
+    "src/data.py:LapDataset.__init__": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "LapDataset.__init__",
+      "kind": "method",
+      "start_line": 172,
+      "end_line": 174,
+      "signature": "__init__(self, X, y)",
+      "docstring": "",
+      "snippet": "    def __init__(self, X: np.ndarray, y: np.ndarray):\n        self.X = torch.tensor(np.asarray(X, dtype=np.float32), dtype=torch.float32)\n        self.y = torch.tensor(np.asarray(y, dtype=np.float32).reshape(-1, 1), dtype=torch.float32)"
+    },
+    "src/data.py:LapDataset.__len__": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "LapDataset.__len__",
+      "kind": "method",
+      "start_line": 176,
+      "end_line": 177,
+      "signature": "__len__(self)",
+      "docstring": "",
+      "snippet": "    def __len__(self) -> int:\n        return int(self.X.shape[0])"
+    },
+    "src/data.py:LapDataset.__getitem__": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "LapDataset.__getitem__",
+      "kind": "method",
+      "start_line": 179,
+      "end_line": 180,
+      "signature": "__getitem__(self, idx)",
+      "docstring": "",
+      "snippet": "    def __getitem__(self, idx: int) -> tuple[torch.Tensor, torch.Tensor]:\n        return self.X[idx], self.y[idx]"
+    },
+    "src/data.py:make_dataloaders": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "make_dataloaders",
+      "kind": "function",
+      "start_line": 183,
+      "end_line": 210,
+      "signature": "make_dataloaders(X_train, y_train, X_val, y_val, batch_size=128, num_workers=config.NUM_WORKERS, seed=config.SEED)",
+      "docstring": "Build train (shuffled) and val (unshuffled) DataLoaders with num_workers=0.",
+      "snippet": "def make_dataloaders(\n    X_train: np.ndarray,\n    y_train: np.ndarray,\n    X_val: np.ndarray,\n    y_val: np.ndarray,\n    batch_size: int = 128,\n    num_workers: int = config.NUM_WORKERS,\n    seed: int = config.SEED,\n) -> tuple[DataLoader, DataLoader]:\n    \"\"\"Build train (shuffled) and val (unshuffled) DataLoaders with num_workers=0.\"\"\"\n    gen = torch.Generator()\n    gen.manual_seed(seed)\n    train_ds = LapDataset(X_train, y_train)\n    val_ds = LapDataset(X_val, y_val)\n    train_loader = DataLoader("
+    },
+    "src/data.py:make_test_loader": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "make_test_loader",
+      "kind": "function",
+      "start_line": 213,
+      "end_line": 220,
+      "signature": "make_test_loader(X_test, y_test, batch_size=256, num_workers=config.NUM_WORKERS)",
+      "docstring": "Build an unshuffled DataLoader for test evaluation.",
+      "snippet": "def make_test_loader(\n    X_test: np.ndarray,\n    y_test: np.ndarray,\n    batch_size: int = 256,\n    num_workers: int = config.NUM_WORKERS,\n) -> DataLoader:\n    \"\"\"Build an unshuffled DataLoader for test evaluation.\"\"\"\n    return DataLoader(LapDataset(X_test, y_test), batch_size=batch_size, shuffle=False, num_workers=num_workers)"
+    },
+    "src/data.py:compute_baseline": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "compute_baseline",
+      "kind": "function",
+      "start_line": 223,
+      "end_line": 240,
+      "signature": "compute_baseline(y_train, y_val, y_test=None)",
+      "docstring": "Predict the training mean for every lap; report val (and optionally test) MAE/RMSE.",
+      "snippet": "def compute_baseline(\n    y_train: np.ndarray,\n    y_val: np.ndarray,\n    y_test: np.ndarray | None = None,\n) -> dict:\n    \"\"\"Predict the training mean for every lap; report val (and optionally test) MAE/RMSE.\"\"\"\n    train_mean = float(np.mean(y_train))\n    val_err = y_val - train_mean\n    res = {\n        \"train_mean\": round(train_mean, 6),\n        \"val_mae\": round(float(np.mean(np.abs(val_err))), 6),\n        \"val_rmse\": round(float(np.sqrt(np.mean(val_err ** 2))), 6),\n    }\n    if y_test is not None:\n        test_err = y_test - train_mean"
+    },
+    "src/data.py:prepare_data": {
+      "file": "src/data.py",
+      "abs_path": "C:/pytorch_project/src/data.py",
+      "name": "prepare_data",
+      "kind": "function",
+      "start_line": 243,
+      "end_line": 306,
+      "signature": "prepare_data(save_artifacts=True)",
+      "docstring": "End-to-end leak-free data preparation:\n  split first -> fit preprocessor on train only -> transform all splits.\nReturns (splits_arrays, preprocessor, metadata).",
+      "snippet": "def prepare_data(\n    save_artifacts: bool = True,\n) -> tuple[dict, ColumnTransformer, dict]:\n    \"\"\"\n    End-to-end leak-free data preparation:\n      split first -> fit preprocessor on train only -> transform all splits.\n    Returns (splits_arrays, preprocessor, metadata).\n    \"\"\"\n    seed_everything(config.SEED)\n    df = load_lap_table()\n    train_df, val_df, test_df = split_races(df)\n    split_summary = summarize_splits(train_df, val_df, test_df)\n\n    print(\n        f\"Race split (GroupShuffleSplit on {config.GROUP_COL}, seed={config.SEED}): \""
+    },
+    "src/evaluate.py:check_test_guard": {
+      "file": "src/evaluate.py",
+      "abs_path": "C:/pytorch_project/src/evaluate.py",
+      "name": "check_test_guard",
+      "kind": "function",
+      "start_line": 29,
+      "end_line": 37,
+      "signature": "check_test_guard(guard_path=config.TEST_GUARD_PATH)",
+      "docstring": "Raise RuntimeError if the test set has already been evaluated.",
+      "snippet": "def check_test_guard(guard_path: Path = config.TEST_GUARD_PATH) -> None:\n    \"\"\"Raise RuntimeError if the test set has already been evaluated.\"\"\"\n    if guard_path.exists():\n        info = json.loads(guard_path.read_text(encoding=\"utf-8\"))\n        raise RuntimeError(\n            f\"Test set was already evaluated in MLflow run {info.get('run_id')} \"\n            f\"at {info.get('timestamp')}. Refusing to touch the test set a second time. \"\n            f\"Delete {guard_path} only if intentionally resetting the entire experiment.\"\n        )"
+    },
+    "src/evaluate.py:write_test_guard": {
+      "file": "src/evaluate.py",
+      "abs_path": "C:/pytorch_project/src/evaluate.py",
+      "name": "write_test_guard",
+      "kind": "function",
+      "start_line": 40,
+      "end_line": 52,
+      "signature": "write_test_guard(run_id, best_run_id, guard_path=config.TEST_GUARD_PATH)",
+      "docstring": "Record that the single permitted test-set evaluation has occurred.",
+      "snippet": "def write_test_guard(\n    run_id: str,\n    best_run_id: str,\n    guard_path: Path = config.TEST_GUARD_PATH,\n) -> None:\n    \"\"\"Record that the single permitted test-set evaluation has occurred.\"\"\"\n    guard_path.parent.mkdir(parents=True, exist_ok=True)\n    payload = {\n        \"run_id\": run_id,\n        \"best_run_id\": best_run_id,\n        \"timestamp\": datetime.now(timezone.utc).isoformat(),\n    }\n    guard_path.write_text(json.dumps(payload, indent=2), encoding=\"utf-8\")"
+    },
+    "src/evaluate.py:find_best_run_id": {
+      "file": "src/evaluate.py",
+      "abs_path": "C:/pytorch_project/src/evaluate.py",
+      "name": "find_best_run_id",
+      "kind": "function",
+      "start_line": 55,
+      "end_line": 77,
+      "signature": "find_best_run_id()",
+      "docstring": "Find the best tuned run (lowest best_val_mae tagged as best trial).",
+      "snippet": "def find_best_run_id() -> str:\n    \"\"\"Find the best tuned run (lowest best_val_mae tagged as best trial).\"\"\"\n    setup_mlflow()\n    exp = mlflow.get_experiment_by_name(config.MLFLOW_EXPERIMENT)\n    if exp is None:\n        raise FileNotFoundError(f\"MLflow experiment '{config.MLFLOW_EXPERIMENT}' not found.\")\n\n    runs = mlflow.search_runs(\n        experiment_ids=[exp.experiment_id],\n        filter_string=\"tags.is_best_trial = 'true'\",\n        order_by=[\"metrics.best_val_mae ASC\"],\n        max_results=1,\n    )\n    if runs.empty:\n        runs = mlflow.search_runs("
+    },
+    "src/evaluate.py:plot_pred_vs_actual": {
+      "file": "src/evaluate.py",
+      "abs_path": "C:/pytorch_project/src/evaluate.py",
+      "name": "plot_pred_vs_actual",
+      "kind": "function",
+      "start_line": 80,
+      "end_line": 107,
+      "signature": "plot_pred_vs_actual(y_true, y_pred, save_path)",
+      "docstring": "Save predicted-vs-actual scatter plot on test laps.",
+      "snippet": "def plot_pred_vs_actual(y_true: np.ndarray, y_pred: np.ndarray, save_path: Path) -> Path:\n    \"\"\"Save predicted-vs-actual scatter plot on test laps.\"\"\"\n    rng = np.random.default_rng(config.SEED)\n    n = len(y_true)\n    idx = rng.choice(n, size=min(n, 4000), replace=False)\n\n    fig, ax = plt.subplots(figsize=(6.4, 5.4), facecolor=\"#171a21\")\n    ax.set_facecolor(\"#171a21\")\n    ax.scatter(y_true[idx], y_pred[idx], s=8, alpha=0.45, color=\"#56B4E9\", edgecolors=\"none\", label=\"Test laps (sample)\")\n    lo = float(np.quantile(y_true, 0.005))\n    hi = float(np.quantile(y_true, 0.995))\n    ax.plot([lo, hi], [lo, hi], color=\"#e10600\", linestyle=\"--\", linewidth=1.6, label=\"Perfect (y = x)\")\n    ax.set_xlim(lo, hi)\n    ax.set_ylim(min(lo, float(y_pred.min()) - 0.2), max(hi, float(y_pred.max()) + 0.2))\n    ax.set_title(\"Predicted vs Actual delta_s (Test Set)\", color=\"#e8eaf0\")"
+    },
+    "src/evaluate.py:plot_residuals": {
+      "file": "src/evaluate.py",
+      "abs_path": "C:/pytorch_project/src/evaluate.py",
+      "name": "plot_residuals",
+      "kind": "function",
+      "start_line": 110,
+      "end_line": 132,
+      "signature": "plot_residuals(residuals, save_path)",
+      "docstring": "Save residual histogram (prediction - actual) on test laps.",
+      "snippet": "def plot_residuals(residuals: np.ndarray, save_path: Path) -> Path:\n    \"\"\"Save residual histogram (prediction - actual) on test laps.\"\"\"\n    lo, hi = np.quantile(residuals, [0.005, 0.995])\n    clipped = residuals[(residuals >= lo) & (residuals <= hi)]\n\n    fig, ax = plt.subplots(figsize=(6.8, 4.4), facecolor=\"#171a21\")\n    ax.set_facecolor(\"#171a21\")\n    ax.hist(clipped, bins=50, color=\"#E69F00\", edgecolor=\"#171a21\", alpha=0.9)\n    ax.axvline(0.0, color=\"#e10600\", linestyle=\"--\", linewidth=1.6, label=\"Zero error\")\n    ax.set_title(\"Residual Distribution (pred - actual, Test Set)\", color=\"#e8eaf0\")\n    ax.set_xlabel(\"Residual (s)\", color=\"#98a0b3\")\n    ax.set_ylabel(\"Lap count\", color=\"#98a0b3\")\n    ax.tick_params(colors=\"#98a0b3\")\n    for spine in ax.spines.values():\n        spine.set_color(\"#2a2f3a\")"
+    },
+    "src/evaluate.py:_error_breakdowns": {
+      "file": "src/evaluate.py",
+      "abs_path": "C:/pytorch_project/src/evaluate.py",
+      "name": "_error_breakdowns",
+      "kind": "function",
+      "start_line": 135,
+      "end_line": 167,
+      "signature": "_error_breakdowns(test_df, y_true, y_pred)",
+      "docstring": "Compute MAE and RMSE grouped by tyre compound and tyre age bucket.",
+      "snippet": "def _error_breakdowns(test_df: pd.DataFrame, y_true: np.ndarray, y_pred: np.ndarray) -> tuple[list[dict], list[dict]]:\n    \"\"\"Compute MAE and RMSE grouped by tyre compound and tyre age bucket.\"\"\"\n    work = test_df[[\"compound\", \"tyre_age\"]].copy()\n    work[\"err\"] = y_pred - y_true\n    work[\"abs_err\"] = np.abs(work[\"err\"])\n    work[\"sq_err\"] = work[\"err\"] ** 2\n\n    by_compound = []\n    for comp, grp in work.groupby(\"compound\"):\n        by_compound.append({\n            \"compound\": str(comp),\n            \"n\": int(len(grp)),\n            \"mae\": round(float(grp[\"abs_err\"].mean()), 5),\n            \"rmse\": round(float(np.sqrt(grp[\"sq_err\"].mean())), 5),\n            \"mean_bias\": round(float(grp[\"err\"].mean()), 5),"
+    },
+    "src/evaluate.py:evaluate_once": {
+      "file": "src/evaluate.py",
+      "abs_path": "C:/pytorch_project/src/evaluate.py",
+      "name": "evaluate_once",
+      "kind": "function",
+      "start_line": 170,
+      "end_line": 295,
+      "signature": "evaluate_once(best_run_id=None, guard_path=config.TEST_GUARD_PATH)",
+      "docstring": "Load the best MLflow model and evaluate it on TEST exactly once.",
+      "snippet": "def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST_GUARD_PATH) -> dict:\n    \"\"\"Load the best MLflow model and evaluate it on TEST exactly once.\"\"\"\n    check_test_guard(guard_path)\n    seed_everything(config.SEED)\n\n    run_id = best_run_id or find_best_run_id()\n    exp_id = setup_mlflow()\n\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=False)\n    baseline = compute_baseline(arrays[\"y_train\"], arrays[\"y_val\"], arrays[\"y_test\"])\n\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    test_loader = make_test_loader(arrays[\"X_test\"], arrays[\"y_test\"])\n    loss_fn = make_loss_fn()\n    eval_res = evaluate_loader(model, test_loader, loss_fn)"
+    },
+    "src/evaluate.py:main": {
+      "file": "src/evaluate.py",
+      "abs_path": "C:/pytorch_project/src/evaluate.py",
+      "name": "main",
+      "kind": "function",
+      "start_line": 298,
+      "end_line": 302,
+      "signature": "main()",
+      "docstring": "",
+      "snippet": "def main() -> None:\n    parser = argparse.ArgumentParser(description=\"Evaluate best MLflow model on TEST set once.\")\n    parser.add_argument(\"--run-id\", type=str, default=None, help=\"Explicit MLflow run ID to load.\")\n    args = parser.parse_args()\n    evaluate_once(best_run_id=args.run_id)"
+    },
+    "src/export_results.py:_read_json": {
+      "file": "src/export_results.py",
+      "abs_path": "C:/pytorch_project/src/export_results.py",
+      "name": "_read_json",
+      "kind": "function",
+      "start_line": 25,
+      "end_line": 28,
+      "signature": "_read_json(path)",
+      "docstring": "",
+      "snippet": "def _read_json(path: Path) -> dict | None:\n    if not path.exists():\n        return None\n    return json.loads(path.read_text(encoding=\"utf-8\"))"
+    },
+    "src/export_results.py:_write_json": {
+      "file": "src/export_results.py",
+      "abs_path": "C:/pytorch_project/src/export_results.py",
+      "name": "_write_json",
+      "kind": "function",
+      "start_line": 31,
+      "end_line": 35,
+      "signature": "_write_json(name, data)",
+      "docstring": "",
+      "snippet": "def _write_json(name: str, data: Any) -> Path:\n    config.PUBLIC_DATA_DIR.mkdir(parents=True, exist_ok=True)\n    out = config.PUBLIC_DATA_DIR / name\n    out.write_text(json.dumps(data, indent=2), encoding=\"utf-8\")\n    return out"
+    },
+    "src/export_results.py:_fetch_metric_history": {
+      "file": "src/export_results.py",
+      "abs_path": "C:/pytorch_project/src/export_results.py",
+      "name": "_fetch_metric_history",
+      "kind": "function",
+      "start_line": 38,
+      "end_line": 51,
+      "signature": "_fetch_metric_history(client, run_id, keys)",
+      "docstring": "Read per-epoch logged metrics from MLflow and merge by step.",
+      "snippet": "def _fetch_metric_history(client: MlflowClient, run_id: str, keys: tuple[str, ...]) -> list[dict]:\n    \"\"\"Read per-epoch logged metrics from MLflow and merge by step.\"\"\"\n    by_step: dict[int, dict[str, Any]] = {}\n    for k in keys:\n        try:\n            pts = client.get_metric_history(run_id, k)\n        except Exception:\n            continue\n        for p in pts:\n            ep = int(p.step)\n            if ep <= 0:\n                continue\n            by_step.setdefault(ep, {\"epoch\": ep})[k] = round(float(p.value), 6)\n    return [by_step[s] for s in sorted(by_step)]"
+    },
+    "src/export_results.py:_list_artifacts_recursive": {
+      "file": "src/export_results.py",
+      "abs_path": "C:/pytorch_project/src/export_results.py",
+      "name": "_list_artifacts_recursive",
+      "kind": "function",
+      "start_line": 54,
+      "end_line": 66,
+      "signature": "_list_artifacts_recursive(client, run_id, path='')",
+      "docstring": "List artifact paths and sizes for an MLflow run.",
+      "snippet": "def _list_artifacts_recursive(client: MlflowClient, run_id: str, path: str = \"\") -> list[dict]:\n    \"\"\"List artifact paths and sizes for an MLflow run.\"\"\"\n    items = []\n    try:\n        entries = client.list_artifacts(run_id, path)\n    except Exception:\n        return items\n    for e in entries:\n        if e.is_dir:\n            items.extend(_list_artifacts_recursive(client, run_id, e.path))\n        else:\n            items.append({\"path\": e.path, \"size_bytes\": int(e.file_size or 0)})\n    return items"
+    },
+    "src/export_results.py:build_mlflow_runs_payload": {
+      "file": "src/export_results.py",
+      "abs_path": "C:/pytorch_project/src/export_results.py",
+      "name": "build_mlflow_runs_payload",
+      "kind": "function",
+      "start_line": 69,
+      "end_line": 128,
+      "signature": "build_mlflow_runs_payload()",
+      "docstring": "Export all MLflow runs from sqlite:///mlflow.db plus per-epoch trial histories.",
+      "snippet": "def build_mlflow_runs_payload() -> tuple[dict, dict[str, list[dict]]]:\n    \"\"\"Export all MLflow runs from sqlite:///mlflow.db plus per-epoch trial histories.\"\"\"\n    setup_mlflow()\n    client = MlflowClient()\n    exp = client.get_experiment_by_name(config.MLFLOW_EXPERIMENT)\n    if exp is None:\n        return {\"experiment\": config.MLFLOW_EXPERIMENT, \"runs\": [], \"mlflow_ui_cmd\": \"\"}, {}\n\n    runs = client.search_runs(\n        experiment_ids=[exp.experiment_id],\n        order_by=[\"attributes.start_time DESC\"],\n        max_results=500,\n    )\n    run_rows = []\n    histories: dict[str, list[dict]] = {}"
+    },
+    "src/export_results.py:build_degradation_curves": {
+      "file": "src/export_results.py",
+      "abs_path": "C:/pytorch_project/src/export_results.py",
+      "name": "build_degradation_curves",
+      "kind": "function",
+      "start_line": 131,
+      "end_line": 199,
+      "signature": "build_degradation_curves(best_run_id)",
+      "docstring": "Generate what-if predicted delta_s curves (tyre_age 1..35) for each dry compound\nusing the best MLflow model across representative circuits.",
+      "snippet": "def build_degradation_curves(best_run_id: str | None) -> dict:\n    \"\"\"\n    Generate what-if predicted delta_s curves (tyre_age 1..35) for each dry compound\n    using the best MLflow model across representative circuits.\n    \"\"\"\n    df = load_lap_table()\n    circuits = sorted(df[\"circuit\"].dropna().unique().tolist())\n    defaults = {\n        \"lap_number\": 25,\n        \"track_temperature\": round(float(df[\"track_temperature\"].median()), 1),\n        \"air_temperature\": round(float(df[\"air_temperature\"].median()), 1),\n        \"humidity\": round(float(df[\"humidity\"].median()), 1),\n    }\n\n    # Empirical mean curve from the clean dataset (for reference comparison)"
+    },
+    "src/export_results.py:build_explain_data": {
+      "file": "src/export_results.py",
+      "abs_path": "C:/pytorch_project/src/export_results.py",
+      "name": "build_explain_data",
+      "kind": "function",
+      "start_line": 202,
+      "end_line": 355,
+      "signature": "build_explain_data(build_stats, splits_meta, batch_trace, tuning_summary, overfit_summary, test_results, mlflow_payload)",
+      "docstring": "Build the 8 viva Q&A answers populated strictly from THIS project's real JSON numbers.",
+      "snippet": "def build_explain_data(\n    build_stats: dict | None,\n    splits_meta: dict | None,\n    batch_trace: dict | None,\n    tuning_summary: dict | None,\n    overfit_summary: dict | None,\n    test_results: dict | None,\n    mlflow_payload: dict,\n) -> dict:\n    \"\"\"Build the 8 viva Q&A answers populated strictly from THIS project's real JSON numbers.\"\"\"\n    best_run_id = (tuning_summary or {}).get(\"best_run_id\") or (test_results or {}).get(\"best_run_id\")\n    best_run = next((r for r in mlflow_payload.get(\"runs\", []) if r[\"run_id\"] == best_run_id), None)\n    artifact_paths = [a[\"path\"] for a in (best_run or {}).get(\"artifacts\", [])]\n\n    trace_summary = \"N/A\""
+    },
+    "src/export_results.py:export_all": {
+      "file": "src/export_results.py",
+      "abs_path": "C:/pytorch_project/src/export_results.py",
+      "name": "export_all",
+      "kind": "function",
+      "start_line": 358,
+      "end_line": 446,
+      "signature": "export_all()",
+      "docstring": "Write all static JSON files under public/data/ and refresh code_map.json.",
+      "snippet": "def export_all() -> dict:\n    \"\"\"Write all static JSON files under public/data/ and refresh code_map.json.\"\"\"\n    build_stats = _read_json(config.BUILD_STATS_PATH)\n    splits_meta = _read_json(config.SPLITS_PATH)\n    batch_trace = _read_json(config.BATCH_TRACE_PATH)\n    tuning_summary = _read_json(config.TUNING_SUMMARY_PATH)\n    overfit_summary = _read_json(config.OVERFIT_SUMMARY_PATH)\n    test_results = _read_json(config.TEST_RESULTS_PATH)\n\n    mlflow_payload, histories = build_mlflow_runs_payload()\n    best_run_id = (tuning_summary or {}).get(\"best_run_id\") or find_best_model_run()\n\n    # 1. summary.json\n    summary = {\n        \"project\": \"F1 Tyre Lab\","
+    },
+    "src/export_results.py:main": {
+      "file": "src/export_results.py",
+      "abs_path": "C:/pytorch_project/src/export_results.py",
+      "name": "main",
+      "kind": "function",
+      "start_line": 449,
+      "end_line": 450,
+      "signature": "main()",
+      "docstring": "",
+      "snippet": "def main() -> None:\n    export_all()"
+    },
+    "src/model.py:TyreMLP": {
+      "file": "src/model.py",
+      "abs_path": "C:/pytorch_project/src/model.py",
+      "name": "TyreMLP",
+      "kind": "class",
+      "start_line": 16,
+      "end_line": 46,
+      "signature": "class TyreMLP(nn.Module)",
+      "docstring": "Feed-forward MLP with 1-3 hidden layers (Linear -> ReLU -> Dropout) and 1 scalar output.",
+      "snippet": "class TyreMLP(nn.Module):\n    \"\"\"Feed-forward MLP with 1-3 hidden layers (Linear -> ReLU -> Dropout) and 1 scalar output.\"\"\"\n\n    def __init__(\n        self,\n        input_dim: int,\n        n_layers: int = 2,\n        units: int = 64,\n        dropout: float = 0.1,\n    ):\n        super().__init__()\n        if not 1 <= n_layers <= 3:\n            raise ValueError(f\"n_layers must be between 1 and 3, got {n_layers}\")\n        self.input_dim = int(input_dim)\n        self.n_layers = int(n_layers)"
+    },
+    "src/model.py:TyreMLP.__init__": {
+      "file": "src/model.py",
+      "abs_path": "C:/pytorch_project/src/model.py",
+      "name": "TyreMLP.__init__",
+      "kind": "method",
+      "start_line": 19,
+      "end_line": 43,
+      "signature": "__init__(self, input_dim, n_layers=2, units=64, dropout=0.1)",
+      "docstring": "",
+      "snippet": "    def __init__(\n        self,\n        input_dim: int,\n        n_layers: int = 2,\n        units: int = 64,\n        dropout: float = 0.1,\n    ):\n        super().__init__()\n        if not 1 <= n_layers <= 3:\n            raise ValueError(f\"n_layers must be between 1 and 3, got {n_layers}\")\n        self.input_dim = int(input_dim)\n        self.n_layers = int(n_layers)\n        self.units = int(units)\n        self.dropout = float(dropout)\n"
+    },
+    "src/model.py:TyreMLP.forward": {
+      "file": "src/model.py",
+      "abs_path": "C:/pytorch_project/src/model.py",
+      "name": "TyreMLP.forward",
+      "kind": "method",
+      "start_line": 45,
+      "end_line": 46,
+      "signature": "forward(self, x)",
+      "docstring": "",
+      "snippet": "    def forward(self, x: torch.Tensor) -> torch.Tensor:\n        return self.net(x)"
+    },
+    "src/model.py:count_parameters": {
+      "file": "src/model.py",
+      "abs_path": "C:/pytorch_project/src/model.py",
+      "name": "count_parameters",
+      "kind": "function",
+      "start_line": 49,
+      "end_line": 51,
+      "signature": "count_parameters(model)",
+      "docstring": "Count trainable parameters in a PyTorch module.",
+      "snippet": "def count_parameters(model: nn.Module) -> int:\n    \"\"\"Count trainable parameters in a PyTorch module.\"\"\"\n    return int(sum(p.numel() for p in model.parameters() if p.requires_grad))"
+    },
+    "src/model.py:trace_batch": {
+      "file": "src/model.py",
+      "abs_path": "C:/pytorch_project/src/model.py",
+      "name": "trace_batch",
+      "kind": "function",
+      "start_line": 54,
+      "end_line": 123,
+      "signature": "trace_batch(model, batch, save_path=config.BATCH_TRACE_PATH)",
+      "docstring": "Pass one real batch through the model and record the tensor shape,\nparameter count, min/max/mean after EVERY layer.",
+      "snippet": "def trace_batch(\n    model: TyreMLP,\n    batch: torch.Tensor | tuple[torch.Tensor, ...],\n    save_path: Path | None = config.BATCH_TRACE_PATH,\n) -> dict:\n    \"\"\"\n    Pass one real batch through the model and record the tensor shape,\n    parameter count, min/max/mean after EVERY layer.\n    \"\"\"\n    x = batch[0] if isinstance(batch, (tuple, list)) else batch\n    was_training = model.training\n    model.eval()\n\n    steps: list[dict] = []\n    with torch.no_grad():"
+    },
+    "src/predict.py:validate_lap_input": {
+      "file": "src/predict.py",
+      "abs_path": "C:/pytorch_project/src/predict.py",
+      "name": "validate_lap_input",
+      "kind": "function",
+      "start_line": 33,
+      "end_line": 72,
+      "signature": "validate_lap_input(payload)",
+      "docstring": "Validate a single lap payload and raise ValueError with a clear message\nfor any missing, non-numeric, non-finite, or physically impossible input.",
+      "snippet": "def validate_lap_input(payload: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"\n    Validate a single lap payload and raise ValueError with a clear message\n    for any missing, non-numeric, non-finite, or physically impossible input.\n    \"\"\"\n    if not isinstance(payload, dict):\n        raise ValueError(\"Input must be a JSON object.\")\n\n    cleaned: dict[str, Any] = {}\n    for col in config.NUMERIC_FEATURES:\n        if col not in payload or payload[col] is None or payload[col] == \"\":\n            raise ValueError(f\"Missing required numeric field '{col}'.\")\n        try:\n            val = float(payload[col])\n        except (TypeError, ValueError) as exc:"
+    },
+    "src/predict.py:find_best_model_run": {
+      "file": "src/predict.py",
+      "abs_path": "C:/pytorch_project/src/predict.py",
+      "name": "find_best_model_run",
+      "kind": "function",
+      "start_line": 75,
+      "end_line": 92,
+      "signature": "find_best_model_run()",
+      "docstring": "Return the run_id of the best MLflow run that has a logged model, or None.",
+      "snippet": "def find_best_model_run() -> str | None:\n    \"\"\"Return the run_id of the best MLflow run that has a logged model, or None.\"\"\"\n    try:\n        setup_mlflow()\n        exp = mlflow.get_experiment_by_name(config.MLFLOW_EXPERIMENT)\n        if exp is None:\n            return None\n        runs = mlflow.search_runs(\n            experiment_ids=[exp.experiment_id],\n            filter_string=\"tags.is_best_trial = 'true'\",\n            order_by=[\"metrics.best_val_mae ASC\"],\n            max_results=1,\n        )\n        if runs.empty:\n            return None"
+    },
+    "src/predict.py:load_bundle": {
+      "file": "src/predict.py",
+      "abs_path": "C:/pytorch_project/src/predict.py",
+      "name": "load_bundle",
+      "kind": "function",
+      "start_line": 96,
+      "end_line": 106,
+      "signature": "load_bundle(run_id)",
+      "docstring": "Load PyTorch model and preprocessor.joblib directly from MLflow artifacts.",
+      "snippet": "def load_bundle(run_id: str) -> tuple[torch.nn.Module, Any]:\n    \"\"\"Load PyTorch model and preprocessor.joblib directly from MLflow artifacts.\"\"\"\n    setup_mlflow()\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    model.eval()\n    prep_local = mlflow.artifacts.download_artifacts(\n        run_id=run_id,\n        artifact_path=\"preprocessor.joblib\",\n    )\n    preprocessor = joblib.load(prep_local)\n    return model, preprocessor"
+    },
+    "src/predict.py:predict_one": {
+      "file": "src/predict.py",
+      "abs_path": "C:/pytorch_project/src/predict.py",
+      "name": "predict_one",
+      "kind": "function",
+      "start_line": 109,
+      "end_line": 128,
+      "signature": "predict_one(payload, run_id=None)",
+      "docstring": "Validate input, load best MLflow model bundle, and predict delta_s.",
+      "snippet": "def predict_one(payload: dict[str, Any], run_id: str | None = None) -> dict[str, Any]:\n    \"\"\"Validate input, load best MLflow model bundle, and predict delta_s.\"\"\"\n    cleaned = validate_lap_input(payload)\n    target_run_id = run_id or find_best_model_run()\n    if target_run_id is None:\n        raise FileNotFoundError(\"No trained MLflow model found. Run `python -m src.tune` first.\")\n\n    model, preprocessor = load_bundle(target_run_id)\n    row_df = pd.DataFrame([cleaned], columns=config.FEATURE_COLS)\n    X = preprocessor.transform(row_df).astype(\"float32\")\n\n    with torch.no_grad():\n        pred = float(model(torch.tensor(X, dtype=torch.float32)).item())\n\n    return {"
+    },
+    "src/predict.py:main": {
+      "file": "src/predict.py",
+      "abs_path": "C:/pytorch_project/src/predict.py",
+      "name": "main",
+      "kind": "function",
+      "start_line": 131,
+      "end_line": 161,
+      "signature": "main()",
+      "docstring": "",
+      "snippet": "def main() -> None:\n    parser = argparse.ArgumentParser(description=\"Predict delta_s for one F1 lap from MLflow model.\")\n    parser.add_argument(\"--json\", type=str, default=None, help=\"JSON string describing one lap.\")\n    parser.add_argument(\"--example\", action=\"store_true\", help=\"Run prediction on a valid example lap.\")\n    parser.add_argument(\"--run-id\", type=str, default=None, help=\"Optional MLflow run ID.\")\n    parser.add_argument(\"--tyre-age\", type=int, default=None)\n    parser.add_argument(\"--lap-number\", type=int, default=None)\n    parser.add_argument(\"--track-temperature\", type=float, default=None)\n    parser.add_argument(\"--air-temperature\", type=float, default=None)\n    parser.add_argument(\"--humidity\", type=float, default=None)\n    parser.add_argument(\"--compound\", type=str, default=None)\n    parser.add_argument(\"--circuit\", type=str, default=None)\n    args = parser.parse_args()\n\n    if args.example:"
+    },
+    "src/server.py:make_handler": {
+      "file": "src/server.py",
+      "abs_path": "C:/pytorch_project/src/server.py",
+      "name": "make_handler",
+      "kind": "function",
+      "start_line": 21,
+      "end_line": 99,
+      "signature": "make_handler(public_dir=config.PUBLIC_DIR, predictor_fn=predict_one, best_run_finder=find_best_model_run)",
+      "docstring": "Build an HTTP request handler class with injectable dependencies for tests.",
+      "snippet": "def make_handler(\n    public_dir: Path = config.PUBLIC_DIR,\n    predictor_fn: Callable[[dict], dict] = predict_one,\n    best_run_finder: Callable[[], str | None] = find_best_model_run,\n):\n    \"\"\"Build an HTTP request handler class with injectable dependencies for tests.\"\"\"\n\n    class LabHandler(SimpleHTTPRequestHandler):\n        def __init__(self, *args, **kwargs):\n            super().__init__(*args, directory=str(public_dir), **kwargs)\n\n        def end_headers(self):\n            # Disable caching so updated JSON/JS/CSS always reload immediately.\n            self.send_header(\"Cache-Control\", \"no-store, no-cache, must-revalidate, max-age=0\")\n            self.send_header(\"Pragma\", \"no-cache\")"
+    },
+    "src/server.py:create_server": {
+      "file": "src/server.py",
+      "abs_path": "C:/pytorch_project/src/server.py",
+      "name": "create_server",
+      "kind": "function",
+      "start_line": 102,
+      "end_line": 105,
+      "signature": "create_server(host='127.0.0.1', port=8000, **handler_kwargs)",
+      "docstring": "Create a ThreadingHTTPServer bound to (host, port).",
+      "snippet": "def create_server(host: str = \"127.0.0.1\", port: int = 8000, **handler_kwargs) -> ThreadingHTTPServer:\n    \"\"\"Create a ThreadingHTTPServer bound to (host, port).\"\"\"\n    handler_cls = make_handler(**handler_kwargs)\n    return ThreadingHTTPServer((host, port), handler_cls)"
+    },
+    "src/server.py:main": {
+      "file": "src/server.py",
+      "abs_path": "C:/pytorch_project/src/server.py",
+      "name": "main",
+      "kind": "function",
+      "start_line": 108,
+      "end_line": 121,
+      "signature": "main()",
+      "docstring": "",
+      "snippet": "def main() -> None:\n    parser = argparse.ArgumentParser(description=\"Serve F1 Tyre Lab dashboard and /api/predict.\")\n    parser.add_argument(\"--host\", default=\"127.0.0.1\")\n    parser.add_argument(\"--port\", type=int, default=8000)\n    args = parser.parse_args()\n\n    srv = create_server(args.host, args.port)\n    print(f\"F1 Tyre Lab serving http://{args.host}:{args.port} (Ctrl+C to stop)\")\n    try:\n        srv.serve_forever()\n    except KeyboardInterrupt:\n        print(\"\\nShutting down server.\")\n    finally:\n        srv.server_close()"
+    },
+    "src/train.py:make_loss_fn": {
+      "file": "src/train.py",
+      "abs_path": "C:/pytorch_project/src/train.py",
+      "name": "make_loss_fn",
+      "kind": "function",
+      "start_line": 23,
+      "end_line": 36,
+      "signature": "make_loss_fn(delta=config.HUBER_DELTA)",
+      "docstring": "Create HuberLoss(delta=1.0).\n\nWhy HuberLoss instead of MSE or L1?\n  - MSE squares residuals (e^2), so rare drying-track/traffic outliers like\n    delta_s = -26s or +19s dominate the gradient and destabilise training.\n  - L1 (|e|) is robust to outliers, but its gradient jumps abruptly at e=0,\n    which slows smooth convergence near the optimum.\n  - Huber behaves quadratically (0.5 * e^2) when |e| <= delta for smooth gradients\n    near zero, and linearly (delta * (|e| - 0.5 * delta)) when |e| > delta so\n    extreme lap outliers cannot pull the weights off course.",
+      "snippet": "def make_loss_fn(delta: float = config.HUBER_DELTA) -> nn.HuberLoss:\n    \"\"\"\n    Create HuberLoss(delta=1.0).\n\n    Why HuberLoss instead of MSE or L1?\n      - MSE squares residuals (e^2), so rare drying-track/traffic outliers like\n        delta_s = -26s or +19s dominate the gradient and destabilise training.\n      - L1 (|e|) is robust to outliers, but its gradient jumps abruptly at e=0,\n        which slows smooth convergence near the optimum.\n      - Huber behaves quadratically (0.5 * e^2) when |e| <= delta for smooth gradients\n        near zero, and linearly (delta * (|e| - 0.5 * delta)) when |e| > delta so\n        extreme lap outliers cannot pull the weights off course.\n    \"\"\"\n    return nn.HuberLoss(delta=delta)"
+    },
+    "src/train.py:make_optimizer": {
+      "file": "src/train.py",
+      "abs_path": "C:/pytorch_project/src/train.py",
+      "name": "make_optimizer",
+      "kind": "function",
+      "start_line": 39,
+      "end_line": 50,
+      "signature": "make_optimizer(model, optimizer_name, lr, weight_decay)",
+      "docstring": "Instantiate Adam or AdamW optimizer.",
+      "snippet": "def make_optimizer(\n    model: nn.Module,\n    optimizer_name: str,\n    lr: float,\n    weight_decay: float,\n) -> torch.optim.Optimizer:\n    \"\"\"Instantiate Adam or AdamW optimizer.\"\"\"\n    if optimizer_name == \"Adam\":\n        return torch.optim.Adam(model.parameters(), lr=lr, weight_decay=weight_decay)\n    if optimizer_name == \"AdamW\":\n        return torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)\n    raise ValueError(f\"Unsupported optimizer: {optimizer_name}\")"
+    },
+    "src/train.py:train_one_epoch": {
+      "file": "src/train.py",
+      "abs_path": "C:/pytorch_project/src/train.py",
+      "name": "train_one_epoch",
+      "kind": "function",
+      "start_line": 53,
+      "end_line": 85,
+      "signature": "train_one_epoch(model, loader, optimizer, loss_fn)",
+      "docstring": "Run one full training pass with explicit, commented PyTorch steps.",
+      "snippet": "def train_one_epoch(\n    model: nn.Module,\n    loader: DataLoader,\n    optimizer: torch.optim.Optimizer,\n    loss_fn: nn.Module,\n) -> float:\n    \"\"\"Run one full training pass with explicit, commented PyTorch steps.\"\"\"\n    model.train()  # enable dropout during training\n    total_loss = 0.0\n    total_samples = 0\n\n    for xb, yb in loader:\n        # 1. zero_grad: clear gradients accumulated from the previous batch\n        #    (PyTorch adds new gradients onto .grad by default).\n        optimizer.zero_grad()"
+    },
+    "src/train.py:evaluate_loader": {
+      "file": "src/train.py",
+      "abs_path": "C:/pytorch_project/src/train.py",
+      "name": "evaluate_loader",
+      "kind": "function",
+      "start_line": 88,
+      "end_line": 127,
+      "signature": "evaluate_loader(model, loader, loss_fn)",
+      "docstring": "Evaluate a DataLoader with model.eval() and torch.no_grad(), then restore train mode.",
+      "snippet": "def evaluate_loader(\n    model: nn.Module,\n    loader: DataLoader,\n    loss_fn: nn.Module,\n) -> dict:\n    \"\"\"Evaluate a DataLoader with model.eval() and torch.no_grad(), then restore train mode.\"\"\"\n    was_training = model.training\n    # Switch to eval mode so dropout is disabled during scoring.\n    model.eval()\n\n    total_loss = 0.0\n    total_samples = 0\n    preds_all: list[np.ndarray] = []\n    targets_all: list[np.ndarray] = []\n"
+    },
+    "src/train.py:find_overfitting_epoch": {
+      "file": "src/train.py",
+      "abs_path": "C:/pytorch_project/src/train.py",
+      "name": "find_overfitting_epoch",
+      "kind": "function",
+      "start_line": 130,
+      "end_line": 138,
+      "signature": "find_overfitting_epoch(history)",
+      "docstring": "Find the first epoch where validation loss rises while training loss falls.\nReturns the 1-based epoch number, or None if never observed.",
+      "snippet": "def find_overfitting_epoch(history: list[dict]) -> int | None:\n    \"\"\"\n    Find the first epoch where validation loss rises while training loss falls.\n    Returns the 1-based epoch number, or None if never observed.\n    \"\"\"\n    for prev, curr in zip(history, history[1:]):\n        if curr[\"train_loss\"] < prev[\"train_loss\"] and curr[\"val_loss\"] > prev[\"val_loss\"]:\n            return int(curr[\"epoch\"])\n    return None"
+    },
+    "src/train.py:fit_model": {
+      "file": "src/train.py",
+      "abs_path": "C:/pytorch_project/src/train.py",
+      "name": "fit_model",
+      "kind": "function",
+      "start_line": 141,
+      "end_line": 219,
+      "signature": "fit_model(model, train_loader, val_loader, optimizer, loss_fn=None, max_epochs=config.MAX_EPOCHS, patience=config.EARLY_STOP_PATIENCE, lr_patience=config.LR_SCHEDULER_PATIENCE, lr_factor=config.LR_SCHEDULER_FACTOR, epoch_callback=None)",
+      "docstring": "Train model with ReduceLROnPlateau and early stopping on val_mae,\nrestoring the best weights at the end.",
+      "snippet": "def fit_model(\n    model: nn.Module,\n    train_loader: DataLoader,\n    val_loader: DataLoader,\n    optimizer: torch.optim.Optimizer,\n    loss_fn: nn.Module | None = None,\n    max_epochs: int = config.MAX_EPOCHS,\n    patience: int = config.EARLY_STOP_PATIENCE,\n    lr_patience: int = config.LR_SCHEDULER_PATIENCE,\n    lr_factor: float = config.LR_SCHEDULER_FACTOR,\n    epoch_callback: Callable[[int, dict], bool | None] | None = None,\n) -> dict:\n    \"\"\"\n    Train model with ReduceLROnPlateau and early stopping on val_mae,\n    restoring the best weights at the end."
+    },
+    "src/train.py:plot_loss_curve": {
+      "file": "src/train.py",
+      "abs_path": "C:/pytorch_project/src/train.py",
+      "name": "plot_loss_curve",
+      "kind": "function",
+      "start_line": 222,
+      "end_line": 257,
+      "signature": "plot_loss_curve(history, best_epoch, overfit_epoch, save_path, title='Training vs Validation Huber Loss')",
+      "docstring": "Save a clean dark-themed loss curve PNG marking best epoch and overfitting epoch.",
+      "snippet": "def plot_loss_curve(\n    history: list[dict],\n    best_epoch: int,\n    overfit_epoch: int | None,\n    save_path: Path,\n    title: str = \"Training vs Validation Huber Loss\",\n) -> Path:\n    \"\"\"Save a clean dark-themed loss curve PNG marking best epoch and overfitting epoch.\"\"\"\n    epochs = [h[\"epoch\"] for h in history]\n    train_l = [h[\"train_loss\"] for h in history]\n    val_l = [h[\"val_loss\"] for h in history]\n\n    fig, ax = plt.subplots(figsize=(7.5, 4.2), facecolor=\"#171a21\")\n    ax.set_facecolor(\"#171a21\")\n    ax.plot(epochs, train_l, color=\"#56B4E9\", linewidth=2, label=\"Train loss\")"
+    },
+    "src/tune.py:get_git_commit": {
+      "file": "src/tune.py",
+      "abs_path": "C:/pytorch_project/src/tune.py",
+      "name": "get_git_commit",
+      "kind": "function",
+      "start_line": 29,
+      "end_line": 40,
+      "signature": "get_git_commit()",
+      "docstring": "Return the short git commit hash, or 'unknown' if unavailable.",
+      "snippet": "def get_git_commit() -> str:\n    \"\"\"Return the short git commit hash, or 'unknown' if unavailable.\"\"\"\n    try:\n        out = subprocess.check_output(\n            [\"git\", \"rev-parse\", \"--short\", \"HEAD\"],\n            cwd=config.ROOT,\n            stderr=subprocess.DEVNULL,\n            text=True,\n        )\n        return out.strip() or \"unknown\"\n    except Exception:\n        return \"unknown\""
+    },
+    "src/tune.py:setup_mlflow": {
+      "file": "src/tune.py",
+      "abs_path": "C:/pytorch_project/src/tune.py",
+      "name": "setup_mlflow",
+      "kind": "function",
+      "start_line": 43,
+      "end_line": 52,
+      "signature": "setup_mlflow()",
+      "docstring": "Configure MLflow SQLite tracking URI and return the experiment ID.",
+      "snippet": "def setup_mlflow() -> str:\n    \"\"\"Configure MLflow SQLite tracking URI and return the experiment ID.\"\"\"\n    mlflow.set_tracking_uri(config.MLFLOW_TRACKING_URI)\n    exp = mlflow.get_experiment_by_name(config.MLFLOW_EXPERIMENT)\n    if exp is None:\n        return mlflow.create_experiment(\n            name=config.MLFLOW_EXPERIMENT,\n            artifact_location=config.MLFLOW_ARTIFACT_DIR.as_uri(),\n        )\n    return exp.experiment_id"
+    },
+    "src/tune.py:suggest_hyperparams": {
+      "file": "src/tune.py",
+      "abs_path": "C:/pytorch_project/src/tune.py",
+      "name": "suggest_hyperparams",
+      "kind": "function",
+      "start_line": 55,
+      "end_line": 68,
+      "signature": "suggest_hyperparams(trial)",
+      "docstring": "Sample one hyperparameter configuration from config.SEARCH_SPACE.",
+      "snippet": "def suggest_hyperparams(trial: optuna.Trial) -> dict:\n    \"\"\"Sample one hyperparameter configuration from config.SEARCH_SPACE.\"\"\"\n    sp = config.SEARCH_SPACE\n    return {\n        \"lr\": float(trial.suggest_float(\"lr\", sp[\"lr\"][\"low\"], sp[\"lr\"][\"high\"], log=True)),\n        \"n_layers\": int(trial.suggest_int(\"n_layers\", sp[\"n_layers\"][\"low\"], sp[\"n_layers\"][\"high\"])),\n        \"units\": int(trial.suggest_categorical(\"units\", sp[\"units\"][\"choices\"])),\n        \"dropout\": float(trial.suggest_float(\"dropout\", sp[\"dropout\"][\"low\"], sp[\"dropout\"][\"high\"])),\n        \"weight_decay\": float(\n            trial.suggest_float(\"weight_decay\", sp[\"weight_decay\"][\"low\"], sp[\"weight_decay\"][\"high\"], log=True)\n        ),\n        \"batch_size\": int(trial.suggest_categorical(\"batch_size\", sp[\"batch_size\"][\"choices\"])),\n        \"optimizer\": str(trial.suggest_categorical(\"optimizer\", sp[\"optimizer\"][\"choices\"])),\n    }"
+    },
+    "src/tune.py:_compute_importances": {
+      "file": "src/tune.py",
+      "abs_path": "C:/pytorch_project/src/tune.py",
+      "name": "_compute_importances",
+      "kind": "function",
+      "start_line": 71,
+      "end_line": 80,
+      "signature": "_compute_importances(study)",
+      "docstring": "Compute Optuna parameter importances safely (needs >= 2 completed trials).",
+      "snippet": "def _compute_importances(study: optuna.Study) -> dict[str, float]:\n    \"\"\"Compute Optuna parameter importances safely (needs >= 2 completed trials).\"\"\"\n    completed = [t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE]\n    if len(completed) < 2:\n        return {}\n    try:\n        imp = optuna.importance.get_param_importances(study)\n        return {k: round(float(v), 6) for k, v in imp.items()}\n    except Exception:\n        return {}"
+    },
+    "src/tune.py:_run_overfit_ablation": {
+      "file": "src/tune.py",
+      "abs_path": "C:/pytorch_project/src/tune.py",
+      "name": "_run_overfit_ablation",
+      "kind": "function",
+      "start_line": 83,
+      "end_line": 184,
+      "signature": "_run_overfit_ablation(best_params, arrays, input_dim, parent_run_id, common_tags, overfit_epochs=config.OVERFIT_RUN_EPOCHS)",
+      "docstring": "Run best config WITH regularisation vs WITHOUT regularisation (dropout=0, weight_decay=0)\nas two nested MLflow runs to quantify the overfitting effect.",
+      "snippet": "def _run_overfit_ablation(\n    best_params: dict,\n    arrays: dict,\n    input_dim: int,\n    parent_run_id: str,\n    common_tags: dict[str, str],\n    overfit_epochs: int = config.OVERFIT_RUN_EPOCHS,\n) -> dict:\n    \"\"\"\n    Run best config WITH regularisation vs WITHOUT regularisation (dropout=0, weight_decay=0)\n    as two nested MLflow runs to quantify the overfitting effect.\n    \"\"\"\n    results = {}\n    variants = [\n        (\"with_regularization\", float(best_params[\"dropout\"]), float(best_params[\"weight_decay\"])),"
+    },
+    "src/tune.py:_log_best_model_bundle": {
+      "file": "src/tune.py",
+      "abs_path": "C:/pytorch_project/src/tune.py",
+      "name": "_log_best_model_bundle",
+      "kind": "function",
+      "start_line": 187,
+      "end_line": 235,
+      "signature": "_log_best_model_bundle(best_run_id, best_params, best_state, arrays, meta, common_tags)",
+      "docstring": "Log the PyTorch model (signature + input_example), preprocessor, trace, and requirements into the best trial run.",
+      "snippet": "def _log_best_model_bundle(\n    best_run_id: str,\n    best_params: dict,\n    best_state: dict,\n    arrays: dict,\n    meta: dict,\n    common_tags: dict[str, str],\n) -> None:\n    \"\"\"Log the PyTorch model (signature + input_example), preprocessor, trace, and requirements into the best trial run.\"\"\"\n    input_dim = meta[\"input_dim\"]\n    best_model = TyreMLP(\n        input_dim=input_dim,\n        n_layers=best_params[\"n_layers\"],\n        units=best_params[\"units\"],\n        dropout=best_params[\"dropout\"],"
+    },
+    "src/tune.py:run_tuning": {
+      "file": "src/tune.py",
+      "abs_path": "C:/pytorch_project/src/tune.py",
+      "name": "run_tuning",
+      "kind": "function",
+      "start_line": 238,
+      "end_line": 462,
+      "signature": "run_tuning(n_trials=config.DEFAULT_TRIALS, max_epochs=config.MAX_EPOCHS)",
+      "docstring": "Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.",
+      "snippet": "def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.MAX_EPOCHS) -> dict:\n    \"\"\"Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.\"\"\"\n    seed_everything(config.SEED)\n    config.OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=True)\n    input_dim = meta[\"input_dim\"]\n\n    exp_id = setup_mlflow()\n    git_commit = get_git_commit()\n    common_tags = {\n        \"model_type\": \"TyreMLP\",\n        \"dataset_version\": config.DATASET_VERSION,\n        \"git_commit\": git_commit,\n        \"seed\": str(config.SEED),\n    }"
+    },
+    "src/tune.py:main": {
+      "file": "src/tune.py",
+      "abs_path": "C:/pytorch_project/src/tune.py",
+      "name": "main",
+      "kind": "function",
+      "start_line": 465,
+      "end_line": 470,
+      "signature": "main()",
+      "docstring": "",
+      "snippet": "def main() -> None:\n    parser = argparse.ArgumentParser(description=\"Tune F1 Tyre Degradation MLP with Optuna + MLflow.\")\n    parser.add_argument(\"--trials\", type=int, default=config.DEFAULT_TRIALS, help=\"Number of Optuna trials.\")\n    parser.add_argument(\"--max-epochs\", type=int, default=config.MAX_EPOCHS, help=\"Max epochs per trial.\")\n    args = parser.parse_args()\n    run_tuning(n_trials=args.trials, max_epochs=args.max_epochs)"
+    }
+  },
+  "glossary": {
+    "overview_problem": {
+      "id": "overview_problem",
+      "title": "Prediction Problem",
+      "description": "Regression task predicting how much slower or faster a clean dry race lap is relative to that driver's own median pace in the same race.",
+      "why": "Centering around each driver's race median removes car and driver speed differences so the model focuses on tyre wear and stint conditions.",
+      "formula": "delta_s = adj_time_s - median(adj_time_s | session_key, driver_number)",
+      "symbols": {
+        "delta_s": "Target variable in seconds (negative = faster than median, positive = slower)",
+        "adj_time_s": "Fuel-adjusted lap time in seconds",
+        "session_key": "Unique identifier for one Formula 1 race"
+      },
+      "limitation": "Tyre wear is confounded with fuel burn assumptions, track evolution, traffic, and virtual/safety car laps that fall below 1.07x median.",
+      "ref": "src/build_dataset.py:build_lap_table",
+      "source": {
+        "file": "src/build_dataset.py",
+        "abs_path": "C:/pytorch_project/src/build_dataset.py",
+        "name": "build_lap_table",
+        "kind": "function",
+        "start_line": 138,
+        "end_line": 328,
+        "signature": "build_lap_table(db_path=config.DB_PATH)",
+        "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
+        "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
+      }
+    },
+    "dataset_rows": {
+      "id": "dataset_rows",
+      "title": "Final Clean Laps",
+      "description": "Total number of clean, dry Race laps kept after validation and sequential cleaning rules.",
+      "why": "Establishes sample size used across train, validation, and test splits.",
+      "formula": "final_rows = validated_race_laps - sum(removed_per_rule)",
+      "symbols": {
+        "validated_race_laps": "Laps in f1.db that passed Pydantic schema checks",
+        "removed_per_rule": "Counts dropped for null duration, out-laps, pit laps, slow laps, wet/unknown compounds, or rainfall"
+      },
+      "limitation": "One 2023 race and several wet/red-flagged laps are excluded from this dry-only dataset.",
+      "ref": "src/build_dataset.py:build_lap_table",
+      "source": {
+        "file": "src/build_dataset.py",
+        "abs_path": "C:/pytorch_project/src/build_dataset.py",
+        "name": "build_lap_table",
+        "kind": "function",
+        "start_line": 138,
+        "end_line": 328,
+        "signature": "build_lap_table(db_path=config.DB_PATH)",
+        "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
+        "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
+      }
+    },
+    "dataset_races": {
+      "id": "dataset_races",
+      "title": "Race Count (session_key)",
+      "description": "Number of distinct Grand Prix race sessions represented in the clean dataset.",
+      "why": "Races are the grouping unit for splitting so all laps of a race stay together in one split.",
+      "formula": "races = count_distinct(session_key)",
+      "symbols": {
+        "session_key": "OpenF1 integer key uniquely identifying one Race session"
+      },
+      "limitation": "With ~70 races, the 15% test split holds ~11 races, so circuit mix affects test error variance.",
+      "ref": "src/data.py:split_races",
+      "source": {
+        "file": "src/data.py",
+        "abs_path": "C:/pytorch_project/src/data.py",
+        "name": "split_races",
+        "kind": "function",
+        "start_line": 42,
+        "end_line": 81,
+        "signature": "split_races(df, group_col=config.GROUP_COL, train_frac=config.TRAIN_FRAC, val_frac=config.VAL_FRAC, test_frac=config.TEST_FRAC, seed=config.SEED)",
+        "docstring": "Split WHOLE RACES into train/val/test (70/15/15) using GroupShuffleSplit.\n\nSplitting by session_key prevents lap-level data leakage across splits:\nno race ever appears in more than one split.",
+        "snippet": "def split_races(\n    df: pd.DataFrame,\n    group_col: str = config.GROUP_COL,\n    train_frac: float = config.TRAIN_FRAC,\n    val_frac: float = config.VAL_FRAC,\n    test_frac: float = config.TEST_FRAC,\n    seed: int = config.SEED,\n) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:\n    \"\"\"\n    Split WHOLE RACES into train/val/test (70/15/15) using GroupShuffleSplit.\n\n    Splitting by session_key prevents lap-level data leakage across splits:\n    no race ever appears in more than one split.\n    \"\"\"\n    if not np.isclose(train_frac + val_frac + test_frac, 1.0):"
+      }
+    },
+    "dataset_drivers": {
+      "id": "dataset_drivers",
+      "title": "Unique Drivers",
+      "description": "Count of unique three-letter driver codes across all kept dry races.",
+      "why": "Each driver's pace is normalized against their own race median before modeling.",
+      "formula": "drivers = count_distinct(driver_code)",
+      "symbols": {
+        "driver_code": "Three-letter FIA driver acronym (e.g. VER, NOR, LEC)"
+      },
+      "limitation": "Driver codes are not model features; driver consistency differences remain as residual noise.",
+      "ref": "src/build_dataset.py:build_lap_table",
+      "source": {
+        "file": "src/build_dataset.py",
+        "abs_path": "C:/pytorch_project/src/build_dataset.py",
+        "name": "build_lap_table",
+        "kind": "function",
+        "start_line": 138,
+        "end_line": 328,
+        "signature": "build_lap_table(db_path=config.DB_PATH)",
+        "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
+        "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
+      }
+    },
+    "dataset_years": {
+      "id": "dataset_years",
+      "title": "Seasons Covered",
+      "description": "Calendar years present in the cleaned dry-race dataset.",
+      "why": "Shows temporal coverage; cars and tyre constructions evolve year to year.",
+      "formula": "years = sort(unique(year))",
+      "symbols": {
+        "year": "Formula 1 championship season year"
+      },
+      "limitation": "Random race grouping mixes seasons across splits rather than forecasting a strictly future season.",
+      "ref": "src/build_dataset.py:build_lap_table",
+      "source": {
+        "file": "src/build_dataset.py",
+        "abs_path": "C:/pytorch_project/src/build_dataset.py",
+        "name": "build_lap_table",
+        "kind": "function",
+        "start_line": 138,
+        "end_line": 328,
+        "signature": "build_lap_table(db_path=config.DB_PATH)",
+        "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
+        "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
+      }
+    },
+    "group_split": {
+      "id": "group_split",
+      "title": "Whole-Race Split (GroupShuffleSplit)",
+      "description": "Splits data 70% train / 15% val / 15% test by whole session_key races rather than individual laps.",
+      "why": "Adjacent laps from the same race share weather, circuit, and rubbering-in. Lap-level splitting would leak race context and inflate accuracy.",
+      "formula": "train_races \u2229 val_races = \u2205, train_races \u2229 test_races = \u2205, val_races \u2229 test_races = \u2205",
+      "symbols": {
+        "session_key": "Grouping column ensuring one race belongs to exactly one split",
+        "seed": "Random seed 42 used for deterministic splitting"
+      },
+      "limitation": "Because races vary in lap count and circuits, exact row fractions deviate slightly from 70/15/15.",
+      "ref": "src/data.py:split_races",
+      "source": {
+        "file": "src/data.py",
+        "abs_path": "C:/pytorch_project/src/data.py",
+        "name": "split_races",
+        "kind": "function",
+        "start_line": 42,
+        "end_line": 81,
+        "signature": "split_races(df, group_col=config.GROUP_COL, train_frac=config.TRAIN_FRAC, val_frac=config.VAL_FRAC, test_frac=config.TEST_FRAC, seed=config.SEED)",
+        "docstring": "Split WHOLE RACES into train/val/test (70/15/15) using GroupShuffleSplit.\n\nSplitting by session_key prevents lap-level data leakage across splits:\nno race ever appears in more than one split.",
+        "snippet": "def split_races(\n    df: pd.DataFrame,\n    group_col: str = config.GROUP_COL,\n    train_frac: float = config.TRAIN_FRAC,\n    val_frac: float = config.VAL_FRAC,\n    test_frac: float = config.TEST_FRAC,\n    seed: int = config.SEED,\n) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:\n    \"\"\"\n    Split WHOLE RACES into train/val/test (70/15/15) using GroupShuffleSplit.\n\n    Splitting by session_key prevents lap-level data leakage across splits:\n    no race ever appears in more than one split.\n    \"\"\"\n    if not np.isclose(train_frac + val_frac + test_frac, 1.0):"
+      }
+    },
+    "baseline_mae": {
+      "id": "baseline_mae",
+      "title": "Mean Baseline MAE",
+      "description": "Mean absolute error obtained by always predicting the training set mean delta_s for every lap.",
+      "why": "Defines the minimum bar any learned model must beat to prove it captures useful signal.",
+      "formula": "MAE = mean(|y_i - y_bar_train|)",
+      "symbols": {
+        "y_i": "Actual delta_s for lap i (seconds)",
+        "y_bar_train": "Mean delta_s computed strictly on the training split"
+      },
+      "limitation": "A constant mean ignores tyre age, compound, lap number, and weather entirely.",
+      "ref": "src/data.py:compute_baseline",
+      "source": {
+        "file": "src/data.py",
+        "abs_path": "C:/pytorch_project/src/data.py",
+        "name": "compute_baseline",
+        "kind": "function",
+        "start_line": 223,
+        "end_line": 240,
+        "signature": "compute_baseline(y_train, y_val, y_test=None)",
+        "docstring": "Predict the training mean for every lap; report val (and optionally test) MAE/RMSE.",
+        "snippet": "def compute_baseline(\n    y_train: np.ndarray,\n    y_val: np.ndarray,\n    y_test: np.ndarray | None = None,\n) -> dict:\n    \"\"\"Predict the training mean for every lap; report val (and optionally test) MAE/RMSE.\"\"\"\n    train_mean = float(np.mean(y_train))\n    val_err = y_val - train_mean\n    res = {\n        \"train_mean\": round(train_mean, 6),\n        \"val_mae\": round(float(np.mean(np.abs(val_err))), 6),\n        \"val_rmse\": round(float(np.sqrt(np.mean(val_err ** 2))), 6),\n    }\n    if y_test is not None:\n        test_err = y_test - train_mean"
+      }
+    },
+    "preprocessor": {
+      "id": "preprocessor",
+      "title": "Leak-Free Preprocessing Pipeline",
+      "description": "ColumnTransformer fitted on training rows ONLY and persisted as preprocessor.joblib.",
+      "why": "Fitting imputers or scalers on validation or test data leaks distribution statistics into training.",
+      "formula": "z = (x - mean_train) / std_train",
+      "symbols": {
+        "x": "Raw numeric feature value",
+        "mean_train": "Mean learned strictly from training rows",
+        "std_train": "Standard deviation learned strictly from training rows"
+      },
+      "limitation": "Unseen circuits at prediction time become all-zero one-hot vectors (handle_unknown='ignore').",
+      "ref": "src/data.py:build_preprocessor",
+      "source": {
+        "file": "src/data.py",
+        "abs_path": "C:/pytorch_project/src/data.py",
+        "name": "build_preprocessor",
+        "kind": "function",
+        "start_line": 114,
+        "end_line": 140,
+        "signature": "build_preprocessor(numeric_features=None, categorical_features=None)",
+        "docstring": "Create the scikit-learn ColumnTransformer:\n  - Numeric: median imputation + StandardScaler (z = (x - mean) / std)\n  - Categorical: most-frequent imputation + OneHotEncoder(handle_unknown='ignore')",
+        "snippet": "def build_preprocessor(\n    numeric_features: list[str] | None = None,\n    categorical_features: list[str] | None = None,\n) -> ColumnTransformer:\n    \"\"\"\n    Create the scikit-learn ColumnTransformer:\n      - Numeric: median imputation + StandardScaler (z = (x - mean) / std)\n      - Categorical: most-frequent imputation + OneHotEncoder(handle_unknown='ignore')\n    \"\"\"\n    num_cols = numeric_features if numeric_features is not None else config.NUMERIC_FEATURES\n    cat_cols = categorical_features if categorical_features is not None else config.CATEGORICAL_FEATURES\n\n    num_pipe = Pipeline([\n        (\"imputer\", SimpleImputer(strategy=\"median\")),\n        (\"scaler\", StandardScaler()),"
+      }
+    },
+    "standard_scaler": {
+      "id": "standard_scaler",
+      "title": "StandardScaler",
+      "description": "Centers numeric features to zero mean and scales them to unit variance using training statistics only.",
+      "why": "Neural networks train faster and more stably when inputs like lap_number (1-70) and humidity (10-95) share comparable scale.",
+      "formula": "z = (x - mu) / sigma",
+      "symbols": {
+        "x": "Imputed raw numeric value",
+        "mu": "Training-split column mean",
+        "sigma": "Training-split column standard deviation"
+      },
+      "limitation": "Outliers shift mu and sigma slightly; only training-set stats are used.",
+      "ref": "src/data.py:build_preprocessor",
+      "source": {
+        "file": "src/data.py",
+        "abs_path": "C:/pytorch_project/src/data.py",
+        "name": "build_preprocessor",
+        "kind": "function",
+        "start_line": 114,
+        "end_line": 140,
+        "signature": "build_preprocessor(numeric_features=None, categorical_features=None)",
+        "docstring": "Create the scikit-learn ColumnTransformer:\n  - Numeric: median imputation + StandardScaler (z = (x - mean) / std)\n  - Categorical: most-frequent imputation + OneHotEncoder(handle_unknown='ignore')",
+        "snippet": "def build_preprocessor(\n    numeric_features: list[str] | None = None,\n    categorical_features: list[str] | None = None,\n) -> ColumnTransformer:\n    \"\"\"\n    Create the scikit-learn ColumnTransformer:\n      - Numeric: median imputation + StandardScaler (z = (x - mean) / std)\n      - Categorical: most-frequent imputation + OneHotEncoder(handle_unknown='ignore')\n    \"\"\"\n    num_cols = numeric_features if numeric_features is not None else config.NUMERIC_FEATURES\n    cat_cols = categorical_features if categorical_features is not None else config.CATEGORICAL_FEATURES\n\n    num_pipe = Pipeline([\n        (\"imputer\", SimpleImputer(strategy=\"median\")),\n        (\"scaler\", StandardScaler()),"
+      }
+    },
+    "one_hot_encoder": {
+      "id": "one_hot_encoder",
+      "title": "OneHotEncoder",
+      "description": "Converts categorical columns (compound, circuit) into binary indicator columns with handle_unknown='ignore'.",
+      "why": "MLPs require numeric tensors without imposing a fake ordinal ranking between circuits or compounds.",
+      "formula": "e_k(c) = 1 if c == category_k else 0",
+      "symbols": {
+        "c": "Observed category value (e.g. 'MEDIUM', 'Bahrain')",
+        "category_k": "Category index learned from the training split"
+      },
+      "limitation": "Rare or unseen categories in val/test produce all-zero vectors for that feature group.",
+      "ref": "src/data.py:build_preprocessor",
+      "source": {
+        "file": "src/data.py",
+        "abs_path": "C:/pytorch_project/src/data.py",
+        "name": "build_preprocessor",
+        "kind": "function",
+        "start_line": 114,
+        "end_line": 140,
+        "signature": "build_preprocessor(numeric_features=None, categorical_features=None)",
+        "docstring": "Create the scikit-learn ColumnTransformer:\n  - Numeric: median imputation + StandardScaler (z = (x - mean) / std)\n  - Categorical: most-frequent imputation + OneHotEncoder(handle_unknown='ignore')",
+        "snippet": "def build_preprocessor(\n    numeric_features: list[str] | None = None,\n    categorical_features: list[str] | None = None,\n) -> ColumnTransformer:\n    \"\"\"\n    Create the scikit-learn ColumnTransformer:\n      - Numeric: median imputation + StandardScaler (z = (x - mean) / std)\n      - Categorical: most-frequent imputation + OneHotEncoder(handle_unknown='ignore')\n    \"\"\"\n    num_cols = numeric_features if numeric_features is not None else config.NUMERIC_FEATURES\n    cat_cols = categorical_features if categorical_features is not None else config.CATEGORICAL_FEATURES\n\n    num_pipe = Pipeline([\n        (\"imputer\", SimpleImputer(strategy=\"median\")),\n        (\"scaler\", StandardScaler()),"
+      }
+    },
+    "dataset_class": {
+      "id": "dataset_class",
+      "title": "LapDataset & DataLoaders",
+      "description": "PyTorch Dataset returning float32 (features, target) pairs; DataLoaders shuffle ONLY the training split with num_workers=0.",
+      "why": "Float32 matches PyTorch default weights and CPU execution. Shuffling train reduces gradient correlation; val/test stay unshuffled.",
+      "formula": "batch = (X[idx], y[idx]) with dtype=float32",
+      "symbols": {
+        "X": "Preprocessed feature matrix of shape (N, D)",
+        "y": "Target vector of shape (N, 1)"
+      },
+      "limitation": "All preprocessed tensors reside in RAM, which is fast for ~65k laps but wouldn't scale to huge telemetry streams.",
+      "ref": "src/data.py:LapDataset",
+      "source": {
+        "file": "src/data.py",
+        "abs_path": "C:/pytorch_project/src/data.py",
+        "name": "LapDataset",
+        "kind": "class",
+        "start_line": 169,
+        "end_line": 180,
+        "signature": "class LapDataset(Dataset)",
+        "docstring": "PyTorch Dataset returning float32 (features, target) pairs.",
+        "snippet": "class LapDataset(Dataset):\n    \"\"\"PyTorch Dataset returning float32 (features, target) pairs.\"\"\"\n\n    def __init__(self, X: np.ndarray, y: np.ndarray):\n        self.X = torch.tensor(np.asarray(X, dtype=np.float32), dtype=torch.float32)\n        self.y = torch.tensor(np.asarray(y, dtype=np.float32).reshape(-1, 1), dtype=torch.float32)\n\n    def __len__(self) -> int:\n        return int(self.X.shape[0])\n\n    def __getitem__(self, idx: int) -> tuple[torch.Tensor, torch.Tensor]:\n        return self.X[idx], self.y[idx]"
+      }
+    },
+    "model_arch": {
+      "id": "model_arch",
+      "title": "TyreMLP Architecture",
+      "description": "Configurable feed-forward neural network with 1 to 3 hidden layers (Linear -> ReLU -> Dropout) and 1 scalar regression output.",
+      "why": "Captures nonlinear interactions between tyre age, compound, lap number, and track temperature on tabular lap data.",
+      "formula": "h_l = Dropout(ReLU(W_l * h_{l-1} + b_l));  y_hat = W_out * h_L + b_out",
+      "symbols": {
+        "W_l, b_l": "Trainable weight matrix and bias vector for layer l",
+        "h_l": "Hidden activation tensor after layer l",
+        "y_hat": "Predicted delta_s in seconds"
+      },
+      "limitation": "Ignores lap-to-lap sequence history (no temporal memory across consecutive laps).",
+      "ref": "src/model.py:TyreMLP",
+      "source": {
+        "file": "src/model.py",
+        "abs_path": "C:/pytorch_project/src/model.py",
+        "name": "TyreMLP",
+        "kind": "class",
+        "start_line": 16,
+        "end_line": 46,
+        "signature": "class TyreMLP(nn.Module)",
+        "docstring": "Feed-forward MLP with 1-3 hidden layers (Linear -> ReLU -> Dropout) and 1 scalar output.",
+        "snippet": "class TyreMLP(nn.Module):\n    \"\"\"Feed-forward MLP with 1-3 hidden layers (Linear -> ReLU -> Dropout) and 1 scalar output.\"\"\"\n\n    def __init__(\n        self,\n        input_dim: int,\n        n_layers: int = 2,\n        units: int = 64,\n        dropout: float = 0.1,\n    ):\n        super().__init__()\n        if not 1 <= n_layers <= 3:\n            raise ValueError(f\"n_layers must be between 1 and 3, got {n_layers}\")\n        self.input_dim = int(input_dim)\n        self.n_layers = int(n_layers)"
+      }
+    },
+    "batch_trace": {
+      "id": "batch_trace",
+      "title": "One-Batch Tensor Shape Trace",
+      "description": "Records exact tensor shape, parameter count, min, max, mean, and std after every single layer for one real validation batch.",
+      "why": "Verifies matrix dimensions match end-to-end and makes the forward pass transparent during inspection and viva.",
+      "formula": "Linear(in -> out): (B, in) -> (B, out),  params = in * out + out",
+      "symbols": {
+        "B": "Mini-batch size (number of laps passed simultaneously)",
+        "in": "Input feature width of that layer",
+        "out": "Output feature width of that layer"
+      },
+      "limitation": "Captured in eval mode (dropout disabled), so activations show un-dropped inference behavior.",
+      "ref": "src/model.py:trace_batch",
+      "source": {
+        "file": "src/model.py",
+        "abs_path": "C:/pytorch_project/src/model.py",
+        "name": "trace_batch",
+        "kind": "function",
+        "start_line": 54,
+        "end_line": 123,
+        "signature": "trace_batch(model, batch, save_path=config.BATCH_TRACE_PATH)",
+        "docstring": "Pass one real batch through the model and record the tensor shape,\nparameter count, min/max/mean after EVERY layer.",
+        "snippet": "def trace_batch(\n    model: TyreMLP,\n    batch: torch.Tensor | tuple[torch.Tensor, ...],\n    save_path: Path | None = config.BATCH_TRACE_PATH,\n) -> dict:\n    \"\"\"\n    Pass one real batch through the model and record the tensor shape,\n    parameter count, min/max/mean after EVERY layer.\n    \"\"\"\n    x = batch[0] if isinstance(batch, (tuple, list)) else batch\n    was_training = model.training\n    model.eval()\n\n    steps: list[dict] = []\n    with torch.no_grad():"
+      }
+    },
+    "huber_loss": {
+      "id": "huber_loss",
+      "title": "Huber Loss (delta=1.0)",
+      "description": "Smooth robust regression loss combining quadratic MSE near zero error with linear L1 behavior for large outliers.",
+      "why": "MSE squares rare drying-track outliers (-26s, +19s) and destabilises gradients. L1 resists outliers but has a sharp corner at 0. Huber keeps the best of both.",
+      "formula": "L(e) = 0.5 * e^2 if |e| <= d else d * (|e| - 0.5 * d)",
+      "symbols": {
+        "e": "Residual = prediction - actual (y_hat - y)",
+        "d": "Huber transition threshold delta = 1.0 second"
+      },
+      "limitation": "The delta=1.0 threshold is fixed rather than tuned in Optuna.",
+      "ref": "src/train.py:make_loss_fn",
+      "source": {
+        "file": "src/train.py",
+        "abs_path": "C:/pytorch_project/src/train.py",
+        "name": "make_loss_fn",
+        "kind": "function",
+        "start_line": 23,
+        "end_line": 36,
+        "signature": "make_loss_fn(delta=config.HUBER_DELTA)",
+        "docstring": "Create HuberLoss(delta=1.0).\n\nWhy HuberLoss instead of MSE or L1?\n  - MSE squares residuals (e^2), so rare drying-track/traffic outliers like\n    delta_s = -26s or +19s dominate the gradient and destabilise training.\n  - L1 (|e|) is robust to outliers, but its gradient jumps abruptly at e=0,\n    which slows smooth convergence near the optimum.\n  - Huber behaves quadratically (0.5 * e^2) when |e| <= delta for smooth gradients\n    near zero, and linearly (delta * (|e| - 0.5 * delta)) when |e| > delta so\n    extreme lap outliers cannot pull the weights off course.",
+        "snippet": "def make_loss_fn(delta: float = config.HUBER_DELTA) -> nn.HuberLoss:\n    \"\"\"\n    Create HuberLoss(delta=1.0).\n\n    Why HuberLoss instead of MSE or L1?\n      - MSE squares residuals (e^2), so rare drying-track/traffic outliers like\n        delta_s = -26s or +19s dominate the gradient and destabilise training.\n      - L1 (|e|) is robust to outliers, but its gradient jumps abruptly at e=0,\n        which slows smooth convergence near the optimum.\n      - Huber behaves quadratically (0.5 * e^2) when |e| <= delta for smooth gradients\n        near zero, and linearly (delta * (|e| - 0.5 * delta)) when |e| > delta so\n        extreme lap outliers cannot pull the weights off course.\n    \"\"\"\n    return nn.HuberLoss(delta=delta)"
+      }
+    },
+    "train_loop": {
+      "id": "train_loop",
+      "title": "Explicit Training Loop",
+      "description": "Manual PyTorch mini-batch loop executing zero_grad -> forward -> loss -> backward -> step each iteration.",
+      "why": "Makes gradient lifecycle explicit: clearing stale gradients before backpropagating and updating weights.",
+      "formula": "theta <- theta - lr * grad(L(f(X_b; theta), y_b))",
+      "symbols": {
+        "theta": "Model weights and biases",
+        "lr": "Current learning rate from optimizer",
+        "grad(L)": "Gradient computed by loss.backward()"
+      },
+      "limitation": "CPU-only execution with batch-level SGD variants; no mixed precision.",
+      "ref": "src/train.py:train_one_epoch",
+      "source": {
+        "file": "src/train.py",
+        "abs_path": "C:/pytorch_project/src/train.py",
+        "name": "train_one_epoch",
+        "kind": "function",
+        "start_line": 53,
+        "end_line": 85,
+        "signature": "train_one_epoch(model, loader, optimizer, loss_fn)",
+        "docstring": "Run one full training pass with explicit, commented PyTorch steps.",
+        "snippet": "def train_one_epoch(\n    model: nn.Module,\n    loader: DataLoader,\n    optimizer: torch.optim.Optimizer,\n    loss_fn: nn.Module,\n) -> float:\n    \"\"\"Run one full training pass with explicit, commented PyTorch steps.\"\"\"\n    model.train()  # enable dropout during training\n    total_loss = 0.0\n    total_samples = 0\n\n    for xb, yb in loader:\n        # 1. zero_grad: clear gradients accumulated from the previous batch\n        #    (PyTorch adds new gradients onto .grad by default).\n        optimizer.zero_grad()"
+      }
+    },
+    "val_eval": {
+      "id": "val_eval",
+      "title": "Validation Pass (eval + no_grad)",
+      "description": "Runs validation/test batches with model.eval() and torch.no_grad(), then restores model.train() afterwards.",
+      "why": "model.eval() disables dropout for deterministic scoring; torch.no_grad() skips autograd graph storage to save RAM and time.",
+      "formula": "MAE = mean(|y_hat - y|);  RMSE = sqrt(mean((y_hat - y)^2))",
+      "symbols": {
+        "y_hat": "Model prediction in eval mode",
+        "y": "Observed delta_s in seconds"
+      },
+      "limitation": "Forgetting to restore train mode would silently turn off dropout on later epochs.",
+      "ref": "src/train.py:evaluate_loader",
+      "source": {
+        "file": "src/train.py",
+        "abs_path": "C:/pytorch_project/src/train.py",
+        "name": "evaluate_loader",
+        "kind": "function",
+        "start_line": 88,
+        "end_line": 127,
+        "signature": "evaluate_loader(model, loader, loss_fn)",
+        "docstring": "Evaluate a DataLoader with model.eval() and torch.no_grad(), then restore train mode.",
+        "snippet": "def evaluate_loader(\n    model: nn.Module,\n    loader: DataLoader,\n    loss_fn: nn.Module,\n) -> dict:\n    \"\"\"Evaluate a DataLoader with model.eval() and torch.no_grad(), then restore train mode.\"\"\"\n    was_training = model.training\n    # Switch to eval mode so dropout is disabled during scoring.\n    model.eval()\n\n    total_loss = 0.0\n    total_samples = 0\n    preds_all: list[np.ndarray] = []\n    targets_all: list[np.ndarray] = []\n"
+      }
+    },
+    "early_stopping": {
+      "id": "early_stopping",
+      "title": "Early Stopping & LR Schedule",
+      "description": "Tracks validation MAE each epoch with patience 8, reduces LR via ReduceLROnPlateau, and restores the best epoch weights.",
+      "why": "Prevents wasting epochs once generalization stops improving and recovers the lowest-MAE checkpoint.",
+      "formula": "stop if epochs_since_best_val_mae >= 8;  lr <- lr * 0.5 after 3 flat val_loss epochs",
+      "symbols": {
+        "patience": "8 consecutive epochs without lower val_mae before stopping",
+        "lr_factor": "0.5 multiplicative learning rate decay"
+      },
+      "limitation": "Short noisy validation plateaus can occasionally stop slightly early.",
+      "ref": "src/train.py:fit_model",
+      "source": {
+        "file": "src/train.py",
+        "abs_path": "C:/pytorch_project/src/train.py",
+        "name": "fit_model",
+        "kind": "function",
+        "start_line": 141,
+        "end_line": 219,
+        "signature": "fit_model(model, train_loader, val_loader, optimizer, loss_fn=None, max_epochs=config.MAX_EPOCHS, patience=config.EARLY_STOP_PATIENCE, lr_patience=config.LR_SCHEDULER_PATIENCE, lr_factor=config.LR_SCHEDULER_FACTOR, epoch_callback=None)",
+        "docstring": "Train model with ReduceLROnPlateau and early stopping on val_mae,\nrestoring the best weights at the end.",
+        "snippet": "def fit_model(\n    model: nn.Module,\n    train_loader: DataLoader,\n    val_loader: DataLoader,\n    optimizer: torch.optim.Optimizer,\n    loss_fn: nn.Module | None = None,\n    max_epochs: int = config.MAX_EPOCHS,\n    patience: int = config.EARLY_STOP_PATIENCE,\n    lr_patience: int = config.LR_SCHEDULER_PATIENCE,\n    lr_factor: float = config.LR_SCHEDULER_FACTOR,\n    epoch_callback: Callable[[int, dict], bool | None] | None = None,\n) -> dict:\n    \"\"\"\n    Train model with ReduceLROnPlateau and early stopping on val_mae,\n    restoring the best weights at the end."
+      }
+    },
+    "overfitting_epoch": {
+      "id": "overfitting_epoch",
+      "title": "Overfitting Epoch",
+      "description": "First epoch where validation loss increases while training loss continues to decrease.",
+      "why": "Pinpoints the exact moment the network starts memorizing training noise instead of generalizing to unseen races.",
+      "formula": "train_loss[t] < train_loss[t-1]  AND  val_loss[t] > val_loss[t-1]",
+      "symbols": {
+        "t": "1-based epoch index",
+        "train_loss": "Average HuberLoss on the training split",
+        "val_loss": "Average HuberLoss on the validation split"
+      },
+      "limitation": "A single-epoch blip can trigger this indicator even before severe divergence.",
+      "ref": "src/train.py:find_overfitting_epoch",
+      "source": {
+        "file": "src/train.py",
+        "abs_path": "C:/pytorch_project/src/train.py",
+        "name": "find_overfitting_epoch",
+        "kind": "function",
+        "start_line": 130,
+        "end_line": 138,
+        "signature": "find_overfitting_epoch(history)",
+        "docstring": "Find the first epoch where validation loss rises while training loss falls.\nReturns the 1-based epoch number, or None if never observed.",
+        "snippet": "def find_overfitting_epoch(history: list[dict]) -> int | None:\n    \"\"\"\n    Find the first epoch where validation loss rises while training loss falls.\n    Returns the 1-based epoch number, or None if never observed.\n    \"\"\"\n    for prev, curr in zip(history, history[1:]):\n        if curr[\"train_loss\"] < prev[\"train_loss\"] and curr[\"val_loss\"] > prev[\"val_loss\"]:\n            return int(curr[\"epoch\"])\n    return None"
+      }
+    },
+    "loss_curve": {
+      "id": "loss_curve",
+      "title": "Train vs Validation Loss Curve",
+      "description": "Line chart comparing HuberLoss on training and validation splits per epoch, with vertical markers at best and overfitting epochs.",
+      "why": "Visualizes convergence speed, learning-rate drops, and whether the model is underfitting or overfitting.",
+      "formula": "epoch_loss = sum(batch_loss * batch_size) / total_samples",
+      "symbols": {
+        "Train loss": "HuberLoss on shuffled training batches",
+        "Val loss": "HuberLoss on unshuffled validation races"
+      },
+      "limitation": "Training loss includes active dropout noise, so it can occasionally sit slightly above val loss early on.",
+      "ref": "src/train.py:plot_loss_curve",
+      "source": {
+        "file": "src/train.py",
+        "abs_path": "C:/pytorch_project/src/train.py",
+        "name": "plot_loss_curve",
+        "kind": "function",
+        "start_line": 222,
+        "end_line": 257,
+        "signature": "plot_loss_curve(history, best_epoch, overfit_epoch, save_path, title='Training vs Validation Huber Loss')",
+        "docstring": "Save a clean dark-themed loss curve PNG marking best epoch and overfitting epoch.",
+        "snippet": "def plot_loss_curve(\n    history: list[dict],\n    best_epoch: int,\n    overfit_epoch: int | None,\n    save_path: Path,\n    title: str = \"Training vs Validation Huber Loss\",\n) -> Path:\n    \"\"\"Save a clean dark-themed loss curve PNG marking best epoch and overfitting epoch.\"\"\"\n    epochs = [h[\"epoch\"] for h in history]\n    train_l = [h[\"train_loss\"] for h in history]\n    val_l = [h[\"val_loss\"] for h in history]\n\n    fig, ax = plt.subplots(figsize=(7.5, 4.2), facecolor=\"#171a21\")\n    ax.set_facecolor(\"#171a21\")\n    ax.plot(epochs, train_l, color=\"#56B4E9\", linewidth=2, label=\"Train loss\")"
+      }
+    },
+    "lr_schedule": {
+      "id": "lr_schedule",
+      "title": "Learning Rate Schedule",
+      "description": "Step-down trajectory of the optimizer learning rate managed by ReduceLROnPlateau.",
+      "why": "Smaller learning rates let weights settle into flatter, lower-loss minima late in training.",
+      "formula": "lr_new = lr_old * 0.5 when val_loss does not improve for 3 epochs",
+      "symbols": {
+        "lr": "Step size controlling weight update magnitude"
+      },
+      "limitation": "Applies globally across all layers without warmup.",
+      "ref": "src/train.py:fit_model",
+      "source": {
+        "file": "src/train.py",
+        "abs_path": "C:/pytorch_project/src/train.py",
+        "name": "fit_model",
+        "kind": "function",
+        "start_line": 141,
+        "end_line": 219,
+        "signature": "fit_model(model, train_loader, val_loader, optimizer, loss_fn=None, max_epochs=config.MAX_EPOCHS, patience=config.EARLY_STOP_PATIENCE, lr_patience=config.LR_SCHEDULER_PATIENCE, lr_factor=config.LR_SCHEDULER_FACTOR, epoch_callback=None)",
+        "docstring": "Train model with ReduceLROnPlateau and early stopping on val_mae,\nrestoring the best weights at the end.",
+        "snippet": "def fit_model(\n    model: nn.Module,\n    train_loader: DataLoader,\n    val_loader: DataLoader,\n    optimizer: torch.optim.Optimizer,\n    loss_fn: nn.Module | None = None,\n    max_epochs: int = config.MAX_EPOCHS,\n    patience: int = config.EARLY_STOP_PATIENCE,\n    lr_patience: int = config.LR_SCHEDULER_PATIENCE,\n    lr_factor: float = config.LR_SCHEDULER_FACTOR,\n    epoch_callback: Callable[[int, dict], bool | None] | None = None,\n) -> dict:\n    \"\"\"\n    Train model with ReduceLROnPlateau and early stopping on val_mae,\n    restoring the best weights at the end."
+      }
+    },
+    "optuna_study": {
+      "id": "optuna_study",
+      "title": "Optuna Hyperparameter Study",
+      "description": "Automated Bayesian search (TPESampler seed=42 + MedianPruner) minimizing validation MAE across trials.",
+      "why": "Systematically explores learning rate, depth, width, dropout, weight decay, batch size, and optimizer without manual guesswork.",
+      "formula": "theta* = argmin_{theta in S} best_val_mae(theta)",
+      "symbols": {
+        "S": "7-dimensional hyperparameter search space",
+        "best_val_mae": "Lowest validation MAE achieved by a trial across its epochs"
+      },
+      "limitation": "Uses a fixed validation split; overfitting the search space to 11 validation races is possible if trials are excessive.",
+      "ref": "src/tune.py:run_tuning",
+      "source": {
+        "file": "src/tune.py",
+        "abs_path": "C:/pytorch_project/src/tune.py",
+        "name": "run_tuning",
+        "kind": "function",
+        "start_line": 238,
+        "end_line": 462,
+        "signature": "run_tuning(n_trials=config.DEFAULT_TRIALS, max_epochs=config.MAX_EPOCHS)",
+        "docstring": "Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.",
+        "snippet": "def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.MAX_EPOCHS) -> dict:\n    \"\"\"Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.\"\"\"\n    seed_everything(config.SEED)\n    config.OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=True)\n    input_dim = meta[\"input_dim\"]\n\n    exp_id = setup_mlflow()\n    git_commit = get_git_commit()\n    common_tags = {\n        \"model_type\": \"TyreMLP\",\n        \"dataset_version\": config.DATASET_VERSION,\n        \"git_commit\": git_commit,\n        \"seed\": str(config.SEED),\n    }"
+      }
+    },
+    "optuna_search_space": {
+      "id": "optuna_search_space",
+      "title": "Search Space & Ranges",
+      "description": "Exact parameter domains sampled by Optuna during tuning.",
+      "why": "Documents what was explored so the tuning result is reproducible and auditable.",
+      "formula": "lr in [1e-4, 1e-2] (log); n_layers in {1,2,3}; units in {32,64,128,256}; dropout in [0,0.5]; wd in [1e-6,1e-2] (log); batch in {64,128,256}; opt in {Adam,AdamW}",
+      "symbols": {
+        "log": "Log-uniform sampling giving equal density per order of magnitude",
+        "wd": "Weight decay L2 penalty coefficient"
+      },
+      "limitation": "Does not search activation functions, Huber delta, or residual connections.",
+      "ref": "src/tune.py:suggest_hyperparams",
+      "source": {
+        "file": "src/tune.py",
+        "abs_path": "C:/pytorch_project/src/tune.py",
+        "name": "suggest_hyperparams",
+        "kind": "function",
+        "start_line": 55,
+        "end_line": 68,
+        "signature": "suggest_hyperparams(trial)",
+        "docstring": "Sample one hyperparameter configuration from config.SEARCH_SPACE.",
+        "snippet": "def suggest_hyperparams(trial: optuna.Trial) -> dict:\n    \"\"\"Sample one hyperparameter configuration from config.SEARCH_SPACE.\"\"\"\n    sp = config.SEARCH_SPACE\n    return {\n        \"lr\": float(trial.suggest_float(\"lr\", sp[\"lr\"][\"low\"], sp[\"lr\"][\"high\"], log=True)),\n        \"n_layers\": int(trial.suggest_int(\"n_layers\", sp[\"n_layers\"][\"low\"], sp[\"n_layers\"][\"high\"])),\n        \"units\": int(trial.suggest_categorical(\"units\", sp[\"units\"][\"choices\"])),\n        \"dropout\": float(trial.suggest_float(\"dropout\", sp[\"dropout\"][\"low\"], sp[\"dropout\"][\"high\"])),\n        \"weight_decay\": float(\n            trial.suggest_float(\"weight_decay\", sp[\"weight_decay\"][\"low\"], sp[\"weight_decay\"][\"high\"], log=True)\n        ),\n        \"batch_size\": int(trial.suggest_categorical(\"batch_size\", sp[\"batch_size\"][\"choices\"])),\n        \"optimizer\": str(trial.suggest_categorical(\"optimizer\", sp[\"optimizer\"][\"choices\"])),\n    }"
+      }
+    },
+    "optuna_pruning": {
+      "id": "optuna_pruning",
+      "title": "MedianPruner Status",
+      "description": "Stops underperforming trials early when their intermediate val MAE falls behind the median of previous trials.",
+      "why": "Saves CPU time by cutting poor configs early while letting promising ones finish all epochs.",
+      "formula": "prune if val_mae(t) > median_prior_val_mae(t) for t >= 5",
+      "symbols": {
+        "t": "Epoch number after warmup period (n_warmup_steps=5)"
+      },
+      "limitation": "Slow-starting high-regularisation models can occasionally be pruned too early.",
+      "ref": "src/tune.py:run_tuning",
+      "source": {
+        "file": "src/tune.py",
+        "abs_path": "C:/pytorch_project/src/tune.py",
+        "name": "run_tuning",
+        "kind": "function",
+        "start_line": 238,
+        "end_line": 462,
+        "signature": "run_tuning(n_trials=config.DEFAULT_TRIALS, max_epochs=config.MAX_EPOCHS)",
+        "docstring": "Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.",
+        "snippet": "def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.MAX_EPOCHS) -> dict:\n    \"\"\"Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.\"\"\"\n    seed_everything(config.SEED)\n    config.OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=True)\n    input_dim = meta[\"input_dim\"]\n\n    exp_id = setup_mlflow()\n    git_commit = get_git_commit()\n    common_tags = {\n        \"model_type\": \"TyreMLP\",\n        \"dataset_version\": config.DATASET_VERSION,\n        \"git_commit\": git_commit,\n        \"seed\": str(config.SEED),\n    }"
+      }
+    },
+    "param_importance": {
+      "id": "param_importance",
+      "title": "Parameter Importance (fANOVA)",
+      "description": "Relative contribution of each tuned hyperparameter to variance in validation MAE across completed trials.",
+      "why": "Highlights which knobs actually matter (e.g. learning rate vs batch size) and which can be left alone.",
+      "formula": "sum(importance_k) = 1.0",
+      "symbols": {
+        "importance_k": "Fraction of objective variance explained by parameter k"
+      },
+      "limitation": "Estimated from a modest number of completed trials; treat rankings as directional.",
+      "ref": "src/tune.py:_compute_importances",
+      "source": {
+        "file": "src/tune.py",
+        "abs_path": "C:/pytorch_project/src/tune.py",
+        "name": "_compute_importances",
+        "kind": "function",
+        "start_line": 71,
+        "end_line": 80,
+        "signature": "_compute_importances(study)",
+        "docstring": "Compute Optuna parameter importances safely (needs >= 2 completed trials).",
+        "snippet": "def _compute_importances(study: optuna.Study) -> dict[str, float]:\n    \"\"\"Compute Optuna parameter importances safely (needs >= 2 completed trials).\"\"\"\n    completed = [t for t in study.trials if t.state == optuna.trial.TrialState.COMPLETE]\n    if len(completed) < 2:\n        return {}\n    try:\n        imp = optuna.importance.get_param_importances(study)\n        return {k: round(float(v), 6) for k, v in imp.items()}\n    except Exception:\n        return {}"
+      }
+    },
+    "overfit_ablation": {
+      "id": "overfit_ablation",
+      "title": "Regularisation Ablation",
+      "description": "Two controlled runs using the best config: WITH best dropout/weight_decay vs WITHOUT (dropout=0, weight_decay=0).",
+      "why": "Directly tests whether regularisation shrinks the generalization gap (val_loss - train_loss).",
+      "formula": "generalization_gap = final_val_loss - final_train_loss",
+      "symbols": {
+        "dropout": "Probability of randomly zeroing hidden activations during training",
+        "weight_decay": "Penalty shrinking large weights each step"
+      },
+      "limitation": "Single seed comparison over 35 epochs; run across multiple seeds for tight error bars.",
+      "ref": "src/tune.py:_run_overfit_ablation",
+      "source": {
+        "file": "src/tune.py",
+        "abs_path": "C:/pytorch_project/src/tune.py",
+        "name": "_run_overfit_ablation",
+        "kind": "function",
+        "start_line": 83,
+        "end_line": 184,
+        "signature": "_run_overfit_ablation(best_params, arrays, input_dim, parent_run_id, common_tags, overfit_epochs=config.OVERFIT_RUN_EPOCHS)",
+        "docstring": "Run best config WITH regularisation vs WITHOUT regularisation (dropout=0, weight_decay=0)\nas two nested MLflow runs to quantify the overfitting effect.",
+        "snippet": "def _run_overfit_ablation(\n    best_params: dict,\n    arrays: dict,\n    input_dim: int,\n    parent_run_id: str,\n    common_tags: dict[str, str],\n    overfit_epochs: int = config.OVERFIT_RUN_EPOCHS,\n) -> dict:\n    \"\"\"\n    Run best config WITH regularisation vs WITHOUT regularisation (dropout=0, weight_decay=0)\n    as two nested MLflow runs to quantify the overfitting effect.\n    \"\"\"\n    results = {}\n    variants = [\n        (\"with_regularization\", float(best_params[\"dropout\"]), float(best_params[\"weight_decay\"])),"
+      }
+    },
+    "mlflow_tracking": {
+      "id": "mlflow_tracking",
+      "title": "MLflow 3.x SQLite Tracking",
+      "description": "Local experiment tracking backed by sqlite:///mlflow.db with one parent study run, nested trial runs, ablation runs, and final_test.",
+      "why": "Replaces loose print logs with permanent, searchable parameters, metrics, artifacts, models, tags, and commit hashes.",
+      "formula": "URI = sqlite:///mlflow.db;  experiment = f1-tyre-degradation",
+      "symbols": {
+        "parent_run": "Container run for the whole Optuna study",
+        "child_run": "Nested run for one trial or ablation variant"
+      },
+      "limitation": "Local SQLite store is designed for single-user reproducibility, not multi-user cloud serving.",
+      "ref": "src/tune.py:setup_mlflow",
+      "source": {
+        "file": "src/tune.py",
+        "abs_path": "C:/pytorch_project/src/tune.py",
+        "name": "setup_mlflow",
+        "kind": "function",
+        "start_line": 43,
+        "end_line": 52,
+        "signature": "setup_mlflow()",
+        "docstring": "Configure MLflow SQLite tracking URI and return the experiment ID.",
+        "snippet": "def setup_mlflow() -> str:\n    \"\"\"Configure MLflow SQLite tracking URI and return the experiment ID.\"\"\"\n    mlflow.set_tracking_uri(config.MLFLOW_TRACKING_URI)\n    exp = mlflow.get_experiment_by_name(config.MLFLOW_EXPERIMENT)\n    if exp is None:\n        return mlflow.create_experiment(\n            name=config.MLFLOW_EXPERIMENT,\n            artifact_location=config.MLFLOW_ARTIFACT_DIR.as_uri(),\n        )\n    return exp.experiment_id"
+      }
+    },
+    "mlflow_model_bundle": {
+      "id": "mlflow_model_bundle",
+      "title": "Logged Best Model & Artifacts",
+      "description": "Best trial stores PyTorch model (with signature and input_example), preprocessor.joblib, batch_trace.json, splits.json, and requirements.txt.",
+      "why": "Makes inference fully self-contained: predict.py downloads the exact preprocessor trained alongside the winning weights.",
+      "formula": "model_uri = runs:/<best_run_id>/model",
+      "symbols": {
+        "signature": "Input/output tensor shape and dtype contract verified by MLflow",
+        "input_example": "5 real validation rows saved with the model"
+      },
+      "limitation": "Artifacts live on local disk under mlartifacts/ (gitignored) and are not pushed to a remote registry.",
+      "ref": "src/tune.py:_log_best_model_bundle",
+      "source": {
+        "file": "src/tune.py",
+        "abs_path": "C:/pytorch_project/src/tune.py",
+        "name": "_log_best_model_bundle",
+        "kind": "function",
+        "start_line": 187,
+        "end_line": 235,
+        "signature": "_log_best_model_bundle(best_run_id, best_params, best_state, arrays, meta, common_tags)",
+        "docstring": "Log the PyTorch model (signature + input_example), preprocessor, trace, and requirements into the best trial run.",
+        "snippet": "def _log_best_model_bundle(\n    best_run_id: str,\n    best_params: dict,\n    best_state: dict,\n    arrays: dict,\n    meta: dict,\n    common_tags: dict[str, str],\n) -> None:\n    \"\"\"Log the PyTorch model (signature + input_example), preprocessor, trace, and requirements into the best trial run.\"\"\"\n    input_dim = meta[\"input_dim\"]\n    best_model = TyreMLP(\n        input_dim=input_dim,\n        n_layers=best_params[\"n_layers\"],\n        units=best_params[\"units\"],\n        dropout=best_params[\"dropout\"],"
+      }
+    },
+    "test_guard": {
+      "id": "test_guard",
+      "title": "Single-Use Test Guard",
+      "description": "Persistent lock file (outputs/test_eval_guard.json) checked before evaluating on the test set; raises RuntimeError on a second call.",
+      "why": "Enforces honest unbiased reporting: prevents iteratively tweaking models against the test set.",
+      "formula": "if guard_path.exists(): raise RuntimeError(...)",
+      "symbols": {
+        "guard_path": "JSON file recording final_test run_id and UTC timestamp"
+      },
+      "limitation": "Protects against accidental re-runs inside evaluate.py; someone with disk access could manually delete the lock file.",
+      "ref": "src/evaluate.py:check_test_guard",
+      "source": {
+        "file": "src/evaluate.py",
+        "abs_path": "C:/pytorch_project/src/evaluate.py",
+        "name": "check_test_guard",
+        "kind": "function",
+        "start_line": 29,
+        "end_line": 37,
+        "signature": "check_test_guard(guard_path=config.TEST_GUARD_PATH)",
+        "docstring": "Raise RuntimeError if the test set has already been evaluated.",
+        "snippet": "def check_test_guard(guard_path: Path = config.TEST_GUARD_PATH) -> None:\n    \"\"\"Raise RuntimeError if the test set has already been evaluated.\"\"\"\n    if guard_path.exists():\n        info = json.loads(guard_path.read_text(encoding=\"utf-8\"))\n        raise RuntimeError(\n            f\"Test set was already evaluated in MLflow run {info.get('run_id')} \"\n            f\"at {info.get('timestamp')}. Refusing to touch the test set a second time. \"\n            f\"Delete {guard_path} only if intentionally resetting the entire experiment.\"\n        )"
+      }
+    },
+    "test_mae": {
+      "id": "test_mae",
+      "title": "Test MAE (Single Evaluation)",
+      "description": "Mean absolute error in seconds on the held-out test races, measured exactly once in MLflow run final_test.",
+      "why": "Primary human-readable measure of average lap-delta prediction error in seconds on unseen races.",
+      "formula": "MAE = (1/N) * sum(|y_hat_i - y_i|)",
+      "symbols": {
+        "N": "Number of laps in the held-out test races",
+        "y_hat_i": "Predicted delta_s",
+        "y_i": "Actual delta_s"
+      },
+      "limitation": "Measures average error only; check RMSE and residual histogram for rare large misses.",
+      "ref": "src/evaluate.py:evaluate_once",
+      "source": {
+        "file": "src/evaluate.py",
+        "abs_path": "C:/pytorch_project/src/evaluate.py",
+        "name": "evaluate_once",
+        "kind": "function",
+        "start_line": 170,
+        "end_line": 295,
+        "signature": "evaluate_once(best_run_id=None, guard_path=config.TEST_GUARD_PATH)",
+        "docstring": "Load the best MLflow model and evaluate it on TEST exactly once.",
+        "snippet": "def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST_GUARD_PATH) -> dict:\n    \"\"\"Load the best MLflow model and evaluate it on TEST exactly once.\"\"\"\n    check_test_guard(guard_path)\n    seed_everything(config.SEED)\n\n    run_id = best_run_id or find_best_run_id()\n    exp_id = setup_mlflow()\n\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=False)\n    baseline = compute_baseline(arrays[\"y_train\"], arrays[\"y_val\"], arrays[\"y_test\"])\n\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    test_loader = make_test_loader(arrays[\"X_test\"], arrays[\"y_test\"])\n    loss_fn = make_loss_fn()\n    eval_res = evaluate_loader(model, test_loader, loss_fn)"
+      }
+    },
+    "test_rmse": {
+      "id": "test_rmse",
+      "title": "Test RMSE",
+      "description": "Root mean squared error in seconds on the held-out test races.",
+      "why": "Penalizes large errors more strongly than MAE, revealing outlier sensitivity.",
+      "formula": "RMSE = sqrt((1/N) * sum((y_hat_i - y_i)^2))",
+      "symbols": {
+        "N": "Test lap count",
+        "y_hat_i - y_i": "Prediction residual in seconds"
+      },
+      "limitation": "Strongly inflated by rare drying-track or traffic laps that survived the 1.07x filter.",
+      "ref": "src/evaluate.py:evaluate_once",
+      "source": {
+        "file": "src/evaluate.py",
+        "abs_path": "C:/pytorch_project/src/evaluate.py",
+        "name": "evaluate_once",
+        "kind": "function",
+        "start_line": 170,
+        "end_line": 295,
+        "signature": "evaluate_once(best_run_id=None, guard_path=config.TEST_GUARD_PATH)",
+        "docstring": "Load the best MLflow model and evaluate it on TEST exactly once.",
+        "snippet": "def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST_GUARD_PATH) -> dict:\n    \"\"\"Load the best MLflow model and evaluate it on TEST exactly once.\"\"\"\n    check_test_guard(guard_path)\n    seed_everything(config.SEED)\n\n    run_id = best_run_id or find_best_run_id()\n    exp_id = setup_mlflow()\n\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=False)\n    baseline = compute_baseline(arrays[\"y_train\"], arrays[\"y_val\"], arrays[\"y_test\"])\n\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    test_loader = make_test_loader(arrays[\"X_test\"], arrays[\"y_test\"])\n    loss_fn = make_loss_fn()\n    eval_res = evaluate_loader(model, test_loader, loss_fn)"
+      }
+    },
+    "improvement_pct": {
+      "id": "improvement_pct",
+      "title": "Improvement vs Mean Baseline",
+      "description": "Percentage reduction in test MAE achieved by the tuned MLP compared to predicting the training mean.",
+      "why": "Quantifies the real predictive value gained by learning tyre, lap, compound, circuit, and weather patterns.",
+      "formula": "improvement_% = (baseline_test_mae - test_mae) / baseline_test_mae * 100",
+      "symbols": {
+        "baseline_test_mae": "MAE of predicting training mean delta_s on test races",
+        "test_mae": "MAE of the best MLflow PyTorch model on test races"
+      },
+      "limitation": "Relative percentage looks modest when raw target variance already contains irreducible race noise.",
+      "ref": "src/evaluate.py:evaluate_once",
+      "source": {
+        "file": "src/evaluate.py",
+        "abs_path": "C:/pytorch_project/src/evaluate.py",
+        "name": "evaluate_once",
+        "kind": "function",
+        "start_line": 170,
+        "end_line": 295,
+        "signature": "evaluate_once(best_run_id=None, guard_path=config.TEST_GUARD_PATH)",
+        "docstring": "Load the best MLflow model and evaluate it on TEST exactly once.",
+        "snippet": "def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST_GUARD_PATH) -> dict:\n    \"\"\"Load the best MLflow model and evaluate it on TEST exactly once.\"\"\"\n    check_test_guard(guard_path)\n    seed_everything(config.SEED)\n\n    run_id = best_run_id or find_best_run_id()\n    exp_id = setup_mlflow()\n\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=False)\n    baseline = compute_baseline(arrays[\"y_train\"], arrays[\"y_val\"], arrays[\"y_test\"])\n\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    test_loader = make_test_loader(arrays[\"X_test\"], arrays[\"y_test\"])\n    loss_fn = make_loss_fn()\n    eval_res = evaluate_loader(model, test_loader, loss_fn)"
+      }
+    },
+    "pred_vs_actual": {
+      "id": "pred_vs_actual",
+      "title": "Predicted vs Actual Scatter",
+      "description": "Compares model predictions against observed delta_s for a deterministic sample of held-out test laps.",
+      "why": "A perfect model aligns along the red dashed y=x diagonal; flattening reveals regression toward the mean.",
+      "formula": "x = actual delta_s,  y = predicted delta_s",
+      "symbols": {
+        "y = x": "Ideal prediction line with zero residual"
+      },
+      "limitation": "Displays a 1,200-lap random sample for browser responsiveness; full metrics use every test lap.",
+      "ref": "src/evaluate.py:plot_pred_vs_actual",
+      "source": {
+        "file": "src/evaluate.py",
+        "abs_path": "C:/pytorch_project/src/evaluate.py",
+        "name": "plot_pred_vs_actual",
+        "kind": "function",
+        "start_line": 80,
+        "end_line": 107,
+        "signature": "plot_pred_vs_actual(y_true, y_pred, save_path)",
+        "docstring": "Save predicted-vs-actual scatter plot on test laps.",
+        "snippet": "def plot_pred_vs_actual(y_true: np.ndarray, y_pred: np.ndarray, save_path: Path) -> Path:\n    \"\"\"Save predicted-vs-actual scatter plot on test laps.\"\"\"\n    rng = np.random.default_rng(config.SEED)\n    n = len(y_true)\n    idx = rng.choice(n, size=min(n, 4000), replace=False)\n\n    fig, ax = plt.subplots(figsize=(6.4, 5.4), facecolor=\"#171a21\")\n    ax.set_facecolor(\"#171a21\")\n    ax.scatter(y_true[idx], y_pred[idx], s=8, alpha=0.45, color=\"#56B4E9\", edgecolors=\"none\", label=\"Test laps (sample)\")\n    lo = float(np.quantile(y_true, 0.005))\n    hi = float(np.quantile(y_true, 0.995))\n    ax.plot([lo, hi], [lo, hi], color=\"#e10600\", linestyle=\"--\", linewidth=1.6, label=\"Perfect (y = x)\")\n    ax.set_xlim(lo, hi)\n    ax.set_ylim(min(lo, float(y_pred.min()) - 0.2), max(hi, float(y_pred.max()) + 0.2))\n    ax.set_title(\"Predicted vs Actual delta_s (Test Set)\", color=\"#e8eaf0\")"
+      }
+    },
+    "residual_hist": {
+      "id": "residual_hist",
+      "title": "Residual Distribution",
+      "description": "Histogram of test prediction errors (predicted - actual) clipped to the 0.5th\u201399.5th percentiles for readability.",
+      "why": "Checks whether errors are symmetric around zero or skewed by systematic bias.",
+      "formula": "residual = y_hat - y",
+      "symbols": {
+        "y_hat": "Predicted delta_s (s)",
+        "y": "Actual delta_s (s)"
+      },
+      "limitation": "Heavy tails beyond the 0.5%\u201399.5% display window represent rare unflagged race incidents.",
+      "ref": "src/evaluate.py:plot_residuals",
+      "source": {
+        "file": "src/evaluate.py",
+        "abs_path": "C:/pytorch_project/src/evaluate.py",
+        "name": "plot_residuals",
+        "kind": "function",
+        "start_line": 110,
+        "end_line": 132,
+        "signature": "plot_residuals(residuals, save_path)",
+        "docstring": "Save residual histogram (prediction - actual) on test laps.",
+        "snippet": "def plot_residuals(residuals: np.ndarray, save_path: Path) -> Path:\n    \"\"\"Save residual histogram (prediction - actual) on test laps.\"\"\"\n    lo, hi = np.quantile(residuals, [0.005, 0.995])\n    clipped = residuals[(residuals >= lo) & (residuals <= hi)]\n\n    fig, ax = plt.subplots(figsize=(6.8, 4.4), facecolor=\"#171a21\")\n    ax.set_facecolor(\"#171a21\")\n    ax.hist(clipped, bins=50, color=\"#E69F00\", edgecolor=\"#171a21\", alpha=0.9)\n    ax.axvline(0.0, color=\"#e10600\", linestyle=\"--\", linewidth=1.6, label=\"Zero error\")\n    ax.set_title(\"Residual Distribution (pred - actual, Test Set)\", color=\"#e8eaf0\")\n    ax.set_xlabel(\"Residual (s)\", color=\"#98a0b3\")\n    ax.set_ylabel(\"Lap count\", color=\"#98a0b3\")\n    ax.tick_params(colors=\"#98a0b3\")\n    for spine in ax.spines.values():\n        spine.set_color(\"#2a2f3a\")"
+      }
+    },
+    "error_by_compound": {
+      "id": "error_by_compound",
+      "title": "Error by Tyre Compound",
+      "description": "Test MAE, RMSE, and mean bias broken down separately for SOFT, MEDIUM, and HARD compounds.",
+      "why": "Detects whether the model struggles more on high-degradation soft tyres than durable hard tyres.",
+      "formula": "MAE_c = mean(|y_hat - y| | compound == c)",
+      "symbols": {
+        "c": "Dry tyre compound (SOFT, MEDIUM, HARD)",
+        "mean_bias": "mean(y_hat - y); positive means model predicts slower than actual"
+      },
+      "limitation": "Sample sizes vary: HARD has the most race laps while SOFT is used mainly in shorter stints.",
+      "ref": "src/evaluate.py:_error_breakdowns",
+      "source": {
+        "file": "src/evaluate.py",
+        "abs_path": "C:/pytorch_project/src/evaluate.py",
+        "name": "_error_breakdowns",
+        "kind": "function",
+        "start_line": 135,
+        "end_line": 167,
+        "signature": "_error_breakdowns(test_df, y_true, y_pred)",
+        "docstring": "Compute MAE and RMSE grouped by tyre compound and tyre age bucket.",
+        "snippet": "def _error_breakdowns(test_df: pd.DataFrame, y_true: np.ndarray, y_pred: np.ndarray) -> tuple[list[dict], list[dict]]:\n    \"\"\"Compute MAE and RMSE grouped by tyre compound and tyre age bucket.\"\"\"\n    work = test_df[[\"compound\", \"tyre_age\"]].copy()\n    work[\"err\"] = y_pred - y_true\n    work[\"abs_err\"] = np.abs(work[\"err\"])\n    work[\"sq_err\"] = work[\"err\"] ** 2\n\n    by_compound = []\n    for comp, grp in work.groupby(\"compound\"):\n        by_compound.append({\n            \"compound\": str(comp),\n            \"n\": int(len(grp)),\n            \"mae\": round(float(grp[\"abs_err\"].mean()), 5),\n            \"rmse\": round(float(np.sqrt(grp[\"sq_err\"].mean())), 5),\n            \"mean_bias\": round(float(grp[\"err\"].mean()), 5),"
+      }
+    },
+    "error_by_age": {
+      "id": "error_by_age",
+      "title": "Error by Tyre Age Bin",
+      "description": "Test MAE, RMSE, and mean bias grouped across tyre age ranges (1-5, 6-10, 11-15, 16-20, 21-30, 31+ laps).",
+      "why": "Shows whether accuracy degrades late in stints where tyre cliffs and fuel effects intensify.",
+      "formula": "tyre_age = tyre_age_at_start + lap_number - lap_start + 1",
+      "symbols": {
+        "tyre_age_at_start": "Age of tyre set before the stint began (0 = brand new)",
+        "lap_start": "First lap number of the stint"
+      },
+      "limitation": "The 31+ bin has fewer laps and higher variance across circuits.",
+      "ref": "src/evaluate.py:_error_breakdowns",
+      "source": {
+        "file": "src/evaluate.py",
+        "abs_path": "C:/pytorch_project/src/evaluate.py",
+        "name": "_error_breakdowns",
+        "kind": "function",
+        "start_line": 135,
+        "end_line": 167,
+        "signature": "_error_breakdowns(test_df, y_true, y_pred)",
+        "docstring": "Compute MAE and RMSE grouped by tyre compound and tyre age bucket.",
+        "snippet": "def _error_breakdowns(test_df: pd.DataFrame, y_true: np.ndarray, y_pred: np.ndarray) -> tuple[list[dict], list[dict]]:\n    \"\"\"Compute MAE and RMSE grouped by tyre compound and tyre age bucket.\"\"\"\n    work = test_df[[\"compound\", \"tyre_age\"]].copy()\n    work[\"err\"] = y_pred - y_true\n    work[\"abs_err\"] = np.abs(work[\"err\"])\n    work[\"sq_err\"] = work[\"err\"] ** 2\n\n    by_compound = []\n    for comp, grp in work.groupby(\"compound\"):\n        by_compound.append({\n            \"compound\": str(comp),\n            \"n\": int(len(grp)),\n            \"mae\": round(float(grp[\"abs_err\"].mean()), 5),\n            \"rmse\": round(float(np.sqrt(grp[\"sq_err\"].mean())), 5),\n            \"mean_bias\": round(float(grp[\"err\"].mean()), 5),"
+      }
+    },
+    "predict_form": {
+      "id": "predict_form",
+      "title": "What-If Prediction Form",
+      "description": "Sends validated lap parameters to POST /api/predict and displays the best MLflow model's predicted delta_s.",
+      "why": "Demonstrates end-to-end serving: browser -> stdlib HTTP server -> validation -> MLflow model + preprocessor.",
+      "formula": "y_hat = model(preprocessor.transform(lap_input))",
+      "symbols": {
+        "lap_input": "7 validated features describing one hypothetical dry race lap"
+      },
+      "limitation": "What-if sensitivity estimate only \u2014 not a live race strategy forecast.",
+      "ref": "src/predict.py:predict_one",
+      "source": {
+        "file": "src/predict.py",
+        "abs_path": "C:/pytorch_project/src/predict.py",
+        "name": "predict_one",
+        "kind": "function",
+        "start_line": 109,
+        "end_line": 128,
+        "signature": "predict_one(payload, run_id=None)",
+        "docstring": "Validate input, load best MLflow model bundle, and predict delta_s.",
+        "snippet": "def predict_one(payload: dict[str, Any], run_id: str | None = None) -> dict[str, Any]:\n    \"\"\"Validate input, load best MLflow model bundle, and predict delta_s.\"\"\"\n    cleaned = validate_lap_input(payload)\n    target_run_id = run_id or find_best_model_run()\n    if target_run_id is None:\n        raise FileNotFoundError(\"No trained MLflow model found. Run `python -m src.tune` first.\")\n\n    model, preprocessor = load_bundle(target_run_id)\n    row_df = pd.DataFrame([cleaned], columns=config.FEATURE_COLS)\n    X = preprocessor.transform(row_df).astype(\"float32\")\n\n    with torch.no_grad():\n        pred = float(model(torch.tensor(X, dtype=torch.float32)).item())\n\n    return {"
+      }
+    },
+    "predict_input_validation": {
+      "id": "predict_input_validation",
+      "title": "Input Validation Rules",
+      "description": "Rejects missing, non-numeric, NaN/inf, non-integer lap/age, unknown compound, or out-of-bounds inputs with HTTP 422.",
+      "why": "Prevents nonsensical predictions like negative tyre age or 500 deg C track temperature.",
+      "formula": "tyre_age in [1,70], lap in [1,100], track in [-5,80], air in [-5,60], humidity in [0,100]",
+      "symbols": {
+        "compound": "Must be SOFT, MEDIUM, or HARD"
+      },
+      "limitation": "Does not reject rare combinations inside bounds (e.g. cold track + high air temperature).",
+      "ref": "src/predict.py:validate_lap_input",
+      "source": {
+        "file": "src/predict.py",
+        "abs_path": "C:/pytorch_project/src/predict.py",
+        "name": "validate_lap_input",
+        "kind": "function",
+        "start_line": 33,
+        "end_line": 72,
+        "signature": "validate_lap_input(payload)",
+        "docstring": "Validate a single lap payload and raise ValueError with a clear message\nfor any missing, non-numeric, non-finite, or physically impossible input.",
+        "snippet": "def validate_lap_input(payload: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"\n    Validate a single lap payload and raise ValueError with a clear message\n    for any missing, non-numeric, non-finite, or physically impossible input.\n    \"\"\"\n    if not isinstance(payload, dict):\n        raise ValueError(\"Input must be a JSON object.\")\n\n    cleaned: dict[str, Any] = {}\n    for col in config.NUMERIC_FEATURES:\n        if col not in payload or payload[col] is None or payload[col] == \"\":\n            raise ValueError(f\"Missing required numeric field '{col}'.\")\n        try:\n            val = float(payload[col])\n        except (TypeError, ValueError) as exc:"
+      }
+    },
+    "degradation_curve": {
+      "id": "degradation_curve",
+      "title": "What-If Degradation Curve",
+      "description": "Sweeps tyre_age from 1 to 35 for SOFT, MEDIUM, and HARD at the selected circuit, lap, and temperatures.",
+      "why": "Shows how the trained MLP believes pace shifts with tyre age across compounds \u2014 clearly framed as a what-if curve, not a forecast.",
+      "formula": "curve(c, age) = model(c, age, lap_fixed, weather_fixed)",
+      "symbols": {
+        "c": "Compound (SOFT, MEDIUM, HARD)",
+        "age": "Simulated tyre age from 1 to 35 laps"
+      },
+      "limitation": "Holds lap_number and weather fixed, whereas in reality both evolve during a stint.",
+      "ref": "src/export_results.py:build_degradation_curves",
+      "source": {
+        "file": "src/export_results.py",
+        "abs_path": "C:/pytorch_project/src/export_results.py",
+        "name": "build_degradation_curves",
+        "kind": "function",
+        "start_line": 131,
+        "end_line": 199,
+        "signature": "build_degradation_curves(best_run_id)",
+        "docstring": "Generate what-if predicted delta_s curves (tyre_age 1..35) for each dry compound\nusing the best MLflow model across representative circuits.",
+        "snippet": "def build_degradation_curves(best_run_id: str | None) -> dict:\n    \"\"\"\n    Generate what-if predicted delta_s curves (tyre_age 1..35) for each dry compound\n    using the best MLflow model across representative circuits.\n    \"\"\"\n    df = load_lap_table()\n    circuits = sorted(df[\"circuit\"].dropna().unique().tolist())\n    defaults = {\n        \"lap_number\": 25,\n        \"track_temperature\": round(float(df[\"track_temperature\"].median()), 1),\n        \"air_temperature\": round(float(df[\"air_temperature\"].median()), 1),\n        \"humidity\": round(float(df[\"humidity\"].median()), 1),\n    }\n\n    # Empirical mean curve from the clean dataset (for reference comparison)"
+      }
+    },
+    "api_status": {
+      "id": "api_status",
+      "title": "Server Status Endpoint",
+      "description": "GET /api/status reports whether a trained MLflow model is loaded and returns dataset/split metadata.",
+      "why": "Lets the UI gracefully distinguish live prediction mode from static offline viewing.",
+      "formula": "HTTP 200 JSON {model_available, best_run_id, test_evaluated}",
+      "symbols": {
+        "model_available": "True when MLflow contains a tagged best trial"
+      },
+      "limitation": "Read-only local development server using Python standard library http.server.",
+      "ref": "src/server.py:make_handler",
+      "source": {
+        "file": "src/server.py",
+        "abs_path": "C:/pytorch_project/src/server.py",
+        "name": "make_handler",
+        "kind": "function",
+        "start_line": 21,
+        "end_line": 99,
+        "signature": "make_handler(public_dir=config.PUBLIC_DIR, predictor_fn=predict_one, best_run_finder=find_best_model_run)",
+        "docstring": "Build an HTTP request handler class with injectable dependencies for tests.",
+        "snippet": "def make_handler(\n    public_dir: Path = config.PUBLIC_DIR,\n    predictor_fn: Callable[[dict], dict] = predict_one,\n    best_run_finder: Callable[[], str | None] = find_best_model_run,\n):\n    \"\"\"Build an HTTP request handler class with injectable dependencies for tests.\"\"\"\n\n    class LabHandler(SimpleHTTPRequestHandler):\n        def __init__(self, *args, **kwargs):\n            super().__init__(*args, directory=str(public_dir), **kwargs)\n\n        def end_headers(self):\n            # Disable caching so updated JSON/JS/CSS always reload immediately.\n            self.send_header(\"Cache-Control\", \"no-store, no-cache, must-revalidate, max-age=0\")\n            self.send_header(\"Pragma\", \"no-cache\")"
+      }
+    },
+    "api_predict": {
+      "id": "api_predict",
+      "title": "Prediction Endpoint",
+      "description": "POST /api/predict validates JSON body, returns 200 with predicted delta_s, 422 on bad input, or 404 if no model exists.",
+      "why": "Clean contract verified by automated pytest tests.",
+      "formula": "200 OK | 404 No Model | 422 Invalid Input",
+      "symbols": {
+        "POST /api/predict": "JSON API endpoint served by src/server.py"
+      },
+      "limitation": "Single-threaded synchronous scoring; fine for local interactive use.",
+      "ref": "src/server.py:make_handler",
+      "source": {
+        "file": "src/server.py",
+        "abs_path": "C:/pytorch_project/src/server.py",
+        "name": "make_handler",
+        "kind": "function",
+        "start_line": 21,
+        "end_line": 99,
+        "signature": "make_handler(public_dir=config.PUBLIC_DIR, predictor_fn=predict_one, best_run_finder=find_best_model_run)",
+        "docstring": "Build an HTTP request handler class with injectable dependencies for tests.",
+        "snippet": "def make_handler(\n    public_dir: Path = config.PUBLIC_DIR,\n    predictor_fn: Callable[[dict], dict] = predict_one,\n    best_run_finder: Callable[[], str | None] = find_best_model_run,\n):\n    \"\"\"Build an HTTP request handler class with injectable dependencies for tests.\"\"\"\n\n    class LabHandler(SimpleHTTPRequestHandler):\n        def __init__(self, *args, **kwargs):\n            super().__init__(*args, directory=str(public_dir), **kwargs)\n\n        def end_headers(self):\n            # Disable caching so updated JSON/JS/CSS always reload immediately.\n            self.send_header(\"Cache-Control\", \"no-store, no-cache, must-revalidate, max-age=0\")\n            self.send_header(\"Pragma\", \"no-cache\")"
+      }
+    },
+    "cleaning_fuel": {
+      "id": "cleaning_fuel",
+      "title": "Fuel-Adjusted Lap Time",
+      "description": "Adds back an assumed 0.03 s per lap to compensate for the car getting lighter as fuel burns off.",
+      "why": "Without fuel correction, tyres appear artificially faster later in the race.",
+      "formula": "adj_time_s = lap_duration + 0.03 * lap_number",
+      "symbols": {
+        "lap_duration": "Raw recorded lap time in seconds",
+        "lap_number": "1-based race lap number",
+        "0.03": "Assumed fuel-effect constant in s/lap (from Project 1)"
+      },
+      "limitation": "0.03 s/lap is a fixed assumption across all circuits and eras, not a telemetry measurement.",
+      "ref": "src/build_dataset.py:build_lap_table",
+      "source": {
+        "file": "src/build_dataset.py",
+        "abs_path": "C:/pytorch_project/src/build_dataset.py",
+        "name": "build_lap_table",
+        "kind": "function",
+        "start_line": 138,
+        "end_line": 328,
+        "signature": "build_lap_table(db_path=config.DB_PATH)",
+        "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
+        "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
+      }
+    },
+    "cleaning_slow": {
+      "id": "cleaning_slow",
+      "title": "Slow-Lap Filter (1.07x Median)",
+      "description": "Removes any lap whose fuel-adjusted time exceeds 1.07 times that driver's median adjusted time in the race.",
+      "why": "Filters out safety cars, VSCs, incidents, spins, and severe traffic without needing separate race-control flags.",
+      "formula": "drop if adj_time_s > 1.07 * median(adj_time_s | session, driver)",
+      "symbols": {
+        "1.07": "Threshold factor matching Project 1 transform.py"
+      },
+      "limitation": "Mild traffic or brief yellow flags slower by <7% still pass through into the training data.",
+      "ref": "src/build_dataset.py:build_lap_table",
+      "source": {
+        "file": "src/build_dataset.py",
+        "abs_path": "C:/pytorch_project/src/build_dataset.py",
+        "name": "build_lap_table",
+        "kind": "function",
+        "start_line": 138,
+        "end_line": 328,
+        "signature": "build_lap_table(db_path=config.DB_PATH)",
+        "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
+        "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
+      }
+    },
+    "cleaning_tyre_age": {
+      "id": "cleaning_tyre_age",
+      "title": "Tyre Age Formula",
+      "description": "Computes cumulative age of the tyre set in laps by combining starting age with laps elapsed in the current stint.",
+      "why": "A used tyre fitted after qualifying already carries wear on lap 1 of its stint.",
+      "formula": "tyre_age = tyre_age_at_start + lap_number - lap_start + 1",
+      "symbols": {
+        "tyre_age_at_start": "Laps previously completed on the set before this stint (0 = new)",
+        "lap_number": "Current race lap number",
+        "lap_start": "First lap of the current stint"
+      },
+      "limitation": "Counts qualifying out-laps/in-laps equally as full racing laps when reported in tyre_age_at_start.",
+      "ref": "src/build_dataset.py:join_stints",
+      "source": {
+        "file": "src/build_dataset.py",
+        "abs_path": "C:/pytorch_project/src/build_dataset.py",
+        "name": "join_stints",
+        "kind": "function",
+        "start_line": 97,
+        "end_line": 109,
+        "signature": "join_stints(laps, stints)",
+        "docstring": "Attach stint_number, compound, and tyre_age to each lap.",
+        "snippet": "def join_stints(laps: pd.DataFrame, stints: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Attach stint_number, compound, and tyre_age to each lap.\"\"\"\n    merged = laps.merge(\n        stints[[\"session_key\", \"driver_number\", \"stint_number\", \"compound\", \"lap_start\", \"lap_end\", \"tyre_age_at_start\"]],\n        on=[\"session_key\", \"driver_number\"],\n        how=\"left\",\n    )\n    in_stint = (merged[\"lap_number\"] >= merged[\"lap_start\"]) & (merged[\"lap_number\"] <= merged[\"lap_end\"])\n    matched = merged[in_stint].copy()\n    matched[\"tyre_age\"] = matched[\"tyre_age_at_start\"] + matched[\"lap_number\"] - matched[\"lap_start\"] + 1\n    matched = matched.drop_duplicates([\"session_key\", \"driver_number\", \"lap_number\"])\n    cols = [\"session_key\", \"driver_number\", \"lap_number\", \"stint_number\", \"compound\", \"tyre_age\"]\n    return laps.merge(matched[cols], on=[\"session_key\", \"driver_number\", \"lap_number\"], how=\"left\")"
+      }
+    },
+    "cleaning_weather": {
+      "id": "cleaning_weather",
+      "title": "Nearest Earlier Weather Join",
+      "description": "Joins each lap to the most recent weather sample timestamped at or before the lap start (direction='backward').",
+      "why": "Prevents future weather leakage; a model predicting a lap can only know conditions measured before the lap began.",
+      "formula": "w_time = max{t in weather(session) : t <= lap.date_start}",
+      "symbols": {
+        "lap.date_start": "UTC timestamp when the lap started",
+        "w_time": "UTC timestamp of the matched weather station sample"
+      },
+      "limitation": "One weather station per circuit samples roughly once a minute; 18 early laps lacked an earlier sample and are median-imputed on train.",
+      "ref": "src/build_dataset.py:join_earlier_weather",
+      "source": {
+        "file": "src/build_dataset.py",
+        "abs_path": "C:/pytorch_project/src/build_dataset.py",
+        "name": "join_earlier_weather",
+        "kind": "function",
+        "start_line": 112,
+        "end_line": 135,
+        "signature": "join_earlier_weather(laps, weather)",
+        "docstring": "Attach the nearest EARLIER weather sample inside the same session_key.",
+        "snippet": "def join_earlier_weather(laps: pd.DataFrame, weather: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Attach the nearest EARLIER weather sample inside the same session_key.\"\"\"\n    wx = weather.dropna(subset=[\"session_key\", \"w_time\"]).copy()\n    wx[\"session_key\"] = wx[\"session_key\"].astype(int)\n    wx = wx.sort_values([\"w_time\", \"session_key\"]).reset_index(drop=True)\n    wx_cols = [\"session_key\", \"w_time\", \"track_temperature\", \"air_temperature\", \"humidity\", \"rainfall\"]\n\n    has_t = laps[\"t_start\"].notna()\n    left = laps[has_t].copy()\n    left[\"session_key\"] = left[\"session_key\"].astype(int)\n    left = left.sort_values([\"t_start\", \"session_key\"])\n    joined = pd.merge_asof(\n        left,\n        wx[wx_cols],\n        left_on=\"t_start\","
+      }
+    },
+    "code_map": {
+      "id": "code_map",
+      "title": "AST Code Map",
+      "description": "Automatically parses src/*.py using Python's ast module to generate exact file paths, line ranges, signatures, docstrings, and snippets.",
+      "why": "Guarantees hover tooltips and VS Code links never drift out of date when source files change.",
+      "formula": "code_map[file:symbol] = {file, start_line, end_line, signature, snippet}",
+      "symbols": {
+        "ast": "Python standard-library Abstract Syntax Tree parser"
+      },
+      "limitation": "Captures top-level functions and classes; regenerated after tune, evaluate, and export_results.",
+      "ref": "src/build_code_map.py:build_code_map",
+      "source": {
+        "file": "src/build_code_map.py",
+        "abs_path": "C:/pytorch_project/src/build_code_map.py",
+        "name": "build_code_map",
+        "kind": "function",
+        "start_line": 101,
+        "end_line": 147,
+        "signature": "build_code_map(src_dir=None, out_path=None)",
+        "docstring": "Scan src/*.py, merge AST metadata with explain.GLOSSARY, and save code_map.json.",
+        "snippet": "def build_code_map(\n    src_dir: Path | None = None,\n    out_path: Path | None = None,\n) -> dict:\n    \"\"\"Scan src/*.py, merge AST metadata with explain.GLOSSARY, and save code_map.json.\"\"\"\n    src_root = src_dir if src_dir is not None else (config.ROOT / \"src\")\n    dest = out_path if out_path is not None else (config.PUBLIC_DATA_DIR / \"code_map.json\")\n\n    symbols: dict[str, dict] = {}\n    for py_file in sorted(src_root.glob(\"*.py\")):\n        symbols.update(parse_source_file(py_file, root=src_root.parent))\n\n    glossary_resolved: dict[str, dict] = {}\n    missing_refs: list[str] = []\n    for key, entry in GLOSSARY.items():"
+      }
+    },
+    "ui_expand": {
+      "id": "ui_expand",
+      "title": "Expand Chart / Table Modal",
+      "description": "Opens a full-screen modal with Chart, exact plotted Data rows (+ CSV download), and Method explanation tabs.",
+      "why": "Every visual stays auditable: inspect the exact underlying numbers that drew the chart.",
+      "formula": "Modal tabs = [Chart, Data (CSV), Method]",
+      "symbols": {
+        "CSV": "Client-side downloadable comma-separated table of plotted rows"
+      },
+      "limitation": "Large scatter samples are deterministically capped for snappy browser rendering.",
+      "ref": "src/export_results.py:export_all",
+      "source": {
+        "file": "src/export_results.py",
+        "abs_path": "C:/pytorch_project/src/export_results.py",
+        "name": "export_all",
+        "kind": "function",
+        "start_line": 358,
+        "end_line": 446,
+        "signature": "export_all()",
+        "docstring": "Write all static JSON files under public/data/ and refresh code_map.json.",
+        "snippet": "def export_all() -> dict:\n    \"\"\"Write all static JSON files under public/data/ and refresh code_map.json.\"\"\"\n    build_stats = _read_json(config.BUILD_STATS_PATH)\n    splits_meta = _read_json(config.SPLITS_PATH)\n    batch_trace = _read_json(config.BATCH_TRACE_PATH)\n    tuning_summary = _read_json(config.TUNING_SUMMARY_PATH)\n    overfit_summary = _read_json(config.OVERFIT_SUMMARY_PATH)\n    test_results = _read_json(config.TEST_RESULTS_PATH)\n\n    mlflow_payload, histories = build_mlflow_runs_payload()\n    best_run_id = (tuning_summary or {}).get(\"best_run_id\") or find_best_model_run()\n\n    # 1. summary.json\n    summary = {\n        \"project\": \"F1 Tyre Lab\","
+      }
+    },
+    "ui_csv": {
+      "id": "ui_csv",
+      "title": "CSV Download",
+      "description": "Exports the currently displayed table rows directly to a local .csv file from the browser.",
+      "why": "Supports quick offline inspection in Excel or pandas without touching server state.",
+      "formula": "Blob(csv_string, type='text/csv')",
+      "symbols": {
+        "csv_string": "RFC-4180 escaped header and data rows"
+      },
+      "limitation": "Exports the displayed slice shown in the table.",
+      "ref": "src/export_results.py:export_all",
+      "source": {
+        "file": "src/export_results.py",
+        "abs_path": "C:/pytorch_project/src/export_results.py",
+        "name": "export_all",
+        "kind": "function",
+        "start_line": 358,
+        "end_line": 446,
+        "signature": "export_all()",
+        "docstring": "Write all static JSON files under public/data/ and refresh code_map.json.",
+        "snippet": "def export_all() -> dict:\n    \"\"\"Write all static JSON files under public/data/ and refresh code_map.json.\"\"\"\n    build_stats = _read_json(config.BUILD_STATS_PATH)\n    splits_meta = _read_json(config.SPLITS_PATH)\n    batch_trace = _read_json(config.BATCH_TRACE_PATH)\n    tuning_summary = _read_json(config.TUNING_SUMMARY_PATH)\n    overfit_summary = _read_json(config.OVERFIT_SUMMARY_PATH)\n    test_results = _read_json(config.TEST_RESULTS_PATH)\n\n    mlflow_payload, histories = build_mlflow_runs_payload()\n    best_run_id = (tuning_summary or {}).get(\"best_run_id\") or find_best_model_run()\n\n    # 1. summary.json\n    summary = {\n        \"project\": \"F1 Tyre Lab\","
+      }
+    },
+    "explain_viva": {
+      "id": "explain_viva",
+      "title": "Viva Q&A Answers",
+      "description": "Answers the 8 core viva questions dynamically using THIS run's real numbers read from exported JSON files.",
+      "why": "Eliminates stale hard-coded slide notes; every number matches MLflow and the trained model.",
+      "formula": "answer_k = template(summary.json, training.json, tuning.json, results.json)",
+      "symbols": {
+        "answer_k": "One of 8 structured viva explanations"
+      },
+      "limitation": "Reflects the latest exported artifacts in public/data/.",
+      "ref": "src/export_results.py:build_explain_data",
+      "source": {
+        "file": "src/export_results.py",
+        "abs_path": "C:/pytorch_project/src/export_results.py",
+        "name": "build_explain_data",
+        "kind": "function",
+        "start_line": 202,
+        "end_line": 355,
+        "signature": "build_explain_data(build_stats, splits_meta, batch_trace, tuning_summary, overfit_summary, test_results, mlflow_payload)",
+        "docstring": "Build the 8 viva Q&A answers populated strictly from THIS project's real JSON numbers.",
+        "snippet": "def build_explain_data(\n    build_stats: dict | None,\n    splits_meta: dict | None,\n    batch_trace: dict | None,\n    tuning_summary: dict | None,\n    overfit_summary: dict | None,\n    test_results: dict | None,\n    mlflow_payload: dict,\n) -> dict:\n    \"\"\"Build the 8 viva Q&A answers populated strictly from THIS project's real JSON numbers.\"\"\"\n    best_run_id = (tuning_summary or {}).get(\"best_run_id\") or (test_results or {}).get(\"best_run_id\")\n    best_run = next((r for r in mlflow_payload.get(\"runs\", []) if r[\"run_id\"] == best_run_id), None)\n    artifact_paths = [a[\"path\"] for a in (best_run or {}).get(\"artifacts\", [])]\n\n    trace_summary = \"N/A\""
+      }
+    },
+    "selector_trial": {
+      "id": "selector_trial",
+      "title": "Trial Selector",
+      "description": "Choose which Optuna trial's learning curve and metrics to inspect in the Training tab.",
+      "why": "Lets you compare the winning trial against pruned or earlier trials without leaving the dashboard.",
+      "formula": "active_trial = selected_run_id || best_run_id",
+      "symbols": {
+        "best_run_id": "MLflow run with lowest validation MAE"
+      },
+      "limitation": "Defaults to the winning best trial on initial load.",
+      "ref": "src/export_results.py:export_all",
+      "source": {
+        "file": "src/export_results.py",
+        "abs_path": "C:/pytorch_project/src/export_results.py",
+        "name": "export_all",
+        "kind": "function",
+        "start_line": 358,
+        "end_line": 446,
+        "signature": "export_all()",
+        "docstring": "Write all static JSON files under public/data/ and refresh code_map.json.",
+        "snippet": "def export_all() -> dict:\n    \"\"\"Write all static JSON files under public/data/ and refresh code_map.json.\"\"\"\n    build_stats = _read_json(config.BUILD_STATS_PATH)\n    splits_meta = _read_json(config.SPLITS_PATH)\n    batch_trace = _read_json(config.BATCH_TRACE_PATH)\n    tuning_summary = _read_json(config.TUNING_SUMMARY_PATH)\n    overfit_summary = _read_json(config.OVERFIT_SUMMARY_PATH)\n    test_results = _read_json(config.TEST_RESULTS_PATH)\n\n    mlflow_payload, histories = build_mlflow_runs_payload()\n    best_run_id = (tuning_summary or {}).get(\"best_run_id\") or find_best_model_run()\n\n    # 1. summary.json\n    summary = {\n        \"project\": \"F1 Tyre Lab\","
+      }
+    },
+    "selector_compound": {
+      "id": "selector_compound",
+      "title": "Compound Filter",
+      "description": "Highlights or filters tyre compound views (All, SOFT, MEDIUM, HARD) across charts.",
+      "why": "Each compound exhibits distinct grip and degradation slope.",
+      "formula": "compound in {ALL, SOFT, MEDIUM, HARD}",
+      "symbols": {
+        "SOFT/MEDIUM/HARD": "Pirelli dry-weather slick compounds"
+      },
+      "limitation": "Wet and intermediate compounds are excluded from the dry-only model.",
+      "ref": "src/build_dataset.py:build_lap_table",
+      "source": {
+        "file": "src/build_dataset.py",
+        "abs_path": "C:/pytorch_project/src/build_dataset.py",
+        "name": "build_lap_table",
+        "kind": "function",
+        "start_line": 138,
+        "end_line": 328,
+        "signature": "build_lap_table(db_path=config.DB_PATH)",
+        "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
+        "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
+      }
+    },
+    "selector_circuit": {
+      "id": "selector_circuit",
+      "title": "Circuit Selector",
+      "description": "Selects the circuit used for the Predict tab's default input and what-if degradation curve.",
+      "why": "Track surface abrasiveness and layout vary dramatically across F1 circuits.",
+      "formula": "circuit in unique(train_circuits)",
+      "symbols": {
+        "circuit": "One-hot encoded categorical circuit feature"
+      },
+      "limitation": "Circuits unseen during training fall back to an all-zero one-hot vector.",
+      "ref": "src/export_results.py:build_degradation_curves",
+      "source": {
+        "file": "src/export_results.py",
+        "abs_path": "C:/pytorch_project/src/export_results.py",
+        "name": "build_degradation_curves",
+        "kind": "function",
+        "start_line": 131,
+        "end_line": 199,
+        "signature": "build_degradation_curves(best_run_id)",
+        "docstring": "Generate what-if predicted delta_s curves (tyre_age 1..35) for each dry compound\nusing the best MLflow model across representative circuits.",
+        "snippet": "def build_degradation_curves(best_run_id: str | None) -> dict:\n    \"\"\"\n    Generate what-if predicted delta_s curves (tyre_age 1..35) for each dry compound\n    using the best MLflow model across representative circuits.\n    \"\"\"\n    df = load_lap_table()\n    circuits = sorted(df[\"circuit\"].dropna().unique().tolist())\n    defaults = {\n        \"lap_number\": 25,\n        \"track_temperature\": round(float(df[\"track_temperature\"].median()), 1),\n        \"air_temperature\": round(float(df[\"air_temperature\"].median()), 1),\n        \"humidity\": round(float(df[\"humidity\"].median()), 1),\n    }\n\n    # Empirical mean curve from the clean dataset (for reference comparison)"
+      }
+    }
+  },
+  "counts": {
+    "files": 13,
+    "symbols": 73,
+    "glossary_entries": 51
+  }
+}

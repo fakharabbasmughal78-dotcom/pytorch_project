@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  F1 Tyre Lab - PyTorch + Optuna + MLflow dashboard.
+  No build step: served directly by src/server.py or as static files using public/data/*.json.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F1 Tyre Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Chart.js 4 from the same CDN and pinned version as Project 1 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1 data-ref="overview_problem" tabindex="0">F1 <span>Tyre Lab</span></h1>
+    <div id="selectors" class="selectors">
+      <label class="sr-only" for="sel-trial">Trial</label>
+      <select id="sel-trial" data-ref="selector_trial" aria-label="Select Optuna trial">
+        <option value="">Best trial</option>
+      </select>
+      <label class="sr-only" for="sel-compound">Compound</label>
+      <select id="sel-compound" data-ref="selector_compound" aria-label="Filter tyre compound">
+        <option value="ALL">All compounds</option>
+        <option value="SOFT">SOFT</option>
+        <option value="MEDIUM">MEDIUM</option>
+        <option value="HARD">HARD</option>
+      </select>
+      <label class="sr-only" for="sel-circuit">Circuit</label>
+      <select id="sel-circuit" data-ref="selector_circuit" aria-label="Select circuit">
+        <option value="">Circuit...</option>
+      </select>
+    </div>
+    <div class="refresh">
+      <span id="server-status" class="badge" data-ref="api_status" tabindex="0">static</span>
+      <span class="muted">read-only</span>
+    </div>
+  </header>
+
+  <nav id="tabs" class="tabs" role="tablist" aria-label="Dashboard sections"></nav>
+
+  <main id="main"><p class="muted">Loading dashboard data&hellip;</p></main>
+
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title"></div>
+
+  <!-- Floating hover/focus tooltip (mounted on body so cards never clip it) -->
+  <div id="tooltip" class="tooltip" hidden role="tooltip"></div>
+
+  <!-- Pinned source explanation side panel -->
+  <aside id="pin-panel" class="pin-panel" hidden aria-label="Pinned explanation and source code"></aside>
+
+  <footer>
+    Unofficial project, not affiliated with Formula 1 or the FIA. Local dataset: <code>data/f1.db</code>.
+    Hover or focus any metric, chart, header, field, or button to explain it; click to pin the real source code.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
