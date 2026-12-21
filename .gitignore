@@ -6,3 +6,4 @@ mlflow.db
 outputs/*.png
 *.pt
 .env
+data/f1.db
