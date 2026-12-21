@@ -41,15 +41,19 @@ def get_git_commit() -> str:
 
 
 def setup_mlflow() -> str:
-    """Configure MLflow SQLite tracking URI and return the experiment ID."""
+    """Configure MLflow SQLite tracking URI, activate experiment, and return experiment ID."""
     mlflow.set_tracking_uri(config.MLFLOW_TRACKING_URI)
     exp = mlflow.get_experiment_by_name(config.MLFLOW_EXPERIMENT)
     if exp is None:
-        return mlflow.create_experiment(
+        exp_id = mlflow.create_experiment(
             name=config.MLFLOW_EXPERIMENT,
             artifact_location=config.MLFLOW_ARTIFACT_DIR.as_uri(),
         )
-    return exp.experiment_id
+    else:
+        exp_id = exp.experiment_id
+    # Activate experiment globally so nested child runs inherit it (MLflow 3.x).
+    mlflow.set_experiment(config.MLFLOW_EXPERIMENT)
+    return exp_id
 
 
 def suggest_hyperparams(trial: optuna.Trial) -> dict:
@@ -118,7 +122,7 @@ def _run_overfit_ablation(
         optimizer = make_optimizer(model, cfg["optimizer"], cfg["lr"], wd_val)
         loss_fn = make_loss_fn()
 
-        with mlflow.start_run(run_name=f"overfit_{label}", nested=True) as run:
+        with mlflow.start_run(run_name=f"overfit_{label}", nested=True, experiment_id=mlflow.get_experiment_by_name(config.MLFLOW_EXPERIMENT).experiment_id) as run:
             mlflow.set_tags({**common_tags, "run_kind": "overfit_ablation", "variant": label})
             mlflow.log_params(cfg)
             mlflow.log_param("max_epochs", overfit_epochs)
@@ -306,7 +310,7 @@ def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.M
                 loss_fn = make_loss_fn()
 
                 run_name = f"trial_{trial.number:03d}"
-                with mlflow.start_run(run_name=run_name, nested=True) as child_run:
+                with mlflow.start_run(run_name=run_name, nested=True, experiment_id=exp_id) as child_run:
                     mlflow.set_tags({**common_tags, "run_kind": "optuna_trial", "trial_number": str(trial.number)})
                     mlflow.log_params({**params, "max_epochs": max_epochs, "param_count": count_parameters(model)})
 
