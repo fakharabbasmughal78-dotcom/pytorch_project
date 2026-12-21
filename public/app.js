@@ -1557,13 +1557,23 @@
     state.selectedTrialRunId = bestId;
     selTrial.onchange = () => {
       state.selectedTrialRunId = selTrial.value;
-      if (state.tab === "training") renderCurrentTab();
+      if (state.tab !== "training") {
+        state.tab = "training";
+        renderTabs();
+      }
+      renderCurrentTab();
     };
 
     const selComp = $("#sel-compound");
     selComp.onchange = () => {
       state.compoundFilter = selComp.value;
-      if (state.tab === "results" || state.tab === "predict") renderCurrentTab();
+      if (state.tab === "results" || state.tab === "predict") {
+        renderCurrentTab();
+      } else {
+        state.tab = "results";
+        renderTabs();
+        renderCurrentTab();
+      }
     };
 
     const selCirc = $("#sel-circuit");
@@ -1572,7 +1582,11 @@
     selCirc.innerHTML = circuits.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("") || `<option value="">Circuit</option>`;
     selCirc.onchange = () => {
       state.selectedCircuit = selCirc.value;
-      if (state.tab === "predict") renderCurrentTab();
+      if (state.tab !== "predict") {
+        state.tab = "predict";
+        renderTabs();
+      }
+      renderCurrentTab();
     };
   }
 
