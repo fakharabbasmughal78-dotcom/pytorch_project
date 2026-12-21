@@ -754,7 +754,7 @@
     main.innerHTML = `
       <div class="page-head">
         <h2>Training Dynamics</h2>
-        <p class="muted">Inspecting run <code>${esc(runMeta?.run_name || runId || "—")}</code>. Use the top Trial selector to switch trials.</p>
+        <p class="muted">Tracks per-epoch training vs validation loss, learning rate schedule, and overfitting for <code>${esc(runMeta?.run_name || runId || "—")}</code>.</p>
         <div class="pills">
           <span class="badge best" data-ref="early_stopping" tabindex="0">best epoch ${bestEpoch ?? "—"}</span>
           <span class="badge warn" data-ref="overfitting_epoch" tabindex="0">overfit epoch ${overfitEpoch ?? "none"}</span>
@@ -1040,7 +1040,7 @@
     main.innerHTML = `
       <div class="page-head">
         <h2>MLflow Runs &amp; Artifacts</h2>
-        <p class="muted">Experiment <code>${esc(mf.experiment || "f1-tyre-degradation")}</code> backed by <code>${esc(mf.tracking_uri || "sqlite:///mlflow.db")}</code>.</p>
+        <p class="muted">Browse, filter, sort, and compare all tracked runs and artifacts in <code>${esc(mf.experiment || "f1-tyre-degradation")}</code> (<code>${esc(mf.tracking_uri || "sqlite:///mlflow.db")}</code>).</p>
         <div class="formula" data-ref="mlflow_tracking" tabindex="0">${esc(mf.mlflow_ui_cmd || "mlflow ui --backend-store-uri sqlite:///mlflow.db")}</div>
       </div>
 
