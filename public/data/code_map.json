@@ -555,8 +555,8 @@
       "abs_path": "C:/pytorch_project/src/predict.py",
       "name": "validate_lap_input",
       "kind": "function",
-      "start_line": 33,
-      "end_line": 72,
+      "start_line": 34,
+      "end_line": 73,
       "signature": "validate_lap_input(payload)",
       "docstring": "Validate a single lap payload and raise ValueError with a clear message\nfor any missing, non-numeric, non-finite, or physically impossible input.",
       "snippet": "def validate_lap_input(payload: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"\n    Validate a single lap payload and raise ValueError with a clear message\n    for any missing, non-numeric, non-finite, or physically impossible input.\n    \"\"\"\n    if not isinstance(payload, dict):\n        raise ValueError(\"Input must be a JSON object.\")\n\n    cleaned: dict[str, Any] = {}\n    for col in config.NUMERIC_FEATURES:\n        if col not in payload or payload[col] is None or payload[col] == \"\":\n            raise ValueError(f\"Missing required numeric field '{col}'.\")\n        try:\n            val = float(payload[col])\n        except (TypeError, ValueError) as exc:"
@@ -566,30 +566,41 @@
       "abs_path": "C:/pytorch_project/src/predict.py",
       "name": "find_best_model_run",
       "kind": "function",
-      "start_line": 75,
-      "end_line": 92,
+      "start_line": 76,
+      "end_line": 93,
       "signature": "find_best_model_run()",
       "docstring": "Return the run_id of the best MLflow run that has a logged model, or None.",
       "snippet": "def find_best_model_run() -> str | None:\n    \"\"\"Return the run_id of the best MLflow run that has a logged model, or None.\"\"\"\n    try:\n        setup_mlflow()\n        exp = mlflow.get_experiment_by_name(config.MLFLOW_EXPERIMENT)\n        if exp is None:\n            return None\n        runs = mlflow.search_runs(\n            experiment_ids=[exp.experiment_id],\n            filter_string=\"tags.is_best_trial = 'true'\",\n            order_by=[\"metrics.best_val_mae ASC\"],\n            max_results=1,\n        )\n        if runs.empty:\n            return None"
+    },
+    "src/predict.py:_load_bundle_unlocked": {
+      "file": "src/predict.py",
+      "abs_path": "C:/pytorch_project/src/predict.py",
+      "name": "_load_bundle_unlocked",
+      "kind": "function",
+      "start_line": 100,
+      "end_line": 113,
+      "signature": "_load_bundle_unlocked(run_id)",
+      "docstring": "Load PyTorch model and preprocessor.joblib directly from MLflow artifacts.",
+      "snippet": "def _load_bundle_unlocked(run_id: str) -> tuple[torch.nn.Module, Any]:\n    \"\"\"Load PyTorch model and preprocessor.joblib directly from MLflow artifacts.\"\"\"\n    setup_mlflow()\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    try:\n        model.eval()\n    except NotImplementedError:\n        pass\n    prep_local = mlflow.artifacts.download_artifacts(\n        run_id=run_id,\n        artifact_path=\"preprocessor.joblib\",\n    )\n    preprocessor = joblib.load(prep_local)\n    return model, preprocessor"
     },
     "src/predict.py:load_bundle": {
       "file": "src/predict.py",
       "abs_path": "C:/pytorch_project/src/predict.py",
       "name": "load_bundle",
       "kind": "function",
-      "start_line": 96,
-      "end_line": 109,
+      "start_line": 116,
+      "end_line": 119,
       "signature": "load_bundle(run_id)",
-      "docstring": "Load PyTorch model and preprocessor.joblib directly from MLflow artifacts.",
-      "snippet": "def load_bundle(run_id: str) -> tuple[torch.nn.Module, Any]:\n    \"\"\"Load PyTorch model and preprocessor.joblib directly from MLflow artifacts.\"\"\"\n    setup_mlflow()\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    try:\n        model.eval()\n    except NotImplementedError:\n        pass\n    prep_local = mlflow.artifacts.download_artifacts(\n        run_id=run_id,\n        artifact_path=\"preprocessor.joblib\",\n    )\n    preprocessor = joblib.load(prep_local)\n    return model, preprocessor"
+      "docstring": "Thread-safe cached loader for the MLflow PyTorch model and preprocessor.",
+      "snippet": "def load_bundle(run_id: str) -> tuple[torch.nn.Module, Any]:\n    \"\"\"Thread-safe cached loader for the MLflow PyTorch model and preprocessor.\"\"\"\n    with _BUNDLE_LOCK:\n        return _load_bundle_unlocked(run_id)"
     },
     "src/predict.py:predict_one": {
       "file": "src/predict.py",
       "abs_path": "C:/pytorch_project/src/predict.py",
       "name": "predict_one",
       "kind": "function",
-      "start_line": 112,
-      "end_line": 131,
+      "start_line": 122,
+      "end_line": 141,
       "signature": "predict_one(payload, run_id=None)",
       "docstring": "Validate input, load best MLflow model bundle, and predict delta_s.",
       "snippet": "def predict_one(payload: dict[str, Any], run_id: str | None = None) -> dict[str, Any]:\n    \"\"\"Validate input, load best MLflow model bundle, and predict delta_s.\"\"\"\n    cleaned = validate_lap_input(payload)\n    target_run_id = run_id or find_best_model_run()\n    if target_run_id is None:\n        raise FileNotFoundError(\"No trained MLflow model found. Run `python -m src.tune` first.\")\n\n    model, preprocessor = load_bundle(target_run_id)\n    row_df = pd.DataFrame([cleaned], columns=config.FEATURE_COLS)\n    X = preprocessor.transform(row_df).astype(\"float32\")\n\n    with torch.no_grad():\n        pred = float(model(torch.tensor(X, dtype=torch.float32)).item())\n\n    return {"
@@ -599,8 +610,8 @@
       "abs_path": "C:/pytorch_project/src/predict.py",
       "name": "main",
       "kind": "function",
-      "start_line": 134,
-      "end_line": 164,
+      "start_line": 144,
+      "end_line": 174,
       "signature": "main()",
       "docstring": "",
       "snippet": "def main() -> None:\n    parser = argparse.ArgumentParser(description=\"Predict delta_s for one F1 lap from MLflow model.\")\n    parser.add_argument(\"--json\", type=str, default=None, help=\"JSON string describing one lap.\")\n    parser.add_argument(\"--example\", action=\"store_true\", help=\"Run prediction on a valid example lap.\")\n    parser.add_argument(\"--run-id\", type=str, default=None, help=\"Optional MLflow run ID.\")\n    parser.add_argument(\"--tyre-age\", type=int, default=None)\n    parser.add_argument(\"--lap-number\", type=int, default=None)\n    parser.add_argument(\"--track-temperature\", type=float, default=None)\n    parser.add_argument(\"--air-temperature\", type=float, default=None)\n    parser.add_argument(\"--humidity\", type=float, default=None)\n    parser.add_argument(\"--compound\", type=str, default=None)\n    parser.add_argument(\"--circuit\", type=str, default=None)\n    args = parser.parse_args()\n\n    if args.example:"
@@ -1661,8 +1672,8 @@
         "abs_path": "C:/pytorch_project/src/predict.py",
         "name": "predict_one",
         "kind": "function",
-        "start_line": 112,
-        "end_line": 131,
+        "start_line": 122,
+        "end_line": 141,
         "signature": "predict_one(payload, run_id=None)",
         "docstring": "Validate input, load best MLflow model bundle, and predict delta_s.",
         "snippet": "def predict_one(payload: dict[str, Any], run_id: str | None = None) -> dict[str, Any]:\n    \"\"\"Validate input, load best MLflow model bundle, and predict delta_s.\"\"\"\n    cleaned = validate_lap_input(payload)\n    target_run_id = run_id or find_best_model_run()\n    if target_run_id is None:\n        raise FileNotFoundError(\"No trained MLflow model found. Run `python -m src.tune` first.\")\n\n    model, preprocessor = load_bundle(target_run_id)\n    row_df = pd.DataFrame([cleaned], columns=config.FEATURE_COLS)\n    X = preprocessor.transform(row_df).astype(\"float32\")\n\n    with torch.no_grad():\n        pred = float(model(torch.tensor(X, dtype=torch.float32)).item())\n\n    return {"
@@ -1684,8 +1695,8 @@
         "abs_path": "C:/pytorch_project/src/predict.py",
         "name": "validate_lap_input",
         "kind": "function",
-        "start_line": 33,
-        "end_line": 72,
+        "start_line": 34,
+        "end_line": 73,
         "signature": "validate_lap_input(payload)",
         "docstring": "Validate a single lap payload and raise ValueError with a clear message\nfor any missing, non-numeric, non-finite, or physically impossible input.",
         "snippet": "def validate_lap_input(payload: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"\n    Validate a single lap payload and raise ValueError with a clear message\n    for any missing, non-numeric, non-finite, or physically impossible input.\n    \"\"\"\n    if not isinstance(payload, dict):\n        raise ValueError(\"Input must be a JSON object.\")\n\n    cleaned: dict[str, Any] = {}\n    for col in config.NUMERIC_FEATURES:\n        if col not in payload or payload[col] is None or payload[col] == \"\":\n            raise ValueError(f\"Missing required numeric field '{col}'.\")\n        try:\n            val = float(payload[col])\n        except (TypeError, ValueError) as exc:"
@@ -2022,7 +2033,7 @@
   },
   "counts": {
     "files": 13,
-    "symbols": 73,
+    "symbols": 74,
     "glossary_entries": 51
   }
 }

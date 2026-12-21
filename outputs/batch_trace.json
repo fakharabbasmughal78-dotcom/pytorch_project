@@ -1,0 +1,100 @@
+{
+  "batch_size": 256,
+  "input_dim": 33,
+  "total_params": 1121,
+  "n_layers": 1,
+  "units": 32,
+  "dropout": 0.1239,
+  "layers": [
+    {
+      "index": 0,
+      "layer": "Input",
+      "module_type": "Tensor",
+      "input_shape": [
+        256,
+        33
+      ],
+      "output_shape": [
+        256,
+        33
+      ],
+      "params": 0,
+      "mean": 0.0825,
+      "std": 0.3665,
+      "min": -1.7027,
+      "max": 3.2031
+    },
+    {
+      "index": 1,
+      "layer": "Linear(33 -> 32)",
+      "module_type": "Linear",
+      "input_shape": [
+        256,
+        33
+      ],
+      "output_shape": [
+        256,
+        32
+      ],
+      "params": 1088,
+      "mean": 0.0072,
+      "std": 0.2638,
+      "min": -1.2532,
+      "max": 0.8597
+    },
+    {
+      "index": 2,
+      "layer": "ReLU",
+      "module_type": "ReLU",
+      "input_shape": [
+        256,
+        32
+      ],
+      "output_shape": [
+        256,
+        32
+      ],
+      "params": 0,
+      "mean": 0.1095,
+      "std": 0.1485,
+      "min": 0.0,
+      "max": 0.8597
+    },
+    {
+      "index": 3,
+      "layer": "Dropout(p=0.124)",
+      "module_type": "Dropout",
+      "input_shape": [
+        256,
+        32
+      ],
+      "output_shape": [
+        256,
+        32
+      ],
+      "params": 0,
+      "mean": 0.1095,
+      "std": 0.1485,
+      "min": 0.0,
+      "max": 0.8597
+    },
+    {
+      "index": 4,
+      "layer": "Linear(32 -> 1)",
+      "module_type": "Linear",
+      "input_shape": [
+        256,
+        32
+      ],
+      "output_shape": [
+        256,
+        1
+      ],
+      "params": 33,
+      "mean": 0.1147,
+      "std": 0.2339,
+      "min": -0.629,
+      "max": 0.3417
+    }
+  ]
+}

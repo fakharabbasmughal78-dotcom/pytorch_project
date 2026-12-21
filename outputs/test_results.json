@@ -1,0 +1,8671 @@
+{
+  "final_test_run_id": "70c36824a164476389771b962a454d49",
+  "best_run_id": "9292ebedb64443d993582a822337a415",
+  "test_rows": 11081,
+  "test_races": 11,
+  "test_mae": 0.517547,
+  "test_rmse": 0.812765,
+  "test_huber_loss": 0.230888,
+  "baseline_train_mean": 0.107665,
+  "baseline_test_mae": 0.601934,
+  "baseline_test_rmse": 0.880147,
+  "improvement_pct": 14.019,
+  "residual_summary": {
+    "mean": -0.11125,
+    "std": 0.80511,
+    "median": -0.00502,
+    "p05": -1.39579,
+    "p95": 0.86678
+  },
+  "by_compound": [
+    {
+      "compound": "HARD",
+      "n": 5967,
+      "mae": 0.48241,
+      "rmse": 0.73962,
+      "mean_bias": -0.11028
+    },
+    {
+      "compound": "MEDIUM",
+      "n": 3733,
+      "mae": 0.55351,
+      "rmse": 0.88095,
+      "mean_bias": -0.09384
+    },
+    {
+      "compound": "SOFT",
+      "n": 1381,
+      "mae": 0.57217,
+      "rmse": 0.91599,
+      "mean_bias": -0.16251
+    }
+  ],
+  "by_age_bin": [
+    {
+      "age_bin": "1-5",
+      "n": 1938,
+      "mae": 0.71956,
+      "rmse": 1.19922,
+      "mean_bias": -0.07921
+    },
+    {
+      "age_bin": "6-10",
+      "n": 2652,
+      "mae": 0.50809,
+      "rmse": 0.72557,
+      "mean_bias": -0.04792
+    },
+    {
+      "age_bin": "11-15",
+      "n": 2426,
+      "mae": 0.43141,
+      "rmse": 0.64432,
+      "mean_bias": -0.11807
+    },
+    {
+      "age_bin": "16-20",
+      "n": 1885,
+      "mae": 0.41981,
+      "rmse": 0.64125,
+      "mean_bias": -0.16804
+    },
+    {
+      "age_bin": "21-30",
+      "n": 1781,
+      "mae": 0.49129,
+      "rmse": 0.71916,
+      "mean_bias": -0.15231
+    },
+    {
+      "age_bin": "31+",
+      "n": 399,
+      "mae": 0.70187,
+      "rmse": 1.04214,
+      "mean_bias": -0.19482
+    }
+  ],
+  "scatter_sample": [
+    {
+      "actual": -0.15,
+      "predicted": 0.3198,
+      "residual": 0.4698,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.3015,
+      "predicted": 0.3258,
+      "residual": 0.0243,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.2255,
+      "predicted": 0.3391,
+      "residual": 0.1136,
+      "compound": "HARD",
+      "tyre_age": 32
+    },
+    {
+      "actual": -0.143,
+      "predicted": -0.1362,
+      "residual": 0.0068,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.341,
+      "predicted": 0.296,
+      "residual": -0.045,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.36,
+      "predicted": 0.3153,
+      "residual": 0.6753,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.054,
+      "predicted": -0.1703,
+      "residual": -0.1163,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.0215,
+      "predicted": 0.1935,
+      "residual": 0.172,
+      "compound": "MEDIUM",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.923,
+      "predicted": 0.1881,
+      "residual": 1.1111,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.42,
+      "predicted": -0.1708,
+      "residual": -0.5908,
+      "compound": "HARD",
+      "tyre_age": 28
+    },
+    {
+      "actual": -0.0005,
+      "predicted": 0.2126,
+      "residual": 0.2131,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 2.649,
+      "predicted": -0.8667,
+      "residual": -3.5157,
+      "compound": "SOFT",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.113,
+      "predicted": 0.1467,
+      "residual": 0.0337,
+      "compound": "HARD",
+      "tyre_age": 23
+    },
+    {
+      "actual": -0.2325,
+      "predicted": -0.0928,
+      "residual": 0.1397,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.3695,
+      "predicted": 0.1088,
+      "residual": -0.2607,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": -1.4075,
+      "predicted": -0.2096,
+      "residual": 1.1979,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": 0.4,
+      "predicted": -0.1358,
+      "residual": -0.5358,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": -0.801,
+      "predicted": -0.1551,
+      "residual": 0.6459,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": 0.0,
+      "predicted": -0.4124,
+      "residual": -0.4124,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 1.436,
+      "predicted": 0.0861,
+      "residual": -1.3499,
+      "compound": "HARD",
+      "tyre_age": 30
+    },
+    {
+      "actual": 0.896,
+      "predicted": 0.2761,
+      "residual": -0.6199,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.778,
+      "predicted": -0.0283,
+      "residual": 0.7497,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.549,
+      "predicted": 0.1291,
+      "residual": -0.4199,
+      "compound": "SOFT",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.0715,
+      "predicted": -0.03,
+      "residual": -0.1015,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": 0.57,
+      "predicted": -0.0463,
+      "residual": -0.6163,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.4165,
+      "predicted": -0.363,
+      "residual": 0.0535,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 1.5265,
+      "predicted": 0.2308,
+      "residual": -1.2957,
+      "compound": "SOFT",
+      "tyre_age": 27
+    },
+    {
+      "actual": 0.495,
+      "predicted": 0.2748,
+      "residual": -0.2202,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.23,
+      "predicted": 0.0656,
+      "residual": -0.1644,
+      "compound": "HARD",
+      "tyre_age": 39
+    },
+    {
+      "actual": 0.08,
+      "predicted": 0.1858,
+      "residual": 0.1058,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": 0.146,
+      "predicted": -0.674,
+      "residual": -0.82,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.74,
+      "predicted": -0.0676,
+      "residual": -0.8076,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.236,
+      "predicted": 0.1645,
+      "residual": -0.0715,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.108,
+      "predicted": 0.0685,
+      "residual": 0.1765,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.0615,
+      "predicted": 0.1576,
+      "residual": 0.0961,
+      "compound": "SOFT",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.499,
+      "predicted": -0.7363,
+      "residual": -0.2373,
+      "compound": "SOFT",
+      "tyre_age": 9
+    },
+    {
+      "actual": 1.017,
+      "predicted": 0.3047,
+      "residual": -0.7123,
+      "compound": "HARD",
+      "tyre_age": 40
+    },
+    {
+      "actual": 0.493,
+      "predicted": 0.3743,
+      "residual": -0.1187,
+      "compound": "MEDIUM",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.532,
+      "predicted": -0.0513,
+      "residual": 0.4807,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.054,
+      "predicted": 0.111,
+      "residual": 0.165,
+      "compound": "HARD",
+      "tyre_age": 23
+    },
+    {
+      "actual": -1.039,
+      "predicted": -0.1112,
+      "residual": 0.9278,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": -0.625,
+      "predicted": -0.0131,
+      "residual": 0.6119,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 2.195,
+      "predicted": -0.5466,
+      "residual": -2.7416,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.474,
+      "predicted": -0.164,
+      "residual": 0.31,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.576,
+      "predicted": 0.289,
+      "residual": 0.865,
+      "compound": "HARD",
+      "tyre_age": 34
+    },
+    {
+      "actual": -0.8475,
+      "predicted": -0.3739,
+      "residual": 0.4736,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": -0.265,
+      "predicted": -0.739,
+      "residual": -0.474,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.07,
+      "predicted": 0.1095,
+      "residual": 0.0395,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.2975,
+      "predicted": 0.1642,
+      "residual": -0.1333,
+      "compound": "HARD",
+      "tyre_age": 26
+    },
+    {
+      "actual": 1.589,
+      "predicted": 0.2285,
+      "residual": -1.3605,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.4255,
+      "predicted": 0.175,
+      "residual": 0.6005,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.101,
+      "predicted": -0.1526,
+      "residual": -0.0516,
+      "compound": "HARD",
+      "tyre_age": 29
+    },
+    {
+      "actual": -0.902,
+      "predicted": -0.9142,
+      "residual": -0.0122,
+      "compound": "SOFT",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.0,
+      "predicted": -0.7409,
+      "residual": -0.7409,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.404,
+      "predicted": -0.2193,
+      "residual": 0.1847,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.438,
+      "predicted": 0.0586,
+      "residual": 0.4966,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 1.468,
+      "predicted": 0.4439,
+      "residual": -1.0241,
+      "compound": "HARD",
+      "tyre_age": 33
+    },
+    {
+      "actual": 1.505,
+      "predicted": -0.4615,
+      "residual": -1.9665,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.209,
+      "predicted": 0.2602,
+      "residual": 0.4692,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": -0.888,
+      "predicted": -0.2315,
+      "residual": 0.6565,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.798,
+      "predicted": -0.3387,
+      "residual": 0.4593,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.746,
+      "predicted": -0.294,
+      "residual": 0.452,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.946,
+      "predicted": -0.3321,
+      "residual": 0.6139,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.561,
+      "predicted": -0.2995,
+      "residual": 0.2615,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.247,
+      "predicted": 0.4204,
+      "residual": 0.1734,
+      "compound": "SOFT",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.04,
+      "predicted": -0.2936,
+      "residual": -0.2536,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.483,
+      "predicted": -0.1618,
+      "residual": -0.6448,
+      "compound": "HARD",
+      "tyre_age": 33
+    },
+    {
+      "actual": 0.735,
+      "predicted": -0.6265,
+      "residual": -1.3615,
+      "compound": "SOFT",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.408,
+      "predicted": -0.0346,
+      "residual": 0.3734,
+      "compound": "SOFT",
+      "tyre_age": 20
+    },
+    {
+      "actual": -1.305,
+      "predicted": -0.2588,
+      "residual": 1.0462,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": 1.078,
+      "predicted": 0.1644,
+      "residual": -0.9136,
+      "compound": "MEDIUM",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.329,
+      "predicted": 0.3158,
+      "residual": 0.6448,
+      "compound": "HARD",
+      "tyre_age": 39
+    },
+    {
+      "actual": -0.7725,
+      "predicted": -0.5196,
+      "residual": 0.2529,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.7415,
+      "predicted": -0.4299,
+      "residual": 0.3116,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.0,
+      "predicted": 0.1282,
+      "residual": 0.1282,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.447,
+      "predicted": 0.2761,
+      "residual": -0.1709,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": 2.3295,
+      "predicted": 0.3431,
+      "residual": -1.9864,
+      "compound": "HARD",
+      "tyre_age": 32
+    },
+    {
+      "actual": 3.7635,
+      "predicted": -0.1079,
+      "residual": -3.8714,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": 1.081,
+      "predicted": 0.4566,
+      "residual": -0.6244,
+      "compound": "SOFT",
+      "tyre_age": 15
+    },
+    {
+      "actual": -1.783,
+      "predicted": -0.4899,
+      "residual": 1.2931,
+      "compound": "SOFT",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.957,
+      "predicted": -0.7761,
+      "residual": 0.1809,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.603,
+      "predicted": 0.3857,
+      "residual": -0.2173,
+      "compound": "MEDIUM",
+      "tyre_age": 21
+    },
+    {
+      "actual": 0.984,
+      "predicted": 0.3469,
+      "residual": -0.6371,
+      "compound": "HARD",
+      "tyre_age": 50
+    },
+    {
+      "actual": 0.437,
+      "predicted": 0.2843,
+      "residual": -0.1527,
+      "compound": "MEDIUM",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.739,
+      "predicted": 0.348,
+      "residual": -0.391,
+      "compound": "MEDIUM",
+      "tyre_age": 21
+    },
+    {
+      "actual": 0.011,
+      "predicted": 0.4101,
+      "residual": 0.3991,
+      "compound": "MEDIUM",
+      "tyre_age": 28
+    },
+    {
+      "actual": 1.72,
+      "predicted": 0.218,
+      "residual": -1.502,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.136,
+      "predicted": -0.1217,
+      "residual": 0.0143,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.699,
+      "predicted": -0.3543,
+      "residual": 0.3447,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": -0.27,
+      "predicted": -0.1377,
+      "residual": 0.1323,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": -0.5415,
+      "predicted": -0.3077,
+      "residual": 0.2338,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.709,
+      "predicted": -0.6837,
+      "residual": 0.0253,
+      "compound": "SOFT",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.206,
+      "predicted": -0.0693,
+      "residual": 0.1367,
+      "compound": "HARD",
+      "tyre_age": 26
+    },
+    {
+      "actual": -0.639,
+      "predicted": 0.1775,
+      "residual": 0.8165,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.7125,
+      "predicted": 0.1688,
+      "residual": -0.5437,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.135,
+      "predicted": -0.3345,
+      "residual": -0.1995,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.1065,
+      "predicted": 0.1223,
+      "residual": 0.0158,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.025,
+      "predicted": 0.3085,
+      "residual": 0.2835,
+      "compound": "MEDIUM",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.576,
+      "predicted": -0.0826,
+      "residual": 0.4934,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.094,
+      "predicted": -0.2771,
+      "residual": -0.1831,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.809,
+      "predicted": -0.1778,
+      "residual": 0.6312,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.169,
+      "predicted": -0.1381,
+      "residual": -0.3071,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": -0.305,
+      "predicted": -0.0519,
+      "residual": 0.2531,
+      "compound": "MEDIUM",
+      "tyre_age": 27
+    },
+    {
+      "actual": 0.155,
+      "predicted": 0.2122,
+      "residual": 0.0572,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.249,
+      "predicted": 0.182,
+      "residual": -0.067,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.757,
+      "predicted": -0.1086,
+      "residual": -0.8656,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.002,
+      "predicted": -0.1171,
+      "residual": -0.1191,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.51,
+      "predicted": 0.0451,
+      "residual": 0.5551,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.58,
+      "predicted": -0.223,
+      "residual": 0.357,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.8685,
+      "predicted": -0.4135,
+      "residual": 0.455,
+      "compound": "SOFT",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.4445,
+      "predicted": -0.1075,
+      "residual": 0.337,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.865,
+      "predicted": 0.1804,
+      "residual": -0.6846,
+      "compound": "MEDIUM",
+      "tyre_age": 20
+    },
+    {
+      "actual": 1.652,
+      "predicted": -0.7657,
+      "residual": -2.4177,
+      "compound": "SOFT",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.453,
+      "predicted": -0.7454,
+      "residual": -0.2924,
+      "compound": "SOFT",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.83,
+      "predicted": 0.3325,
+      "residual": -0.4975,
+      "compound": "HARD",
+      "tyre_age": 28
+    },
+    {
+      "actual": 1.0875,
+      "predicted": 0.3583,
+      "residual": -0.7292,
+      "compound": "MEDIUM",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.372,
+      "predicted": -0.2739,
+      "residual": 0.0981,
+      "compound": "MEDIUM",
+      "tyre_age": 20
+    },
+    {
+      "actual": 0.499,
+      "predicted": -0.5693,
+      "residual": -1.0683,
+      "compound": "SOFT",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.72,
+      "predicted": -0.5046,
+      "residual": 0.2154,
+      "compound": "SOFT",
+      "tyre_age": 12
+    },
+    {
+      "actual": -1.914,
+      "predicted": -0.9919,
+      "residual": 0.9221,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.923,
+      "predicted": -0.4898,
+      "residual": 0.4332,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.1465,
+      "predicted": -0.16,
+      "residual": -0.3065,
+      "compound": "HARD",
+      "tyre_age": 34
+    },
+    {
+      "actual": -0.6535,
+      "predicted": -0.1722,
+      "residual": 0.4813,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.24,
+      "predicted": 0.3169,
+      "residual": 0.5569,
+      "compound": "MEDIUM",
+      "tyre_age": 15
+    },
+    {
+      "actual": 0.073,
+      "predicted": -0.1272,
+      "residual": -0.2002,
+      "compound": "MEDIUM",
+      "tyre_age": 24
+    },
+    {
+      "actual": -0.325,
+      "predicted": -0.5066,
+      "residual": -0.1816,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": 1.422,
+      "predicted": -0.2455,
+      "residual": -1.6675,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.452,
+      "predicted": -0.1464,
+      "residual": 0.3056,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.3595,
+      "predicted": 0.3513,
+      "residual": -0.0082,
+      "compound": "HARD",
+      "tyre_age": 27
+    },
+    {
+      "actual": -0.321,
+      "predicted": -0.1849,
+      "residual": 0.1361,
+      "compound": "HARD",
+      "tyre_age": 29
+    },
+    {
+      "actual": 1.136,
+      "predicted": 0.4857,
+      "residual": -0.6503,
+      "compound": "SOFT",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.598,
+      "predicted": -0.2933,
+      "residual": 0.3047,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.132,
+      "predicted": 0.1294,
+      "residual": 0.2614,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": -1.506,
+      "predicted": -0.8549,
+      "residual": 0.6511,
+      "compound": "SOFT",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.439,
+      "predicted": 0.2803,
+      "residual": -0.1587,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.172,
+      "predicted": -0.637,
+      "residual": -0.809,
+      "compound": "SOFT",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.479,
+      "predicted": -0.1051,
+      "residual": -0.5841,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": 0.603,
+      "predicted": 0.2962,
+      "residual": -0.3068,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.518,
+      "predicted": -0.216,
+      "residual": 0.302,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": 0.136,
+      "predicted": -0.6939,
+      "residual": -0.8299,
+      "compound": "SOFT",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.8555,
+      "predicted": -0.7348,
+      "residual": 0.1207,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.0455,
+      "predicted": -0.1634,
+      "residual": -0.2089,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": -0.012,
+      "predicted": 0.203,
+      "residual": 0.215,
+      "compound": "SOFT",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.926,
+      "predicted": 0.2042,
+      "residual": -0.7218,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.46,
+      "predicted": 0.1834,
+      "residual": -0.2766,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 1.406,
+      "predicted": -0.088,
+      "residual": -1.494,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": -0.09,
+      "predicted": -0.4466,
+      "residual": -0.3566,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.085,
+      "predicted": -0.0039,
+      "residual": 0.0811,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.741,
+      "predicted": 0.0218,
+      "residual": 0.7628,
+      "compound": "HARD",
+      "tyre_age": 23
+    },
+    {
+      "actual": 0.99,
+      "predicted": 0.3386,
+      "residual": -0.6514,
+      "compound": "MEDIUM",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.321,
+      "predicted": 0.1362,
+      "residual": 0.4572,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.027,
+      "predicted": -0.1304,
+      "residual": -0.1034,
+      "compound": "HARD",
+      "tyre_age": 31
+    },
+    {
+      "actual": 1.335,
+      "predicted": 0.0184,
+      "residual": -1.3166,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.3925,
+      "predicted": -0.4303,
+      "residual": -0.0378,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.4555,
+      "predicted": 0.1802,
+      "residual": 0.6357,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": 0.3895,
+      "predicted": 0.4638,
+      "residual": 0.0743,
+      "compound": "MEDIUM",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.917,
+      "predicted": -0.3931,
+      "residual": 0.5239,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.463,
+      "predicted": 0.0212,
+      "residual": -0.4418,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.3425,
+      "predicted": -0.0753,
+      "residual": 0.2672,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.063,
+      "predicted": 0.2707,
+      "residual": 0.2077,
+      "compound": "SOFT",
+      "tyre_age": 14
+    },
+    {
+      "actual": 1.671,
+      "predicted": 0.2293,
+      "residual": -1.4417,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": -0.281,
+      "predicted": -0.2997,
+      "residual": -0.0187,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": 0.456,
+      "predicted": -0.282,
+      "residual": -0.738,
+      "compound": "SOFT",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.325,
+      "predicted": -0.3722,
+      "residual": -0.0472,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.0155,
+      "predicted": 0.454,
+      "residual": 0.4385,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.509,
+      "predicted": 0.0226,
+      "residual": -0.4864,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": 0.547,
+      "predicted": 0.3494,
+      "residual": -0.1976,
+      "compound": "MEDIUM",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.153,
+      "predicted": -0.1095,
+      "residual": 0.0435,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.935,
+      "predicted": -0.3986,
+      "residual": 0.5364,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": 2.721,
+      "predicted": -0.0399,
+      "residual": -2.7609,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.347,
+      "predicted": -0.0215,
+      "residual": -0.3685,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.295,
+      "predicted": -0.5026,
+      "residual": -0.2076,
+      "compound": "SOFT",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.534,
+      "predicted": -0.0847,
+      "residual": 0.4493,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 1.054,
+      "predicted": 0.4857,
+      "residual": -0.5683,
+      "compound": "SOFT",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.862,
+      "predicted": -0.4454,
+      "residual": 0.4166,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.017,
+      "predicted": -0.1573,
+      "residual": -0.1403,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 1.0305,
+      "predicted": 0.3018,
+      "residual": -0.7287,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.456,
+      "predicted": 0.1617,
+      "residual": 0.6177,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.04,
+      "predicted": 0.3989,
+      "residual": 0.4389,
+      "compound": "SOFT",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.0975,
+      "predicted": -0.2236,
+      "residual": -0.3211,
+      "compound": "SOFT",
+      "tyre_age": 22
+    },
+    {
+      "actual": 0.343,
+      "predicted": 0.1309,
+      "residual": -0.2121,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 1.0515,
+      "predicted": 0.4158,
+      "residual": -0.6357,
+      "compound": "SOFT",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.0985,
+      "predicted": 0.2346,
+      "residual": 0.3331,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.0495,
+      "predicted": -0.3248,
+      "residual": -0.3743,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.364,
+      "predicted": 0.2993,
+      "residual": -0.0647,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": 0.024,
+      "predicted": 0.184,
+      "residual": 0.16,
+      "compound": "HARD",
+      "tyre_age": 26
+    },
+    {
+      "actual": -0.231,
+      "predicted": -0.0073,
+      "residual": 0.2237,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.822,
+      "predicted": -0.7492,
+      "residual": 0.0728,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.5915,
+      "predicted": 0.1617,
+      "residual": 0.7532,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.249,
+      "predicted": 0.1235,
+      "residual": 0.3725,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.904,
+      "predicted": 0.0267,
+      "residual": 0.9307,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.872,
+      "predicted": -0.3075,
+      "residual": 0.5645,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.631,
+      "predicted": 0.2386,
+      "residual": 0.8696,
+      "compound": "HARD",
+      "tyre_age": 36
+    },
+    {
+      "actual": 0.23,
+      "predicted": -0.2727,
+      "residual": -0.5027,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": -1.241,
+      "predicted": -0.4625,
+      "residual": 0.7785,
+      "compound": "SOFT",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.536,
+      "predicted": 0.3094,
+      "residual": 0.8454,
+      "compound": "MEDIUM",
+      "tyre_age": 21
+    },
+    {
+      "actual": 0.9335,
+      "predicted": 0.1773,
+      "residual": -0.7562,
+      "compound": "SOFT",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.084,
+      "predicted": 0.3358,
+      "residual": 0.4198,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": 1.319,
+      "predicted": 0.4983,
+      "residual": -0.8207,
+      "compound": "MEDIUM",
+      "tyre_age": 15
+    },
+    {
+      "actual": 1.339,
+      "predicted": 0.1106,
+      "residual": -1.2284,
+      "compound": "SOFT",
+      "tyre_age": 17
+    },
+    {
+      "actual": -1.4695,
+      "predicted": -0.7978,
+      "residual": 0.6717,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.1335,
+      "predicted": 0.1653,
+      "residual": 0.2988,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": 0.73,
+      "predicted": 0.2804,
+      "residual": -0.4496,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.767,
+      "predicted": -0.0949,
+      "residual": 0.6721,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.4385,
+      "predicted": 0.3103,
+      "residual": -0.1282,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.291,
+      "predicted": 0.2439,
+      "residual": -0.0471,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.307,
+      "predicted": 0.4888,
+      "residual": 0.1818,
+      "compound": "SOFT",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.9995,
+      "predicted": 0.18,
+      "residual": 1.1795,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": -1.103,
+      "predicted": -0.6043,
+      "residual": 0.4987,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.495,
+      "predicted": -0.4831,
+      "residual": 0.0119,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.6175,
+      "predicted": -0.2738,
+      "residual": 0.3437,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.142,
+      "predicted": 0.0503,
+      "residual": -0.0917,
+      "compound": "MEDIUM",
+      "tyre_age": 21
+    },
+    {
+      "actual": 2.846,
+      "predicted": -0.149,
+      "residual": -2.995,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.271,
+      "predicted": 0.3177,
+      "residual": 0.0467,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.152,
+      "predicted": 0.2738,
+      "residual": 0.1218,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.119,
+      "predicted": 0.0861,
+      "residual": 0.2051,
+      "compound": "HARD",
+      "tyre_age": 30
+    },
+    {
+      "actual": 0.17,
+      "predicted": 0.2708,
+      "residual": 0.1008,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.18,
+      "predicted": 0.3278,
+      "residual": 0.5078,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": 0.1545,
+      "predicted": 0.5055,
+      "residual": 0.351,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.229,
+      "predicted": 0.2816,
+      "residual": 0.5106,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.4755,
+      "predicted": -0.2246,
+      "residual": 0.2509,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 1.59,
+      "predicted": 0.1435,
+      "residual": -1.4465,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.193,
+      "predicted": 0.1278,
+      "residual": -0.0652,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": -0.721,
+      "predicted": -0.4569,
+      "residual": 0.2641,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.358,
+      "predicted": -0.4257,
+      "residual": -0.0677,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.314,
+      "predicted": 0.3566,
+      "residual": 0.0426,
+      "compound": "MEDIUM",
+      "tyre_age": 24
+    },
+    {
+      "actual": -0.355,
+      "predicted": -0.2427,
+      "residual": 0.1123,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.475,
+      "predicted": 0.302,
+      "residual": -0.173,
+      "compound": "SOFT",
+      "tyre_age": 16
+    },
+    {
+      "actual": 1.2705,
+      "predicted": 0.4112,
+      "residual": -0.8593,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.1985,
+      "predicted": 0.2922,
+      "residual": 0.0937,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.846,
+      "predicted": 0.488,
+      "residual": -0.358,
+      "compound": "SOFT",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.463,
+      "predicted": -0.095,
+      "residual": -0.558,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.116,
+      "predicted": 0.1723,
+      "residual": 0.2883,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.119,
+      "predicted": 0.2908,
+      "residual": 0.4098,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.643,
+      "predicted": 0.2856,
+      "residual": -0.3574,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.019,
+      "predicted": 0.1256,
+      "residual": 0.1446,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.755,
+      "predicted": -0.3333,
+      "residual": 0.4217,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.0075,
+      "predicted": -0.4688,
+      "residual": -0.4763,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.2315,
+      "predicted": 0.4689,
+      "residual": 0.2374,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.228,
+      "predicted": 0.1223,
+      "residual": 0.3503,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.7195,
+      "predicted": -0.1546,
+      "residual": 0.5649,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": -0.212,
+      "predicted": -0.867,
+      "residual": -0.655,
+      "compound": "SOFT",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.147,
+      "predicted": 0.0753,
+      "residual": 0.2223,
+      "compound": "HARD",
+      "tyre_age": 31
+    },
+    {
+      "actual": -0.214,
+      "predicted": -0.1916,
+      "residual": 0.0224,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": 0.684,
+      "predicted": 0.2081,
+      "residual": -0.4759,
+      "compound": "MEDIUM",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.0005,
+      "predicted": 0.0182,
+      "residual": 0.0187,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": -1.104,
+      "predicted": -0.1484,
+      "residual": 0.9556,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": -0.046,
+      "predicted": 0.3076,
+      "residual": 0.3536,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.3075,
+      "predicted": 0.3129,
+      "residual": 0.0054,
+      "compound": "MEDIUM",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.135,
+      "predicted": 0.0835,
+      "residual": 0.2185,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.289,
+      "predicted": 0.1768,
+      "residual": 0.4658,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.92,
+      "predicted": 0.177,
+      "residual": -0.743,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.774,
+      "predicted": 0.1422,
+      "residual": -0.6318,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.776,
+      "predicted": -0.3392,
+      "residual": 0.4368,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.176,
+      "predicted": 0.2991,
+      "residual": 0.4751,
+      "compound": "HARD",
+      "tyre_age": 27
+    },
+    {
+      "actual": 0.647,
+      "predicted": 0.2113,
+      "residual": -0.4357,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.426,
+      "predicted": -0.1707,
+      "residual": -0.5967,
+      "compound": "HARD",
+      "tyre_age": 31
+    },
+    {
+      "actual": -0.794,
+      "predicted": -0.1938,
+      "residual": 0.6002,
+      "compound": "MEDIUM",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.174,
+      "predicted": -0.2581,
+      "residual": -0.0841,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": 0.384,
+      "predicted": 0.4626,
+      "residual": 0.0786,
+      "compound": "MEDIUM",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.7465,
+      "predicted": -0.2539,
+      "residual": 0.4926,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.974,
+      "predicted": -0.0848,
+      "residual": 0.8892,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.1765,
+      "predicted": 0.123,
+      "residual": -0.0535,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.187,
+      "predicted": 0.1285,
+      "residual": -0.0585,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.101,
+      "predicted": 0.1863,
+      "residual": 0.0853,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.147,
+      "predicted": -0.1668,
+      "residual": -0.0198,
+      "compound": "HARD",
+      "tyre_age": 30
+    },
+    {
+      "actual": 0.514,
+      "predicted": 0.262,
+      "residual": -0.252,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.729,
+      "predicted": 0.1722,
+      "residual": -0.5568,
+      "compound": "HARD",
+      "tyre_age": 26
+    },
+    {
+      "actual": 0.4115,
+      "predicted": 0.4412,
+      "residual": 0.0297,
+      "compound": "MEDIUM",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.556,
+      "predicted": 0.2994,
+      "residual": 0.8554,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.484,
+      "predicted": 0.2468,
+      "residual": -0.2372,
+      "compound": "MEDIUM",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.5265,
+      "predicted": -0.2,
+      "residual": 0.3265,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.0825,
+      "predicted": -0.3394,
+      "residual": -0.4219,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": -1.062,
+      "predicted": -0.6193,
+      "residual": 0.4427,
+      "compound": "SOFT",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.518,
+      "predicted": 0.2312,
+      "residual": -0.2868,
+      "compound": "MEDIUM",
+      "tyre_age": 15
+    },
+    {
+      "actual": 0.2785,
+      "predicted": 0.0952,
+      "residual": -0.1833,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.78,
+      "predicted": -0.3092,
+      "residual": -1.0892,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 5.6825,
+      "predicted": 0.1412,
+      "residual": -5.5413,
+      "compound": "SOFT",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.365,
+      "predicted": 0.3846,
+      "residual": 0.0196,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.088,
+      "predicted": 0.1256,
+      "residual": 0.0376,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.216,
+      "predicted": -0.4638,
+      "residual": -0.2478,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.439,
+      "predicted": 0.3713,
+      "residual": -0.0677,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": -0.7205,
+      "predicted": -0.7349,
+      "residual": -0.0144,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.092,
+      "predicted": 0.3752,
+      "residual": 0.2832,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.4945,
+      "predicted": -0.1559,
+      "residual": -0.6504,
+      "compound": "HARD",
+      "tyre_age": 34
+    },
+    {
+      "actual": -0.194,
+      "predicted": 0.1018,
+      "residual": 0.2958,
+      "compound": "HARD",
+      "tyre_age": 29
+    },
+    {
+      "actual": -1.419,
+      "predicted": -0.7853,
+      "residual": 0.6337,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": 4.5735,
+      "predicted": 0.1349,
+      "residual": -4.4386,
+      "compound": "MEDIUM",
+      "tyre_age": 1
+    },
+    {
+      "actual": -0.18,
+      "predicted": -0.1499,
+      "residual": 0.0301,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.773,
+      "predicted": -0.1472,
+      "residual": 0.6258,
+      "compound": "SOFT",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.274,
+      "predicted": 0.382,
+      "residual": 0.656,
+      "compound": "SOFT",
+      "tyre_age": 2
+    },
+    {
+      "actual": -0.188,
+      "predicted": -0.2809,
+      "residual": -0.0929,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.73,
+      "predicted": -0.0375,
+      "residual": 0.6925,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": 1.3065,
+      "predicted": 0.4366,
+      "residual": -0.8699,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.021,
+      "predicted": -0.2457,
+      "residual": -0.2247,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": 1.179,
+      "predicted": 0.4514,
+      "residual": -0.7276,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 1.046,
+      "predicted": 0.217,
+      "residual": -0.829,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.803,
+      "predicted": -0.7326,
+      "residual": 0.0704,
+      "compound": "SOFT",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.7895,
+      "predicted": 0.2426,
+      "residual": -0.5469,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.76,
+      "predicted": -0.4584,
+      "residual": 0.3016,
+      "compound": "SOFT",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.563,
+      "predicted": 0.2257,
+      "residual": -0.3373,
+      "compound": "MEDIUM",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.7455,
+      "predicted": -0.5938,
+      "residual": 0.1517,
+      "compound": "SOFT",
+      "tyre_age": 9
+    },
+    {
+      "actual": -1.183,
+      "predicted": -0.5169,
+      "residual": 0.6661,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.0875,
+      "predicted": 0.1088,
+      "residual": 0.1963,
+      "compound": "HARD",
+      "tyre_age": 31
+    },
+    {
+      "actual": 0.242,
+      "predicted": 0.257,
+      "residual": 0.015,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.7235,
+      "predicted": -0.0519,
+      "residual": 0.6716,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.65,
+      "predicted": 0.0616,
+      "residual": 0.7116,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.551,
+      "predicted": 0.2213,
+      "residual": -0.3297,
+      "compound": "HARD",
+      "tyre_age": 30
+    },
+    {
+      "actual": 0.545,
+      "predicted": 0.4255,
+      "residual": -0.1195,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.332,
+      "predicted": -0.1313,
+      "residual": -0.4633,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.205,
+      "predicted": 0.2917,
+      "residual": 0.4967,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.948,
+      "predicted": 0.4803,
+      "residual": -0.4677,
+      "compound": "SOFT",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.224,
+      "predicted": -0.185,
+      "residual": 0.039,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.409,
+      "predicted": 0.0799,
+      "residual": -0.3291,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.0155,
+      "predicted": -0.2218,
+      "residual": -0.2063,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.639,
+      "predicted": -0.2591,
+      "residual": 0.3799,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.635,
+      "predicted": 0.3539,
+      "residual": -0.2811,
+      "compound": "HARD",
+      "tyre_age": 31
+    },
+    {
+      "actual": 0.791,
+      "predicted": -0.1647,
+      "residual": -0.9557,
+      "compound": "HARD",
+      "tyre_age": 33
+    },
+    {
+      "actual": 0.77,
+      "predicted": 0.3258,
+      "residual": -0.4442,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.056,
+      "predicted": -0.181,
+      "residual": -0.237,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.546,
+      "predicted": 0.0613,
+      "residual": 0.6073,
+      "compound": "HARD",
+      "tyre_age": 34
+    },
+    {
+      "actual": 0.4555,
+      "predicted": 0.1899,
+      "residual": -0.2656,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": 0.09,
+      "predicted": 0.5055,
+      "residual": 0.4155,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.389,
+      "predicted": 0.3116,
+      "residual": 0.7006,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.2995,
+      "predicted": 0.3324,
+      "residual": 0.0329,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.976,
+      "predicted": 0.0887,
+      "residual": -0.8873,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": 0.018,
+      "predicted": -0.2377,
+      "residual": -0.2557,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.898,
+      "predicted": 0.1223,
+      "residual": -0.7757,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.1095,
+      "predicted": 0.3723,
+      "residual": 0.2628,
+      "compound": "MEDIUM",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.2615,
+      "predicted": -0.1558,
+      "residual": -0.4173,
+      "compound": "HARD",
+      "tyre_age": 31
+    },
+    {
+      "actual": 0.0,
+      "predicted": -0.1681,
+      "residual": -0.1681,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.355,
+      "predicted": -0.223,
+      "residual": 0.132,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.297,
+      "predicted": -0.5789,
+      "residual": -0.2819,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": 1.325,
+      "predicted": -0.1168,
+      "residual": -1.4418,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.9365,
+      "predicted": -0.2699,
+      "residual": 0.6666,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.273,
+      "predicted": -0.5902,
+      "residual": -0.3172,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.556,
+      "predicted": -0.5337,
+      "residual": 0.0223,
+      "compound": "MEDIUM",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.526,
+      "predicted": 0.0729,
+      "residual": -0.4531,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.8785,
+      "predicted": 0.217,
+      "residual": -0.6615,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": -1.872,
+      "predicted": -0.8406,
+      "residual": 1.0314,
+      "compound": "SOFT",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.747,
+      "predicted": -0.4771,
+      "residual": 0.2699,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.351,
+      "predicted": -0.1466,
+      "residual": 0.2044,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": -0.342,
+      "predicted": -0.0354,
+      "residual": 0.3066,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.0825,
+      "predicted": 0.3211,
+      "residual": 0.2386,
+      "compound": "MEDIUM",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.974,
+      "predicted": -0.328,
+      "residual": 0.646,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": -1.0115,
+      "predicted": 0.1725,
+      "residual": 1.184,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.235,
+      "predicted": 0.2582,
+      "residual": 0.0232,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.075,
+      "predicted": 0.1204,
+      "residual": 0.1954,
+      "compound": "SOFT",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.01,
+      "predicted": 0.0138,
+      "residual": 0.0238,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": 0.651,
+      "predicted": -0.3271,
+      "residual": -0.9781,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.819,
+      "predicted": -0.6971,
+      "residual": 0.1219,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 4.783,
+      "predicted": 0.4096,
+      "residual": -4.3734,
+      "compound": "HARD",
+      "tyre_age": 31
+    },
+    {
+      "actual": 0.7,
+      "predicted": 0.4127,
+      "residual": -0.2873,
+      "compound": "SOFT",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.001,
+      "predicted": 0.1223,
+      "residual": 0.1233,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.1985,
+      "predicted": 0.3989,
+      "residual": 0.2004,
+      "compound": "SOFT",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.156,
+      "predicted": 0.2688,
+      "residual": 0.1128,
+      "compound": "SOFT",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.613,
+      "predicted": 0.0781,
+      "residual": 0.6911,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": 1.466,
+      "predicted": 0.016,
+      "residual": -1.45,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.269,
+      "predicted": 0.5031,
+      "residual": 0.2341,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.069,
+      "predicted": 0.0146,
+      "residual": -0.0544,
+      "compound": "HARD",
+      "tyre_age": 23
+    },
+    {
+      "actual": 0.071,
+      "predicted": -0.399,
+      "residual": -0.47,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.352,
+      "predicted": -0.2228,
+      "residual": 0.1292,
+      "compound": "SOFT",
+      "tyre_age": 19
+    },
+    {
+      "actual": 0.0,
+      "predicted": 0.2534,
+      "residual": 0.2534,
+      "compound": "HARD",
+      "tyre_age": 23
+    },
+    {
+      "actual": -0.268,
+      "predicted": 0.2122,
+      "residual": 0.4802,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.0475,
+      "predicted": 0.1022,
+      "residual": 0.1497,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": 3.872,
+      "predicted": -0.4105,
+      "residual": -4.2825,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": -0.026,
+      "predicted": 0.2356,
+      "residual": 0.2616,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.4765,
+      "predicted": -0.1622,
+      "residual": 0.3143,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.288,
+      "predicted": -0.0437,
+      "residual": -0.3317,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.0115,
+      "predicted": 0.0669,
+      "residual": 0.0784,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.718,
+      "predicted": -0.4417,
+      "residual": 0.2763,
+      "compound": "SOFT",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.382,
+      "predicted": -0.029,
+      "residual": -0.411,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.044,
+      "predicted": 0.1779,
+      "residual": 0.1339,
+      "compound": "HARD",
+      "tyre_age": 26
+    },
+    {
+      "actual": -0.688,
+      "predicted": -0.2346,
+      "residual": 0.4534,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": 0.0,
+      "predicted": -0.1002,
+      "residual": -0.1002,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": -0.796,
+      "predicted": -0.0737,
+      "residual": 0.7223,
+      "compound": "HARD",
+      "tyre_age": 29
+    },
+    {
+      "actual": 2.608,
+      "predicted": 0.4177,
+      "residual": -2.1903,
+      "compound": "MEDIUM",
+      "tyre_age": 1
+    },
+    {
+      "actual": 0.092,
+      "predicted": 0.3652,
+      "residual": 0.2732,
+      "compound": "HARD",
+      "tyre_age": 35
+    },
+    {
+      "actual": -0.567,
+      "predicted": -0.185,
+      "residual": 0.382,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": -1.258,
+      "predicted": -0.7214,
+      "residual": 0.5366,
+      "compound": "SOFT",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.219,
+      "predicted": 0.2085,
+      "residual": 0.4275,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.177,
+      "predicted": -0.1811,
+      "residual": -0.3581,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.279,
+      "predicted": 0.1309,
+      "residual": -0.1481,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.8795,
+      "predicted": -0.3362,
+      "residual": 0.5433,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 1.2145,
+      "predicted": 0.2241,
+      "residual": -0.9904,
+      "compound": "SOFT",
+      "tyre_age": 10
+    },
+    {
+      "actual": -1.098,
+      "predicted": 0.1268,
+      "residual": 1.2248,
+      "compound": "MEDIUM",
+      "tyre_age": 3
+    },
+    {
+      "actual": -1.198,
+      "predicted": -0.581,
+      "residual": 0.617,
+      "compound": "MEDIUM",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.383,
+      "predicted": -0.1377,
+      "residual": 0.2453,
+      "compound": "MEDIUM",
+      "tyre_age": 25
+    },
+    {
+      "actual": -0.43,
+      "predicted": -0.7792,
+      "residual": -0.3492,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.2865,
+      "predicted": -0.1338,
+      "residual": 0.1527,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": 0.866,
+      "predicted": -0.2503,
+      "residual": -1.1163,
+      "compound": "MEDIUM",
+      "tyre_age": 19
+    },
+    {
+      "actual": -1.9115,
+      "predicted": -0.8145,
+      "residual": 1.097,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": -0.4345,
+      "predicted": 0.0146,
+      "residual": 0.4491,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.6155,
+      "predicted": 0.2213,
+      "residual": -0.3942,
+      "compound": "HARD",
+      "tyre_age": 30
+    },
+    {
+      "actual": 0.216,
+      "predicted": 0.2621,
+      "residual": 0.0461,
+      "compound": "SOFT",
+      "tyre_age": 22
+    },
+    {
+      "actual": -0.062,
+      "predicted": -0.1478,
+      "residual": -0.0858,
+      "compound": "HARD",
+      "tyre_age": 30
+    },
+    {
+      "actual": -0.418,
+      "predicted": -0.4574,
+      "residual": -0.0394,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.474,
+      "predicted": 0.302,
+      "residual": -0.172,
+      "compound": "SOFT",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.3335,
+      "predicted": 0.0118,
+      "residual": 0.3453,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.329,
+      "predicted": 0.1298,
+      "residual": -0.1992,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.065,
+      "predicted": 0.2,
+      "residual": 0.135,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.425,
+      "predicted": 0.1349,
+      "residual": -0.2901,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": 1.558,
+      "predicted": 0.4366,
+      "residual": -1.1214,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": -2.044,
+      "predicted": -0.9756,
+      "residual": 1.0684,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.0195,
+      "predicted": -0.0233,
+      "residual": -0.0038,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.2145,
+      "predicted": -0.2795,
+      "residual": -0.494,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.0645,
+      "predicted": 0.217,
+      "residual": 0.1525,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": 0.156,
+      "predicted": -0.303,
+      "residual": -0.459,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.951,
+      "predicted": 0.4112,
+      "residual": -0.5398,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.858,
+      "predicted": 0.4804,
+      "residual": -0.3776,
+      "compound": "SOFT",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.197,
+      "predicted": 0.1498,
+      "residual": -0.0472,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.8925,
+      "predicted": -0.7593,
+      "residual": 0.1332,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.051,
+      "predicted": -0.106,
+      "residual": -0.055,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": 0.019,
+      "predicted": 0.0712,
+      "residual": 0.0522,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.325,
+      "predicted": 0.1417,
+      "residual": -0.1833,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.454,
+      "predicted": 0.2792,
+      "residual": 0.7332,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.818,
+      "predicted": -0.8745,
+      "residual": -0.0565,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.022,
+      "predicted": 0.1309,
+      "residual": 0.1089,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.645,
+      "predicted": -0.2668,
+      "residual": 0.3782,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.537,
+      "predicted": -0.2186,
+      "residual": -0.7556,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": -0.807,
+      "predicted": -0.1299,
+      "residual": 0.6771,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.318,
+      "predicted": 0.1725,
+      "residual": -0.1455,
+      "compound": "MEDIUM",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.382,
+      "predicted": -0.1969,
+      "residual": 0.1851,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.191,
+      "predicted": -0.579,
+      "residual": -0.77,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.059,
+      "predicted": -0.1241,
+      "residual": -0.1831,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.705,
+      "predicted": 0.0325,
+      "residual": -0.6725,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.415,
+      "predicted": -0.2603,
+      "residual": 0.1547,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.201,
+      "predicted": -0.2754,
+      "residual": -0.4764,
+      "compound": "SOFT",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.422,
+      "predicted": -0.6478,
+      "residual": -0.2258,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.422,
+      "predicted": 0.5052,
+      "residual": 0.0832,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": 2.459,
+      "predicted": 0.2862,
+      "residual": -2.1728,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.4145,
+      "predicted": 0.2856,
+      "residual": 0.7001,
+      "compound": "MEDIUM",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.535,
+      "predicted": -0.176,
+      "residual": 0.359,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.2875,
+      "predicted": 0.2533,
+      "residual": -0.0342,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 4.1125,
+      "predicted": 0.1123,
+      "residual": -4.0002,
+      "compound": "MEDIUM",
+      "tyre_age": 1
+    },
+    {
+      "actual": 0.311,
+      "predicted": -0.0012,
+      "residual": -0.3122,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.5985,
+      "predicted": 0.0616,
+      "residual": 0.6601,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.457,
+      "predicted": -0.3801,
+      "residual": 0.0769,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.5685,
+      "predicted": 0.3464,
+      "residual": -0.2221,
+      "compound": "MEDIUM",
+      "tyre_age": 20
+    },
+    {
+      "actual": 0.0705,
+      "predicted": 0.3664,
+      "residual": 0.2959,
+      "compound": "MEDIUM",
+      "tyre_age": 26
+    },
+    {
+      "actual": -0.236,
+      "predicted": -0.1129,
+      "residual": 0.1231,
+      "compound": "MEDIUM",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.52,
+      "predicted": 0.2605,
+      "residual": -0.2595,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.752,
+      "predicted": 0.2285,
+      "residual": -0.5235,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.3925,
+      "predicted": 0.1816,
+      "residual": -0.2109,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -2.184,
+      "predicted": -0.7321,
+      "residual": 1.4519,
+      "compound": "SOFT",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.8435,
+      "predicted": 0.1888,
+      "residual": -0.6547,
+      "compound": "HARD",
+      "tyre_age": 28
+    },
+    {
+      "actual": 0.9735,
+      "predicted": 0.217,
+      "residual": -0.7565,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.422,
+      "predicted": 0.0908,
+      "residual": -0.3312,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 1.2115,
+      "predicted": -0.3804,
+      "residual": -1.5919,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": -1.438,
+      "predicted": -0.7309,
+      "residual": 0.7071,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.001,
+      "predicted": -0.1552,
+      "residual": -0.1562,
+      "compound": "SOFT",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.164,
+      "predicted": -0.131,
+      "residual": 0.033,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.864,
+      "predicted": -0.727,
+      "residual": 0.137,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": 2.004,
+      "predicted": -0.3579,
+      "residual": -2.3619,
+      "compound": "SOFT",
+      "tyre_age": 20
+    },
+    {
+      "actual": 1.502,
+      "predicted": 0.0475,
+      "residual": -1.4545,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.45,
+      "predicted": 0.2122,
+      "residual": -0.2378,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.716,
+      "predicted": -0.8042,
+      "residual": -0.0882,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.639,
+      "predicted": -0.281,
+      "residual": 0.358,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.534,
+      "predicted": 0.3216,
+      "residual": -0.2124,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": 0.204,
+      "predicted": -0.0897,
+      "residual": -0.2937,
+      "compound": "MEDIUM",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.105,
+      "predicted": -0.6734,
+      "residual": -0.5684,
+      "compound": "SOFT",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.7445,
+      "predicted": -0.0263,
+      "residual": 0.7182,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -1.201,
+      "predicted": -0.701,
+      "residual": 0.5,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.876,
+      "predicted": 0.508,
+      "residual": -0.368,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.043,
+      "predicted": 0.4255,
+      "residual": 0.4685,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": -0.24,
+      "predicted": -0.3121,
+      "residual": -0.0721,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -1.196,
+      "predicted": -0.2937,
+      "residual": 0.9023,
+      "compound": "SOFT",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.424,
+      "predicted": -0.0947,
+      "residual": -0.5187,
+      "compound": "MEDIUM",
+      "tyre_age": 25
+    },
+    {
+      "actual": -1.028,
+      "predicted": -0.1533,
+      "residual": 0.8747,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": 2.182,
+      "predicted": -0.0584,
+      "residual": -2.2404,
+      "compound": "MEDIUM",
+      "tyre_age": 30
+    },
+    {
+      "actual": 0.0,
+      "predicted": 0.4591,
+      "residual": 0.4591,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.688,
+      "predicted": -0.2246,
+      "residual": 0.4634,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -1.308,
+      "predicted": -0.5248,
+      "residual": 0.7832,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.7855,
+      "predicted": 0.508,
+      "residual": -0.2775,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.098,
+      "predicted": 0.1223,
+      "residual": 0.0243,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.525,
+      "predicted": -0.1788,
+      "residual": 0.3462,
+      "compound": "SOFT",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.054,
+      "predicted": 0.3357,
+      "residual": 0.2817,
+      "compound": "HARD",
+      "tyre_age": 29
+    },
+    {
+      "actual": 1.197,
+      "predicted": 0.4488,
+      "residual": -0.7482,
+      "compound": "MEDIUM",
+      "tyre_age": 23
+    },
+    {
+      "actual": 0.067,
+      "predicted": -0.0167,
+      "residual": -0.0837,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": -0.3745,
+      "predicted": 0.2264,
+      "residual": 0.6009,
+      "compound": "MEDIUM",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.49,
+      "predicted": -0.4137,
+      "residual": 0.0763,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.125,
+      "predicted": -0.2382,
+      "residual": -0.3632,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": 1.569,
+      "predicted": 0.3413,
+      "residual": -1.2277,
+      "compound": "MEDIUM",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.02,
+      "predicted": -0.2246,
+      "residual": -0.2046,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.018,
+      "predicted": 0.2813,
+      "residual": 0.2633,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.359,
+      "predicted": 0.1167,
+      "residual": 0.4757,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 4.5265,
+      "predicted": 0.1123,
+      "residual": -4.4142,
+      "compound": "MEDIUM",
+      "tyre_age": 1
+    },
+    {
+      "actual": -0.677,
+      "predicted": -0.0793,
+      "residual": 0.5977,
+      "compound": "MEDIUM",
+      "tyre_age": 33
+    },
+    {
+      "actual": -0.196,
+      "predicted": -0.0642,
+      "residual": 0.1318,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": 0.57,
+      "predicted": 0.508,
+      "residual": -0.062,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.0,
+      "predicted": -0.3122,
+      "residual": -0.3122,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.478,
+      "predicted": 0.3468,
+      "residual": -0.1312,
+      "compound": "MEDIUM",
+      "tyre_age": 20
+    },
+    {
+      "actual": -0.923,
+      "predicted": -0.6552,
+      "residual": 0.2678,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.8165,
+      "predicted": -0.4017,
+      "residual": 0.4148,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.265,
+      "predicted": 0.2917,
+      "residual": 0.0267,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.234,
+      "predicted": 0.3716,
+      "residual": 0.1376,
+      "compound": "MEDIUM",
+      "tyre_age": 24
+    },
+    {
+      "actual": -0.903,
+      "predicted": 0.2808,
+      "residual": 1.1838,
+      "compound": "MEDIUM",
+      "tyre_age": 20
+    },
+    {
+      "actual": -0.246,
+      "predicted": 0.3403,
+      "residual": 0.5863,
+      "compound": "HARD",
+      "tyre_age": 32
+    },
+    {
+      "actual": 0.184,
+      "predicted": 0.1576,
+      "residual": -0.0264,
+      "compound": "SOFT",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.182,
+      "predicted": 0.2549,
+      "residual": 0.4369,
+      "compound": "SOFT",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.433,
+      "predicted": 0.4874,
+      "residual": 0.0544,
+      "compound": "SOFT",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.001,
+      "predicted": 0.3989,
+      "residual": 0.3979,
+      "compound": "SOFT",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.357,
+      "predicted": -0.16,
+      "residual": -0.517,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 1.623,
+      "predicted": -0.0066,
+      "residual": -1.6296,
+      "compound": "HARD",
+      "tyre_age": 29
+    },
+    {
+      "actual": 0.179,
+      "predicted": 0.046,
+      "residual": -0.133,
+      "compound": "HARD",
+      "tyre_age": 31
+    },
+    {
+      "actual": 1.644,
+      "predicted": 0.4039,
+      "residual": -1.2401,
+      "compound": "SOFT",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.1,
+      "predicted": -0.0933,
+      "residual": 0.0067,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": 0.6125,
+      "predicted": -0.5207,
+      "residual": -1.1332,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.504,
+      "predicted": -0.3106,
+      "residual": 0.1934,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 1.389,
+      "predicted": 0.1525,
+      "residual": -1.2365,
+      "compound": "SOFT",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.48,
+      "predicted": -0.4283,
+      "residual": 0.0517,
+      "compound": "SOFT",
+      "tyre_age": 2
+    },
+    {
+      "actual": 1.5065,
+      "predicted": 0.4604,
+      "residual": -1.0461,
+      "compound": "SOFT",
+      "tyre_age": 7
+    },
+    {
+      "actual": -1.033,
+      "predicted": -0.0508,
+      "residual": 0.9822,
+      "compound": "HARD",
+      "tyre_age": 31
+    },
+    {
+      "actual": 0.6825,
+      "predicted": 0.4452,
+      "residual": -0.2373,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.018,
+      "predicted": -0.1222,
+      "residual": -0.1042,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.186,
+      "predicted": -0.0556,
+      "residual": 0.1304,
+      "compound": "SOFT",
+      "tyre_age": 19
+    },
+    {
+      "actual": 0.806,
+      "predicted": 0.026,
+      "residual": -0.78,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": 4.844,
+      "predicted": 0.0047,
+      "residual": -4.8393,
+      "compound": "MEDIUM",
+      "tyre_age": 1
+    },
+    {
+      "actual": -0.2265,
+      "predicted": -0.2378,
+      "residual": -0.0113,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.433,
+      "predicted": -0.142,
+      "residual": 0.291,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.256,
+      "predicted": -0.3878,
+      "residual": -0.1318,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.068,
+      "predicted": -0.636,
+      "residual": -0.568,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": 2.143,
+      "predicted": 0.4768,
+      "residual": -1.6662,
+      "compound": "SOFT",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.508,
+      "predicted": 0.2918,
+      "residual": 0.7998,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.401,
+      "predicted": 0.4591,
+      "residual": 0.0581,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.216,
+      "predicted": -0.3994,
+      "residual": -0.6154,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.61,
+      "predicted": 0.4878,
+      "residual": -0.1222,
+      "compound": "SOFT",
+      "tyre_age": 10
+    },
+    {
+      "actual": -1.166,
+      "predicted": -0.8696,
+      "residual": 0.2964,
+      "compound": "SOFT",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.041,
+      "predicted": -0.0565,
+      "residual": -0.0155,
+      "compound": "HARD",
+      "tyre_age": 31
+    },
+    {
+      "actual": 0.458,
+      "predicted": 0.177,
+      "residual": -0.281,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.005,
+      "predicted": -0.2452,
+      "residual": -0.2402,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.667,
+      "predicted": -0.0552,
+      "residual": -0.7222,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.9265,
+      "predicted": -0.2755,
+      "residual": 0.651,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -1.286,
+      "predicted": 0.0435,
+      "residual": 1.3295,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.561,
+      "predicted": 0.4733,
+      "residual": -0.0877,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.373,
+      "predicted": 0.3296,
+      "residual": 0.7026,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.1145,
+      "predicted": -0.0968,
+      "residual": 0.0177,
+      "compound": "MEDIUM",
+      "tyre_age": 18
+    },
+    {
+      "actual": 1.732,
+      "predicted": 0.4878,
+      "residual": -1.2442,
+      "compound": "SOFT",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.0715,
+      "predicted": -0.4171,
+      "residual": -0.3456,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.4725,
+      "predicted": 0.3197,
+      "residual": 0.7922,
+      "compound": "HARD",
+      "tyre_age": 30
+    },
+    {
+      "actual": -0.495,
+      "predicted": 0.2296,
+      "residual": 0.7246,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": -1.063,
+      "predicted": -0.4197,
+      "residual": 0.6433,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.136,
+      "predicted": -0.3424,
+      "residual": -0.2064,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.544,
+      "predicted": 0.1282,
+      "residual": 0.6722,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.049,
+      "predicted": -0.5468,
+      "residual": -0.4978,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.163,
+      "predicted": -0.3903,
+      "residual": -0.2273,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.78,
+      "predicted": 0.3614,
+      "residual": -0.4186,
+      "compound": "HARD",
+      "tyre_age": 29
+    },
+    {
+      "actual": 2.6975,
+      "predicted": -0.0232,
+      "residual": -2.7207,
+      "compound": "MEDIUM",
+      "tyre_age": 20
+    },
+    {
+      "actual": 4.243,
+      "predicted": 0.4177,
+      "residual": -3.8253,
+      "compound": "MEDIUM",
+      "tyre_age": 1
+    },
+    {
+      "actual": 0.406,
+      "predicted": 0.3502,
+      "residual": -0.0558,
+      "compound": "MEDIUM",
+      "tyre_age": 22
+    },
+    {
+      "actual": -1.122,
+      "predicted": -0.7137,
+      "residual": 0.4083,
+      "compound": "SOFT",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.523,
+      "predicted": -0.5539,
+      "residual": -0.0309,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.4895,
+      "predicted": 0.0305,
+      "residual": 0.52,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.387,
+      "predicted": -0.1718,
+      "residual": -0.5588,
+      "compound": "HARD",
+      "tyre_age": 29
+    },
+    {
+      "actual": 0.284,
+      "predicted": 0.1645,
+      "residual": -0.1195,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.68,
+      "predicted": -0.449,
+      "residual": 0.231,
+      "compound": "SOFT",
+      "tyre_age": 10
+    },
+    {
+      "actual": -1.0415,
+      "predicted": -0.7147,
+      "residual": 0.3268,
+      "compound": "SOFT",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.439,
+      "predicted": 0.08,
+      "residual": 0.519,
+      "compound": "SOFT",
+      "tyre_age": 27
+    },
+    {
+      "actual": 0.386,
+      "predicted": -0.1168,
+      "residual": -0.5028,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.551,
+      "predicted": 0.49,
+      "residual": -0.061,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.91,
+      "predicted": 0.0389,
+      "residual": -0.8711,
+      "compound": "MEDIUM",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.678,
+      "predicted": 0.1617,
+      "residual": 0.8397,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.7475,
+      "predicted": -0.0807,
+      "residual": 0.6668,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.496,
+      "predicted": -0.3801,
+      "residual": 0.1159,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.655,
+      "predicted": -0.3368,
+      "residual": 0.3182,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.168,
+      "predicted": 0.1265,
+      "residual": 0.2945,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.521,
+      "predicted": -0.1397,
+      "residual": 0.3813,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.359,
+      "predicted": -0.531,
+      "residual": -0.172,
+      "compound": "SOFT",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.018,
+      "predicted": -0.4414,
+      "residual": -0.4234,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.164,
+      "predicted": 0.1836,
+      "residual": 0.0196,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.6015,
+      "predicted": 0.1562,
+      "residual": -0.4453,
+      "compound": "MEDIUM",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.7,
+      "predicted": -0.7018,
+      "residual": -1.4018,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.1305,
+      "predicted": -0.1598,
+      "residual": -0.0293,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.4995,
+      "predicted": 0.0839,
+      "residual": 0.5834,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": -0.779,
+      "predicted": 0.1568,
+      "residual": 0.9358,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.1915,
+      "predicted": 0.2837,
+      "residual": 0.0922,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.507,
+      "predicted": 0.193,
+      "residual": 0.7,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.352,
+      "predicted": 0.1613,
+      "residual": 0.5133,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.4295,
+      "predicted": -0.2246,
+      "residual": 0.2049,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.954,
+      "predicted": 0.4589,
+      "residual": -0.4951,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.602,
+      "predicted": 0.2149,
+      "residual": -0.3871,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.29,
+      "predicted": 0.2426,
+      "residual": -0.0474,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.15,
+      "predicted": 0.0606,
+      "residual": 0.2106,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": 2.208,
+      "predicted": 0.2176,
+      "residual": -1.9904,
+      "compound": "HARD",
+      "tyre_age": 28
+    },
+    {
+      "actual": -0.547,
+      "predicted": -0.07,
+      "residual": 0.477,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.889,
+      "predicted": -0.2078,
+      "residual": 0.6812,
+      "compound": "HARD",
+      "tyre_age": 28
+    },
+    {
+      "actual": -0.008,
+      "predicted": 0.4689,
+      "residual": 0.4769,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 2.813,
+      "predicted": 0.3153,
+      "residual": -2.4977,
+      "compound": "HARD",
+      "tyre_age": 29
+    },
+    {
+      "actual": 0.032,
+      "predicted": 0.13,
+      "residual": 0.098,
+      "compound": "MEDIUM",
+      "tyre_age": 20
+    },
+    {
+      "actual": 1.511,
+      "predicted": 0.2179,
+      "residual": -1.2931,
+      "compound": "HARD",
+      "tyre_age": 27
+    },
+    {
+      "actual": 2.2355,
+      "predicted": 0.3698,
+      "residual": -1.8657,
+      "compound": "HARD",
+      "tyre_age": 35
+    },
+    {
+      "actual": -1.527,
+      "predicted": -0.9841,
+      "residual": 0.5429,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.2595,
+      "predicted": -0.1836,
+      "residual": 0.0759,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": 0.267,
+      "predicted": -0.0362,
+      "residual": -0.3032,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 1.002,
+      "predicted": -0.1156,
+      "residual": -1.1176,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.015,
+      "predicted": -0.1693,
+      "residual": -0.1543,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.0475,
+      "predicted": 0.1561,
+      "residual": 0.1086,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.224,
+      "predicted": 0.2592,
+      "residual": 0.0352,
+      "compound": "SOFT",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.328,
+      "predicted": 0.3018,
+      "residual": -0.0262,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.64,
+      "predicted": 0.1843,
+      "residual": -0.4557,
+      "compound": "MEDIUM",
+      "tyre_age": 20
+    },
+    {
+      "actual": 1.155,
+      "predicted": -0.313,
+      "residual": -1.468,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.245,
+      "predicted": 0.296,
+      "residual": 0.541,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.954,
+      "predicted": -0.0609,
+      "residual": -1.0149,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.547,
+      "predicted": -0.6509,
+      "residual": -1.1979,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": 1.367,
+      "predicted": 0.3594,
+      "residual": -1.0076,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.609,
+      "predicted": -0.4896,
+      "residual": 0.1194,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.8,
+      "predicted": -0.5555,
+      "residual": 0.2445,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.1185,
+      "predicted": -0.0574,
+      "residual": 0.0611,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.989,
+      "predicted": -0.6478,
+      "residual": -1.6368,
+      "compound": "SOFT",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.676,
+      "predicted": 0.1617,
+      "residual": 0.8377,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": -1.014,
+      "predicted": -0.7921,
+      "residual": 0.2219,
+      "compound": "SOFT",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.141,
+      "predicted": -0.1967,
+      "residual": -0.0557,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.1405,
+      "predicted": 0.1202,
+      "residual": 0.2607,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.093,
+      "predicted": 0.454,
+      "residual": 0.547,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.6075,
+      "predicted": 0.4096,
+      "residual": -0.1979,
+      "compound": "HARD",
+      "tyre_age": 37
+    },
+    {
+      "actual": -0.6075,
+      "predicted": -0.2515,
+      "residual": 0.356,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.031,
+      "predicted": 0.1283,
+      "residual": 0.1593,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.3255,
+      "predicted": 0.2169,
+      "residual": -0.1086,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.601,
+      "predicted": 0.4151,
+      "residual": -0.1859,
+      "compound": "MEDIUM",
+      "tyre_age": 21
+    },
+    {
+      "actual": 2.032,
+      "predicted": -0.0574,
+      "residual": -2.0894,
+      "compound": "HARD",
+      "tyre_age": 23
+    },
+    {
+      "actual": -0.6185,
+      "predicted": 0.0992,
+      "residual": 0.7177,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -1.212,
+      "predicted": -0.5881,
+      "residual": 0.6239,
+      "compound": "SOFT",
+      "tyre_age": 9
+    },
+    {
+      "actual": 2.144,
+      "predicted": -0.3253,
+      "residual": -2.4693,
+      "compound": "SOFT",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.366,
+      "predicted": 0.0897,
+      "residual": 0.4557,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.056,
+      "predicted": -0.2585,
+      "residual": -0.2025,
+      "compound": "MEDIUM",
+      "tyre_age": 20
+    },
+    {
+      "actual": 1.5315,
+      "predicted": 0.2292,
+      "residual": -1.3023,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": 5.449,
+      "predicted": 0.3731,
+      "residual": -5.0759,
+      "compound": "SOFT",
+      "tyre_age": 1
+    },
+    {
+      "actual": -0.7115,
+      "predicted": -0.1616,
+      "residual": 0.5499,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": -1.56,
+      "predicted": -0.4581,
+      "residual": 1.1019,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.06,
+      "predicted": 0.0616,
+      "residual": 0.0016,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.014,
+      "predicted": 0.2699,
+      "residual": 0.2559,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": 0.817,
+      "predicted": -0.1964,
+      "residual": -1.0134,
+      "compound": "HARD",
+      "tyre_age": 27
+    },
+    {
+      "actual": -1.0005,
+      "predicted": 0.1725,
+      "residual": 1.173,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.3785,
+      "predicted": -0.5813,
+      "residual": -0.2028,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.974,
+      "predicted": 0.1874,
+      "residual": -0.7866,
+      "compound": "MEDIUM",
+      "tyre_age": 25
+    },
+    {
+      "actual": -1.113,
+      "predicted": -0.2074,
+      "residual": 0.9056,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.149,
+      "predicted": 0.1072,
+      "residual": -0.0418,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.6825,
+      "predicted": 0.0843,
+      "residual": 0.7668,
+      "compound": "HARD",
+      "tyre_age": 30
+    },
+    {
+      "actual": -0.0045,
+      "predicted": -0.0183,
+      "residual": -0.0138,
+      "compound": "HARD",
+      "tyre_age": 23
+    },
+    {
+      "actual": -0.005,
+      "predicted": 0.3247,
+      "residual": 0.3297,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 1.2005,
+      "predicted": -0.5742,
+      "residual": -1.7747,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.226,
+      "predicted": 0.1955,
+      "residual": 0.4215,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.54,
+      "predicted": -0.8511,
+      "residual": -1.3911,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.329,
+      "predicted": 0.2884,
+      "residual": -0.0406,
+      "compound": "SOFT",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.466,
+      "predicted": -0.0303,
+      "residual": 0.4357,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.0,
+      "predicted": 0.1823,
+      "residual": 0.1823,
+      "compound": "SOFT",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.944,
+      "predicted": 0.1521,
+      "residual": -0.7919,
+      "compound": "SOFT",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.136,
+      "predicted": -0.0918,
+      "residual": 0.0442,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.5495,
+      "predicted": 0.4112,
+      "residual": -0.1383,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.0675,
+      "predicted": 0.1218,
+      "residual": 0.0543,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": -0.549,
+      "predicted": -0.3174,
+      "residual": 0.2316,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": 0.143,
+      "predicted": 0.2213,
+      "residual": 0.0783,
+      "compound": "HARD",
+      "tyre_age": 30
+    },
+    {
+      "actual": 0.21,
+      "predicted": 0.2927,
+      "residual": 0.0827,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": -1.792,
+      "predicted": -0.72,
+      "residual": 1.072,
+      "compound": "SOFT",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.102,
+      "predicted": -0.3253,
+      "residual": -0.2233,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -1.023,
+      "predicted": -0.3436,
+      "residual": 0.6794,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.5405,
+      "predicted": 0.3157,
+      "residual": 0.8562,
+      "compound": "HARD",
+      "tyre_age": 29
+    },
+    {
+      "actual": -0.8015,
+      "predicted": 0.3108,
+      "residual": 1.1123,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.773,
+      "predicted": -0.0517,
+      "residual": 0.7213,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.8565,
+      "predicted": 0.4914,
+      "residual": -0.3651,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.615,
+      "predicted": 0.1158,
+      "residual": -0.4992,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.2085,
+      "predicted": 0.3049,
+      "residual": 0.5134,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.046,
+      "predicted": 0.1389,
+      "residual": 0.0929,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.488,
+      "predicted": -0.1708,
+      "residual": -0.6588,
+      "compound": "HARD",
+      "tyre_age": 28
+    },
+    {
+      "actual": -0.054,
+      "predicted": 0.3664,
+      "residual": 0.4204,
+      "compound": "MEDIUM",
+      "tyre_age": 26
+    },
+    {
+      "actual": 0.108,
+      "predicted": 0.2738,
+      "residual": 0.1658,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.7555,
+      "predicted": -0.2354,
+      "residual": -0.9909,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.658,
+      "predicted": 0.287,
+      "residual": 0.945,
+      "compound": "SOFT",
+      "tyre_age": 27
+    },
+    {
+      "actual": 0.371,
+      "predicted": 0.162,
+      "residual": -0.209,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.0515,
+      "predicted": 0.3031,
+      "residual": 0.2516,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 2.5585,
+      "predicted": 0.4685,
+      "residual": -2.09,
+      "compound": "HARD",
+      "tyre_age": 48
+    },
+    {
+      "actual": 0.391,
+      "predicted": 0.132,
+      "residual": -0.259,
+      "compound": "HARD",
+      "tyre_age": 33
+    },
+    {
+      "actual": 0.126,
+      "predicted": 0.2942,
+      "residual": 0.1682,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.166,
+      "predicted": -0.0751,
+      "residual": -0.2411,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": 0.084,
+      "predicted": -0.1673,
+      "residual": -0.2513,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": -0.862,
+      "predicted": -0.4782,
+      "residual": 0.3838,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": -1.123,
+      "predicted": -0.6563,
+      "residual": 0.4667,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 1.0705,
+      "predicted": 0.2751,
+      "residual": -0.7954,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": -0.4535,
+      "predicted": 0.2323,
+      "residual": 0.6858,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": 0.503,
+      "predicted": -0.1615,
+      "residual": -0.6645,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": 1.212,
+      "predicted": 0.1804,
+      "residual": -1.0316,
+      "compound": "MEDIUM",
+      "tyre_age": 20
+    },
+    {
+      "actual": -0.6505,
+      "predicted": -0.6415,
+      "residual": 0.009,
+      "compound": "SOFT",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.1655,
+      "predicted": -0.057,
+      "residual": -0.2225,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.546,
+      "predicted": -0.8562,
+      "residual": -0.3102,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.1185,
+      "predicted": 0.1633,
+      "residual": 0.2818,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.663,
+      "predicted": -0.5532,
+      "residual": 0.1098,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.444,
+      "predicted": 0.0001,
+      "residual": 0.4441,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.316,
+      "predicted": 0.2465,
+      "residual": -0.0695,
+      "compound": "SOFT",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.84,
+      "predicted": -0.2632,
+      "residual": -1.1032,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.3775,
+      "predicted": -0.0938,
+      "residual": 0.2837,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": 0.0485,
+      "predicted": 0.2775,
+      "residual": 0.229,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.473,
+      "predicted": 0.3334,
+      "residual": -0.1396,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": -0.7635,
+      "predicted": 0.18,
+      "residual": 0.9435,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.192,
+      "predicted": 0.2327,
+      "residual": 0.0407,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.203,
+      "predicted": -0.1774,
+      "residual": -0.3804,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": -0.395,
+      "predicted": -0.1331,
+      "residual": 0.2619,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.791,
+      "predicted": -0.5597,
+      "residual": 0.2313,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 4.182,
+      "predicted": -0.8725,
+      "residual": -5.0545,
+      "compound": "SOFT",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.0,
+      "predicted": -0.1955,
+      "residual": -0.1955,
+      "compound": "HARD",
+      "tyre_age": 31
+    },
+    {
+      "actual": -0.286,
+      "predicted": 0.2264,
+      "residual": 0.5124,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": 0.65,
+      "predicted": 0.2018,
+      "residual": -0.4482,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.203,
+      "predicted": -0.0965,
+      "residual": 0.1065,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.08,
+      "predicted": -0.1793,
+      "residual": -0.0993,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.124,
+      "predicted": 0.0986,
+      "residual": 0.2226,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": 3.048,
+      "predicted": -0.3632,
+      "residual": -3.4112,
+      "compound": "MEDIUM",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.333,
+      "predicted": 0.1964,
+      "residual": 0.5294,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": -1.087,
+      "predicted": -0.1258,
+      "residual": 0.9612,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": 0.1265,
+      "predicted": -0.428,
+      "residual": -0.5545,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.038,
+      "predicted": -0.1384,
+      "residual": -0.1764,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.252,
+      "predicted": 0.2525,
+      "residual": 0.0005,
+      "compound": "MEDIUM",
+      "tyre_age": 24
+    },
+    {
+      "actual": 1.044,
+      "predicted": 0.123,
+      "residual": -0.921,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": -0.3235,
+      "predicted": -0.5363,
+      "residual": -0.2128,
+      "compound": "SOFT",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.199,
+      "predicted": 0.3153,
+      "residual": 0.1163,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.6065,
+      "predicted": 0.078,
+      "residual": 0.6845,
+      "compound": "HARD",
+      "tyre_age": 30
+    },
+    {
+      "actual": 0.622,
+      "predicted": -0.1651,
+      "residual": -0.7871,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.538,
+      "predicted": 0.1451,
+      "residual": -0.3929,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": -0.533,
+      "predicted": -0.2776,
+      "residual": 0.2554,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.4215,
+      "predicted": 0.1206,
+      "residual": -0.3009,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.059,
+      "predicted": 0.0704,
+      "residual": 0.0114,
+      "compound": "MEDIUM",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.6365,
+      "predicted": -0.6041,
+      "residual": 0.0324,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.3755,
+      "predicted": 0.4594,
+      "residual": 0.8349,
+      "compound": "MEDIUM",
+      "tyre_age": 33
+    },
+    {
+      "actual": 0.281,
+      "predicted": 0.4255,
+      "residual": 0.1445,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": -0.961,
+      "predicted": -0.4952,
+      "residual": 0.4658,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 1.4855,
+      "predicted": 0.4073,
+      "residual": -1.0782,
+      "compound": "HARD",
+      "tyre_age": 37
+    },
+    {
+      "actual": -0.386,
+      "predicted": -0.1901,
+      "residual": 0.1959,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.371,
+      "predicted": 0.49,
+      "residual": 0.119,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.128,
+      "predicted": 0.1734,
+      "residual": 0.0454,
+      "compound": "HARD",
+      "tyre_age": 26
+    },
+    {
+      "actual": 0.495,
+      "predicted": 0.4577,
+      "residual": -0.0373,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.156,
+      "predicted": -0.0763,
+      "residual": 0.0797,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.031,
+      "predicted": 0.2612,
+      "residual": 0.2302,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.743,
+      "predicted": -0.6115,
+      "residual": -1.3545,
+      "compound": "SOFT",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.058,
+      "predicted": 0.1104,
+      "residual": 0.0524,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.3155,
+      "predicted": 0.1496,
+      "residual": 0.4651,
+      "compound": "HARD",
+      "tyre_age": 23
+    },
+    {
+      "actual": 0.293,
+      "predicted": 0.2616,
+      "residual": -0.0314,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": 0.24,
+      "predicted": 0.27,
+      "residual": 0.03,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.1085,
+      "predicted": 0.1848,
+      "residual": 0.0763,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.5735,
+      "predicted": 0.218,
+      "residual": -0.3555,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.4015,
+      "predicted": -0.0969,
+      "residual": 0.3046,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.028,
+      "predicted": 0.2283,
+      "residual": 0.2003,
+      "compound": "MEDIUM",
+      "tyre_age": 19
+    },
+    {
+      "actual": 0.332,
+      "predicted": 0.3018,
+      "residual": -0.0302,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.0735,
+      "predicted": 0.2519,
+      "residual": 0.1784,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.5065,
+      "predicted": 0.1545,
+      "residual": -0.352,
+      "compound": "SOFT",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.685,
+      "predicted": -0.3075,
+      "residual": 0.3775,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.674,
+      "predicted": 0.269,
+      "residual": -0.405,
+      "compound": "HARD",
+      "tyre_age": 23
+    },
+    {
+      "actual": 0.271,
+      "predicted": -0.1022,
+      "residual": -0.3732,
+      "compound": "HARD",
+      "tyre_age": 27
+    },
+    {
+      "actual": -0.7635,
+      "predicted": -0.6075,
+      "residual": 0.156,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": 1.123,
+      "predicted": 0.4646,
+      "residual": -0.6584,
+      "compound": "SOFT",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.485,
+      "predicted": -0.1895,
+      "residual": 0.2955,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.366,
+      "predicted": 0.0172,
+      "residual": -0.3488,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": 0.055,
+      "predicted": 0.3058,
+      "residual": 0.2508,
+      "compound": "MEDIUM",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.5875,
+      "predicted": 0.164,
+      "residual": -0.4235,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": 0.444,
+      "predicted": 0.335,
+      "residual": -0.109,
+      "compound": "HARD",
+      "tyre_age": 44
+    },
+    {
+      "actual": 1.707,
+      "predicted": 0.1483,
+      "residual": -1.5587,
+      "compound": "MEDIUM",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.852,
+      "predicted": -0.42,
+      "residual": 0.432,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.091,
+      "predicted": -0.1502,
+      "residual": -0.2412,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.046,
+      "predicted": 0.2929,
+      "residual": 0.2469,
+      "compound": "SOFT",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.616,
+      "predicted": 0.3049,
+      "residual": 0.9209,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.495,
+      "predicted": 0.1055,
+      "residual": -0.3895,
+      "compound": "MEDIUM",
+      "tyre_age": 20
+    },
+    {
+      "actual": -0.941,
+      "predicted": 0.18,
+      "residual": 1.121,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.875,
+      "predicted": -0.476,
+      "residual": -1.351,
+      "compound": "SOFT",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.8675,
+      "predicted": 0.0291,
+      "residual": 0.8966,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": -1.05,
+      "predicted": -0.6188,
+      "residual": 0.4312,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 2.158,
+      "predicted": -0.101,
+      "residual": -2.259,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": 1.826,
+      "predicted": 0.2586,
+      "residual": -1.5674,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.879,
+      "predicted": 0.2328,
+      "residual": -0.6462,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.327,
+      "predicted": -0.1696,
+      "residual": -0.4966,
+      "compound": "HARD",
+      "tyre_age": 32
+    },
+    {
+      "actual": -0.332,
+      "predicted": 0.33,
+      "residual": 0.662,
+      "compound": "HARD",
+      "tyre_age": 30
+    },
+    {
+      "actual": -0.211,
+      "predicted": 0.2125,
+      "residual": 0.4235,
+      "compound": "MEDIUM",
+      "tyre_age": 25
+    },
+    {
+      "actual": -0.323,
+      "predicted": -0.1416,
+      "residual": 0.1814,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.083,
+      "predicted": 0.1643,
+      "residual": 0.0813,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.7045,
+      "predicted": 0.3018,
+      "residual": -0.4027,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.78,
+      "predicted": 0.0679,
+      "residual": 0.8479,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.002,
+      "predicted": -0.2348,
+      "residual": -0.2328,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.885,
+      "predicted": -0.8138,
+      "residual": -1.6988,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.351,
+      "predicted": 0.059,
+      "residual": 0.41,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.7005,
+      "predicted": 0.2251,
+      "residual": -0.4754,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.032,
+      "predicted": 0.1395,
+      "residual": 0.1715,
+      "compound": "MEDIUM",
+      "tyre_age": 25
+    },
+    {
+      "actual": 0.285,
+      "predicted": 0.3594,
+      "residual": 0.0744,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.438,
+      "predicted": -0.2457,
+      "residual": -0.6837,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": -0.783,
+      "predicted": -0.6181,
+      "residual": 0.1649,
+      "compound": "SOFT",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.046,
+      "predicted": 0.2101,
+      "residual": 0.2561,
+      "compound": "SOFT",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.188,
+      "predicted": -0.1331,
+      "residual": 0.0549,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.316,
+      "predicted": 0.4197,
+      "residual": 0.7357,
+      "compound": "MEDIUM",
+      "tyre_age": 28
+    },
+    {
+      "actual": 0.199,
+      "predicted": -0.6394,
+      "residual": -0.8384,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.036,
+      "predicted": -0.1964,
+      "residual": -0.1604,
+      "compound": "HARD",
+      "tyre_age": 27
+    },
+    {
+      "actual": -0.72,
+      "predicted": -0.4478,
+      "residual": 0.2722,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.0405,
+      "predicted": 0.1533,
+      "residual": 0.1938,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": -1.117,
+      "predicted": -0.8314,
+      "residual": 0.2856,
+      "compound": "SOFT",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.525,
+      "predicted": 0.0161,
+      "residual": 0.5411,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.17,
+      "predicted": 0.2934,
+      "residual": 0.1234,
+      "compound": "MEDIUM",
+      "tyre_age": 22
+    },
+    {
+      "actual": -0.298,
+      "predicted": -0.2524,
+      "residual": 0.0456,
+      "compound": "SOFT",
+      "tyre_age": 18
+    },
+    {
+      "actual": -1.165,
+      "predicted": 0.0425,
+      "residual": 1.2075,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.7025,
+      "predicted": -0.0383,
+      "residual": 0.6642,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.4955,
+      "predicted": 0.1963,
+      "residual": 0.6918,
+      "compound": "MEDIUM",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.061,
+      "predicted": 0.2893,
+      "residual": 0.3503,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.14,
+      "predicted": -0.6656,
+      "residual": -0.5256,
+      "compound": "SOFT",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.615,
+      "predicted": 0.2255,
+      "residual": -0.3895,
+      "compound": "SOFT",
+      "tyre_age": 31
+    },
+    {
+      "actual": -0.163,
+      "predicted": -0.4651,
+      "residual": -0.3021,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.119,
+      "predicted": 0.1139,
+      "residual": -0.0051,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.478,
+      "predicted": -0.2102,
+      "residual": 0.2678,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.257,
+      "predicted": -0.0839,
+      "residual": -0.3409,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.3605,
+      "predicted": -0.5333,
+      "residual": -0.1728,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.5235,
+      "predicted": -0.5022,
+      "residual": 0.0213,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.347,
+      "predicted": 0.1104,
+      "residual": 0.4574,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.019,
+      "predicted": 0.0246,
+      "residual": 0.0056,
+      "compound": "SOFT",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.935,
+      "predicted": -0.044,
+      "residual": 0.891,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.0,
+      "predicted": 0.2697,
+      "residual": 0.2697,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.575,
+      "predicted": -0.0593,
+      "residual": 0.5157,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.009,
+      "predicted": -0.2483,
+      "residual": -0.2393,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.3375,
+      "predicted": -0.1996,
+      "residual": 0.1379,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.07,
+      "predicted": 0.1642,
+      "residual": 0.2342,
+      "compound": "SOFT",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.156,
+      "predicted": 0.0897,
+      "residual": 0.2457,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.62,
+      "predicted": 0.0528,
+      "residual": -0.5672,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.076,
+      "predicted": 0.3909,
+      "residual": 0.3149,
+      "compound": "SOFT",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.108,
+      "predicted": 0.2132,
+      "residual": 0.1052,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.046,
+      "predicted": 0.0876,
+      "residual": 0.1336,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": 0.103,
+      "predicted": 0.1972,
+      "residual": 0.0942,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.705,
+      "predicted": -0.4081,
+      "residual": -1.1131,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.218,
+      "predicted": -0.4444,
+      "residual": -0.2264,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.5955,
+      "predicted": 0.4039,
+      "residual": -0.1916,
+      "compound": "SOFT",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.348,
+      "predicted": -0.2774,
+      "residual": -0.6254,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.553,
+      "predicted": -0.1658,
+      "residual": -0.7188,
+      "compound": "HARD",
+      "tyre_age": 29
+    },
+    {
+      "actual": -0.269,
+      "predicted": 0.2122,
+      "residual": 0.4812,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.722,
+      "predicted": 0.3495,
+      "residual": -0.3725,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": 0.916,
+      "predicted": 0.1679,
+      "residual": -0.7481,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": 0.4525,
+      "predicted": -0.4937,
+      "residual": -0.9462,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.1235,
+      "predicted": -0.1693,
+      "residual": -0.2928,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.2525,
+      "predicted": 0.441,
+      "residual": 0.6935,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.2205,
+      "predicted": 0.5122,
+      "residual": 0.7327,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.003,
+      "predicted": -0.222,
+      "residual": -0.225,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.146,
+      "predicted": -0.0027,
+      "residual": -0.1487,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.37,
+      "predicted": -0.4846,
+      "residual": -0.1146,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": 7.524,
+      "predicted": 0.1349,
+      "residual": -7.3891,
+      "compound": "MEDIUM",
+      "tyre_age": 1
+    },
+    {
+      "actual": -0.779,
+      "predicted": 0.2667,
+      "residual": 1.0457,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.6195,
+      "predicted": 0.1975,
+      "residual": 0.817,
+      "compound": "SOFT",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.383,
+      "predicted": 0.3558,
+      "residual": 0.7388,
+      "compound": "HARD",
+      "tyre_age": 31
+    },
+    {
+      "actual": -0.528,
+      "predicted": -0.724,
+      "residual": -0.196,
+      "compound": "SOFT",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.4155,
+      "predicted": 0.3647,
+      "residual": -0.0508,
+      "compound": "MEDIUM",
+      "tyre_age": 21
+    },
+    {
+      "actual": 0.922,
+      "predicted": 0.3277,
+      "residual": -0.5943,
+      "compound": "MEDIUM",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.745,
+      "predicted": -0.4128,
+      "residual": 0.3322,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.232,
+      "predicted": 0.2096,
+      "residual": 0.4416,
+      "compound": "SOFT",
+      "tyre_age": 20
+    },
+    {
+      "actual": -0.213,
+      "predicted": -0.1773,
+      "residual": 0.0357,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.074,
+      "predicted": -0.2486,
+      "residual": -0.1746,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.14,
+      "predicted": -0.2722,
+      "residual": -0.1322,
+      "compound": "SOFT",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.044,
+      "predicted": 0.1677,
+      "residual": 0.2117,
+      "compound": "SOFT",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.333,
+      "predicted": 0.0175,
+      "residual": 0.3505,
+      "compound": "HARD",
+      "tyre_age": 27
+    },
+    {
+      "actual": 0.348,
+      "predicted": 0.464,
+      "residual": 0.116,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.785,
+      "predicted": 0.173,
+      "residual": 0.958,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.214,
+      "predicted": 0.1351,
+      "residual": 0.3491,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": 2.0805,
+      "predicted": -0.0308,
+      "residual": -2.1113,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.072,
+      "predicted": 0.2974,
+      "residual": 0.2254,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": -0.482,
+      "predicted": 0.0986,
+      "residual": 0.5806,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.153,
+      "predicted": 0.2631,
+      "residual": 0.1101,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.383,
+      "predicted": 0.1583,
+      "residual": 0.5413,
+      "compound": "SOFT",
+      "tyre_age": 7
+    },
+    {
+      "actual": -1.086,
+      "predicted": 0.1878,
+      "residual": 1.2738,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": -0.16,
+      "predicted": 0.0425,
+      "residual": 0.2025,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.77,
+      "predicted": 0.289,
+      "residual": 1.059,
+      "compound": "HARD",
+      "tyre_age": 34
+    },
+    {
+      "actual": 1.488,
+      "predicted": 0.508,
+      "residual": -0.98,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.1605,
+      "predicted": -0.4328,
+      "residual": -0.5933,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.341,
+      "predicted": 0.5055,
+      "residual": 0.1645,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": -1.281,
+      "predicted": -0.435,
+      "residual": 0.846,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": -1.372,
+      "predicted": 0.18,
+      "residual": 1.552,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": -0.265,
+      "predicted": -0.2098,
+      "residual": 0.0552,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.01,
+      "predicted": -0.6717,
+      "residual": -0.6617,
+      "compound": "SOFT",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.923,
+      "predicted": 0.383,
+      "residual": -0.54,
+      "compound": "MEDIUM",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.409,
+      "predicted": -0.2098,
+      "residual": 0.1992,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.157,
+      "predicted": 0.1537,
+      "residual": 0.3107,
+      "compound": "SOFT",
+      "tyre_age": 29
+    },
+    {
+      "actual": -0.883,
+      "predicted": -0.5513,
+      "residual": 0.3317,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": -1.575,
+      "predicted": -0.6384,
+      "residual": 0.9366,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.107,
+      "predicted": 0.2461,
+      "residual": 0.1391,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.674,
+      "predicted": 0.1417,
+      "residual": -0.5323,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": 0.0465,
+      "predicted": 0.2506,
+      "residual": 0.2041,
+      "compound": "MEDIUM",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.968,
+      "predicted": -0.421,
+      "residual": 0.547,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.0115,
+      "predicted": -0.1873,
+      "residual": -0.1988,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.133,
+      "predicted": -0.3148,
+      "residual": -0.1818,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.4825,
+      "predicted": -0.6633,
+      "residual": -0.1808,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.087,
+      "predicted": 0.2296,
+      "residual": 0.1426,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.0,
+      "predicted": -0.1272,
+      "residual": -0.1272,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": 1.363,
+      "predicted": 0.0986,
+      "residual": -1.2644,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": -1.029,
+      "predicted": -0.726,
+      "residual": 0.303,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.766,
+      "predicted": 0.0975,
+      "residual": -0.6685,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": 0.532,
+      "predicted": 0.2609,
+      "residual": -0.2711,
+      "compound": "SOFT",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.467,
+      "predicted": 0.2498,
+      "residual": -0.2172,
+      "compound": "MEDIUM",
+      "tyre_age": 19
+    },
+    {
+      "actual": 0.168,
+      "predicted": 0.1617,
+      "residual": -0.0063,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.6025,
+      "predicted": -0.3489,
+      "residual": 0.2536,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.6195,
+      "predicted": 0.1728,
+      "residual": 0.7923,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.9395,
+      "predicted": -0.3464,
+      "residual": 0.5931,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.394,
+      "predicted": -0.0497,
+      "residual": 0.3443,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.458,
+      "predicted": 0.5052,
+      "residual": 0.0472,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": -1.048,
+      "predicted": -0.2826,
+      "residual": 0.7654,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": 0.891,
+      "predicted": 0.1645,
+      "residual": -0.7265,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.095,
+      "predicted": -0.3153,
+      "residual": -0.2203,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": 1.113,
+      "predicted": 0.1223,
+      "residual": -0.9907,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": -0.145,
+      "predicted": -0.5044,
+      "residual": -0.3594,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 1.0855,
+      "predicted": 0.1645,
+      "residual": -0.921,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.123,
+      "predicted": -0.6805,
+      "residual": -0.8035,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.2105,
+      "predicted": 0.0425,
+      "residual": 0.253,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.77,
+      "predicted": 0.4878,
+      "residual": -0.2822,
+      "compound": "SOFT",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.26,
+      "predicted": -0.3264,
+      "residual": -0.0664,
+      "compound": "SOFT",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.118,
+      "predicted": -0.1266,
+      "residual": -0.2446,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.467,
+      "predicted": -0.5248,
+      "residual": -0.0578,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.8425,
+      "predicted": 0.0238,
+      "residual": -0.8187,
+      "compound": "MEDIUM",
+      "tyre_age": 21
+    },
+    {
+      "actual": 0.285,
+      "predicted": -0.2,
+      "residual": -0.485,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.357,
+      "predicted": 0.177,
+      "residual": -0.18,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.001,
+      "predicted": 0.2346,
+      "residual": 0.2336,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.12,
+      "predicted": -0.4072,
+      "residual": -0.2872,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.428,
+      "predicted": -0.4023,
+      "residual": 0.0257,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": -1.506,
+      "predicted": -0.9388,
+      "residual": 0.5672,
+      "compound": "SOFT",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.675,
+      "predicted": 0.1728,
+      "residual": 0.8478,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.449,
+      "predicted": -0.3137,
+      "residual": 0.1353,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.322,
+      "predicted": -0.2584,
+      "residual": 0.0636,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -1.464,
+      "predicted": -0.5983,
+      "residual": 0.8657,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.991,
+      "predicted": -0.0425,
+      "residual": 0.9485,
+      "compound": "HARD",
+      "tyre_age": 32
+    },
+    {
+      "actual": -0.469,
+      "predicted": 0.3273,
+      "residual": 0.7963,
+      "compound": "HARD",
+      "tyre_age": 30
+    },
+    {
+      "actual": 0.551,
+      "predicted": 0.102,
+      "residual": -0.449,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": 0.015,
+      "predicted": 0.1738,
+      "residual": 0.1588,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.06,
+      "predicted": 0.2987,
+      "residual": 0.2387,
+      "compound": "SOFT",
+      "tyre_age": 15
+    },
+    {
+      "actual": 1.09,
+      "predicted": 0.49,
+      "residual": -0.6,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.387,
+      "predicted": 0.2244,
+      "residual": 0.6114,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": 0.4535,
+      "predicted": 0.2015,
+      "residual": -0.252,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.825,
+      "predicted": 0.1187,
+      "residual": 0.9437,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.0025,
+      "predicted": -0.0788,
+      "residual": -0.0813,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.729,
+      "predicted": 0.1686,
+      "residual": -0.5604,
+      "compound": "MEDIUM",
+      "tyre_age": 24
+    },
+    {
+      "actual": -0.178,
+      "predicted": 0.3502,
+      "residual": 0.5282,
+      "compound": "MEDIUM",
+      "tyre_age": 22
+    },
+    {
+      "actual": -0.159,
+      "predicted": -0.264,
+      "residual": -0.105,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.125,
+      "predicted": -0.223,
+      "residual": -0.348,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.066,
+      "predicted": 0.1677,
+      "residual": 0.1017,
+      "compound": "SOFT",
+      "tyre_age": 9
+    },
+    {
+      "actual": 1.171,
+      "predicted": 0.1363,
+      "residual": -1.0347,
+      "compound": "SOFT",
+      "tyre_age": 20
+    },
+    {
+      "actual": -1.128,
+      "predicted": -0.7083,
+      "residual": 0.4197,
+      "compound": "SOFT",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.009,
+      "predicted": -0.3426,
+      "residual": -0.3336,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -1.217,
+      "predicted": -0.1004,
+      "residual": 1.1166,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": -0.25,
+      "predicted": -0.0575,
+      "residual": 0.1925,
+      "compound": "HARD",
+      "tyre_age": 31
+    },
+    {
+      "actual": 0.561,
+      "predicted": 0.1645,
+      "residual": -0.3965,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.027,
+      "predicted": -0.2867,
+      "residual": -0.3137,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.13,
+      "predicted": -0.4388,
+      "residual": -0.5688,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": 1.544,
+      "predicted": -0.2483,
+      "residual": -1.7923,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.067,
+      "predicted": -0.1976,
+      "residual": -0.2646,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.892,
+      "predicted": 0.2039,
+      "residual": -0.6881,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": 0.12,
+      "predicted": 0.1953,
+      "residual": 0.0753,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.4075,
+      "predicted": 0.1445,
+      "residual": 0.552,
+      "compound": "SOFT",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.397,
+      "predicted": 0.2738,
+      "residual": -0.1232,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.676,
+      "predicted": 0.12,
+      "residual": -0.556,
+      "compound": "SOFT",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.4485,
+      "predicted": 0.2149,
+      "residual": -0.2336,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.514,
+      "predicted": 0.49,
+      "residual": -0.024,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.044,
+      "predicted": -0.0222,
+      "residual": 0.0218,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.292,
+      "predicted": 0.4983,
+      "residual": 0.7903,
+      "compound": "MEDIUM",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.707,
+      "predicted": -0.5539,
+      "residual": 0.1531,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.3125,
+      "predicted": -0.4281,
+      "residual": -0.1156,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.032,
+      "predicted": 0.3247,
+      "residual": 0.2927,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.311,
+      "predicted": 0.123,
+      "residual": 0.434,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.4515,
+      "predicted": -0.2161,
+      "residual": 0.2354,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.373,
+      "predicted": 0.1617,
+      "residual": 0.5347,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.192,
+      "predicted": 0.1955,
+      "residual": 0.3875,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.894,
+      "predicted": -0.1151,
+      "residual": -1.0091,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": -1.246,
+      "predicted": -0.4278,
+      "residual": 0.8182,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.07,
+      "predicted": 0.5031,
+      "residual": 0.5731,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.541,
+      "predicted": 0.5137,
+      "residual": -0.0273,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.442,
+      "predicted": -0.3898,
+      "residual": 0.0522,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": 1.6675,
+      "predicted": 0.1124,
+      "residual": -1.5551,
+      "compound": "HARD",
+      "tyre_age": 28
+    },
+    {
+      "actual": 0.4355,
+      "predicted": 0.2898,
+      "residual": -0.1457,
+      "compound": "MEDIUM",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.034,
+      "predicted": -0.1968,
+      "residual": -0.1628,
+      "compound": "HARD",
+      "tyre_age": 27
+    },
+    {
+      "actual": 1.414,
+      "predicted": 0.1462,
+      "residual": -1.2678,
+      "compound": "SOFT",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.317,
+      "predicted": -0.0864,
+      "residual": 0.2306,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": 0.692,
+      "predicted": 0.5052,
+      "residual": -0.1868,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.437,
+      "predicted": 0.2619,
+      "residual": -0.1751,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.162,
+      "predicted": 0.2792,
+      "residual": 0.4412,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": 1.428,
+      "predicted": 0.3743,
+      "residual": -1.0537,
+      "compound": "MEDIUM",
+      "tyre_age": 17
+    },
+    {
+      "actual": 1.418,
+      "predicted": 0.4158,
+      "residual": -1.0022,
+      "compound": "SOFT",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.692,
+      "predicted": 0.2769,
+      "residual": -0.4151,
+      "compound": "SOFT",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.5885,
+      "predicted": -0.351,
+      "residual": 0.2375,
+      "compound": "SOFT",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.171,
+      "predicted": -0.1601,
+      "residual": 0.0109,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.813,
+      "predicted": -0.7335,
+      "residual": 0.0795,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.157,
+      "predicted": -0.4186,
+      "residual": -0.2616,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": -1.109,
+      "predicted": -0.4202,
+      "residual": 0.6888,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.829,
+      "predicted": -0.0012,
+      "residual": -0.8302,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.538,
+      "predicted": -0.4359,
+      "residual": 0.1021,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.792,
+      "predicted": 0.3728,
+      "residual": -0.4192,
+      "compound": "MEDIUM",
+      "tyre_age": 21
+    },
+    {
+      "actual": 0.2075,
+      "predicted": 0.2563,
+      "residual": 0.0488,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": -0.821,
+      "predicted": -0.0182,
+      "residual": 0.8028,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.389,
+      "predicted": 0.2314,
+      "residual": 0.6204,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": 0.476,
+      "predicted": -0.0964,
+      "residual": -0.5724,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.893,
+      "predicted": -0.7363,
+      "residual": 0.1567,
+      "compound": "SOFT",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.3325,
+      "predicted": 0.1645,
+      "residual": -0.168,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.99,
+      "predicted": -0.6022,
+      "residual": 0.3878,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.9695,
+      "predicted": 0.3583,
+      "residual": -0.6112,
+      "compound": "MEDIUM",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.369,
+      "predicted": -0.4283,
+      "residual": -0.0593,
+      "compound": "SOFT",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.422,
+      "predicted": 0.3413,
+      "residual": -0.0807,
+      "compound": "MEDIUM",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.195,
+      "predicted": -0.4282,
+      "residual": -0.2332,
+      "compound": "SOFT",
+      "tyre_age": 20
+    },
+    {
+      "actual": 0.674,
+      "predicted": 0.1378,
+      "residual": -0.5362,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": 0.441,
+      "predicted": 0.3025,
+      "residual": -0.1385,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": 1.3125,
+      "predicted": 0.2652,
+      "residual": -1.0473,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.487,
+      "predicted": 0.0218,
+      "residual": -0.4652,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": 0.2355,
+      "predicted": -0.1318,
+      "residual": -0.3673,
+      "compound": "SOFT",
+      "tyre_age": 25
+    },
+    {
+      "actual": 0.959,
+      "predicted": 0.3338,
+      "residual": -0.6252,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": 0.25,
+      "predicted": 0.3463,
+      "residual": 0.0963,
+      "compound": "MEDIUM",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.2105,
+      "predicted": 0.2667,
+      "residual": 0.4772,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.5265,
+      "predicted": 0.1282,
+      "residual": 0.6547,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": -1.177,
+      "predicted": -0.8773,
+      "residual": 0.2997,
+      "compound": "SOFT",
+      "tyre_age": 6
+    },
+    {
+      "actual": -1.226,
+      "predicted": -0.7401,
+      "residual": 0.4859,
+      "compound": "SOFT",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.817,
+      "predicted": -0.7042,
+      "residual": 0.1128,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.4135,
+      "predicted": 0.1716,
+      "residual": -0.2419,
+      "compound": "SOFT",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.253,
+      "predicted": -0.138,
+      "residual": 0.115,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.101,
+      "predicted": 0.0546,
+      "residual": 0.1556,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.542,
+      "predicted": -0.5675,
+      "residual": -0.0255,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.495,
+      "predicted": 0.1598,
+      "residual": -0.3352,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": -1.318,
+      "predicted": -0.9793,
+      "residual": 0.3387,
+      "compound": "SOFT",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.356,
+      "predicted": 0.1147,
+      "residual": 0.4707,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": -0.107,
+      "predicted": -0.1427,
+      "residual": -0.0357,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": 0.559,
+      "predicted": 0.5055,
+      "residual": -0.0535,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.547,
+      "predicted": -0.2429,
+      "residual": 0.3041,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": 1.224,
+      "predicted": -0.0593,
+      "residual": -1.2833,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.065,
+      "predicted": -0.2575,
+      "residual": -0.1925,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.7165,
+      "predicted": 0.2919,
+      "residual": -0.4246,
+      "compound": "MEDIUM",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.1255,
+      "predicted": 0.2506,
+      "residual": 0.1251,
+      "compound": "MEDIUM",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.334,
+      "predicted": -0.5591,
+      "residual": -0.2251,
+      "compound": "SOFT",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.257,
+      "predicted": 0.2367,
+      "residual": 0.4937,
+      "compound": "SOFT",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.107,
+      "predicted": -0.1569,
+      "residual": -0.0499,
+      "compound": "HARD",
+      "tyre_age": 32
+    },
+    {
+      "actual": 0.145,
+      "predicted": -0.0303,
+      "residual": -0.1753,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.1855,
+      "predicted": -0.1437,
+      "residual": -0.3292,
+      "compound": "HARD",
+      "tyre_age": 4
+    },
+    {
+      "actual": -0.394,
+      "predicted": 0.1136,
+      "residual": 0.5076,
+      "compound": "HARD",
+      "tyre_age": 23
+    },
+    {
+      "actual": 0.235,
+      "predicted": 0.3331,
+      "residual": 0.0981,
+      "compound": "MEDIUM",
+      "tyre_age": 15
+    },
+    {
+      "actual": 0.143,
+      "predicted": -0.3997,
+      "residual": -0.5427,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.391,
+      "predicted": 0.2441,
+      "residual": -0.1469,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.168,
+      "predicted": 0.0809,
+      "residual": 0.2489,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.358,
+      "predicted": 0.3247,
+      "residual": 0.6827,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.5,
+      "predicted": 0.5122,
+      "residual": 1.0122,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.113,
+      "predicted": 0.1899,
+      "residual": 0.3029,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.516,
+      "predicted": -0.0703,
+      "residual": 0.4457,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 1.043,
+      "predicted": 0.0287,
+      "residual": -1.0143,
+      "compound": "HARD",
+      "tyre_age": 26
+    },
+    {
+      "actual": -0.6375,
+      "predicted": 0.4613,
+      "residual": 1.0988,
+      "compound": "MEDIUM",
+      "tyre_age": 34
+    },
+    {
+      "actual": -1.381,
+      "predicted": -0.6931,
+      "residual": 0.6879,
+      "compound": "SOFT",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.747,
+      "predicted": -0.2631,
+      "residual": 0.4839,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.7765,
+      "predicted": -0.14,
+      "residual": 0.6365,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.8775,
+      "predicted": 0.1925,
+      "residual": -0.685,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.13,
+      "predicted": -0.021,
+      "residual": -0.151,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.611,
+      "predicted": -0.2,
+      "residual": -0.811,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": 0.0055,
+      "predicted": 0.4819,
+      "residual": 0.4764,
+      "compound": "SOFT",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.453,
+      "predicted": 0.1922,
+      "residual": -0.2608,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.608,
+      "predicted": -0.1856,
+      "residual": 0.4224,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.892,
+      "predicted": -0.4672,
+      "residual": 0.4248,
+      "compound": "SOFT",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.53,
+      "predicted": -0.5017,
+      "residual": 0.0283,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.122,
+      "predicted": 0.3916,
+      "residual": 0.2696,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.073,
+      "predicted": 0.296,
+      "residual": 0.369,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.657,
+      "predicted": 0.0478,
+      "residual": -0.6092,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": 6.311,
+      "predicted": 0.4177,
+      "residual": -5.8933,
+      "compound": "MEDIUM",
+      "tyre_age": 1
+    },
+    {
+      "actual": 0.291,
+      "predicted": -0.1668,
+      "residual": -0.4578,
+      "compound": "HARD",
+      "tyre_age": 30
+    },
+    {
+      "actual": 0.049,
+      "predicted": 0.1768,
+      "residual": 0.1278,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.038,
+      "predicted": -0.2055,
+      "residual": -0.2435,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": -1.0265,
+      "predicted": 0.1725,
+      "residual": 1.199,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.108,
+      "predicted": -0.1606,
+      "residual": -0.2686,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.127,
+      "predicted": 0.2235,
+      "residual": 0.0965,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": 1.8575,
+      "predicted": 0.4235,
+      "residual": -1.434,
+      "compound": "HARD",
+      "tyre_age": 38
+    },
+    {
+      "actual": -1.279,
+      "predicted": 0.1725,
+      "residual": 1.4515,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.021,
+      "predicted": 0.1643,
+      "residual": 0.1433,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -1.671,
+      "predicted": -0.9041,
+      "residual": 0.7669,
+      "compound": "SOFT",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.193,
+      "predicted": -0.2541,
+      "residual": -0.0611,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.666,
+      "predicted": 0.1922,
+      "residual": -0.4738,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.7335,
+      "predicted": 0.3676,
+      "residual": -0.3659,
+      "compound": "MEDIUM",
+      "tyre_age": 20
+    },
+    {
+      "actual": 0.974,
+      "predicted": 0.3481,
+      "residual": -0.6259,
+      "compound": "HARD",
+      "tyre_age": 28
+    },
+    {
+      "actual": 0.38,
+      "predicted": -0.8439,
+      "residual": -1.2239,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.587,
+      "predicted": 0.3895,
+      "residual": -0.1975,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.0,
+      "predicted": -0.1958,
+      "residual": -0.1958,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.237,
+      "predicted": 0.1043,
+      "residual": -0.1327,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.276,
+      "predicted": -0.3252,
+      "residual": -0.0492,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.731,
+      "predicted": -0.6348,
+      "residual": 0.0962,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.457,
+      "predicted": 0.1987,
+      "residual": -0.2583,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.496,
+      "predicted": -0.0872,
+      "residual": 0.4088,
+      "compound": "HARD",
+      "tyre_age": 27
+    },
+    {
+      "actual": 0.782,
+      "predicted": 0.4803,
+      "residual": -0.3017,
+      "compound": "SOFT",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.668,
+      "predicted": 0.1105,
+      "residual": -0.5575,
+      "compound": "HARD",
+      "tyre_age": 26
+    },
+    {
+      "actual": 0.27,
+      "predicted": 0.1558,
+      "residual": -0.1142,
+      "compound": "MEDIUM",
+      "tyre_age": 23
+    },
+    {
+      "actual": 1.226,
+      "predicted": 0.5052,
+      "residual": -0.7208,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.046,
+      "predicted": -0.3071,
+      "residual": -0.3531,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.205,
+      "predicted": 0.0843,
+      "residual": 0.2893,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": -0.696,
+      "predicted": -0.4896,
+      "residual": 0.2064,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.033,
+      "predicted": 0.148,
+      "residual": 0.115,
+      "compound": "MEDIUM",
+      "tyre_age": 24
+    },
+    {
+      "actual": 0.334,
+      "predicted": 0.2902,
+      "residual": -0.0438,
+      "compound": "MEDIUM",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.3525,
+      "predicted": 0.0182,
+      "residual": 0.3707,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": -1.188,
+      "predicted": -0.2989,
+      "residual": 0.8891,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.05,
+      "predicted": 0.4591,
+      "residual": 0.4091,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.102,
+      "predicted": 0.2549,
+      "residual": 0.3569,
+      "compound": "SOFT",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.442,
+      "predicted": 0.4128,
+      "residual": 0.8548,
+      "compound": "HARD",
+      "tyre_age": 44
+    },
+    {
+      "actual": -0.683,
+      "predicted": 0.1795,
+      "residual": 0.8625,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.5315,
+      "predicted": -0.1499,
+      "residual": 0.3816,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.365,
+      "predicted": -0.2287,
+      "residual": 0.1363,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": 0.095,
+      "predicted": 0.1549,
+      "residual": 0.0599,
+      "compound": "HARD",
+      "tyre_age": 24
+    },
+    {
+      "actual": 0.256,
+      "predicted": 0.3374,
+      "residual": 0.0814,
+      "compound": "HARD",
+      "tyre_age": 48
+    },
+    {
+      "actual": -0.643,
+      "predicted": 0.2893,
+      "residual": 0.9323,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.483,
+      "predicted": 0.2391,
+      "residual": -0.2439,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.304,
+      "predicted": -0.2851,
+      "residual": 0.0189,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": 0.0075,
+      "predicted": 0.0279,
+      "residual": 0.0204,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.307,
+      "predicted": 0.172,
+      "residual": 0.479,
+      "compound": "SOFT",
+      "tyre_age": 6
+    },
+    {
+      "actual": 0.4935,
+      "predicted": -0.6149,
+      "residual": -1.1084,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.938,
+      "predicted": -0.15,
+      "residual": -1.088,
+      "compound": "HARD",
+      "tyre_age": 10
+    },
+    {
+      "actual": 2.965,
+      "predicted": -0.351,
+      "residual": -3.316,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.858,
+      "predicted": 0.2272,
+      "residual": -0.6308,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": 0.266,
+      "predicted": 0.3594,
+      "residual": 0.0934,
+      "compound": "MEDIUM",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.1115,
+      "predicted": -0.415,
+      "residual": -0.5265,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.73,
+      "predicted": -0.7515,
+      "residual": -0.0215,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.553,
+      "predicted": 0.3463,
+      "residual": -0.2067,
+      "compound": "MEDIUM",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.58,
+      "predicted": 0.4888,
+      "residual": 1.0688,
+      "compound": "MEDIUM",
+      "tyre_age": 35
+    },
+    {
+      "actual": -0.4985,
+      "predicted": -0.0813,
+      "residual": 0.4172,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.018,
+      "predicted": 0.4591,
+      "residual": 0.4411,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.3505,
+      "predicted": -0.1886,
+      "residual": 0.1619,
+      "compound": "HARD",
+      "tyre_age": 25
+    },
+    {
+      "actual": 0.1205,
+      "predicted": 0.2694,
+      "residual": 0.1489,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.109,
+      "predicted": 0.0517,
+      "residual": 0.1607,
+      "compound": "HARD",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.249,
+      "predicted": -0.2693,
+      "residual": -0.5183,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.0805,
+      "predicted": -0.1648,
+      "residual": -0.2453,
+      "compound": "HARD",
+      "tyre_age": 28
+    },
+    {
+      "actual": 0.317,
+      "predicted": -0.7468,
+      "residual": -1.0638,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.524,
+      "predicted": -0.4357,
+      "residual": -0.9597,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": -1.596,
+      "predicted": 0.0096,
+      "residual": 1.6056,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.187,
+      "predicted": 0.5263,
+      "residual": 0.3393,
+      "compound": "MEDIUM",
+      "tyre_age": 39
+    },
+    {
+      "actual": -0.752,
+      "predicted": -0.4307,
+      "residual": 0.3213,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.851,
+      "predicted": -0.1014,
+      "residual": -0.9524,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.5195,
+      "predicted": 0.1481,
+      "residual": 0.6676,
+      "compound": "HARD",
+      "tyre_age": 18
+    },
+    {
+      "actual": -0.191,
+      "predicted": 0.1539,
+      "residual": 0.3449,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.332,
+      "predicted": -0.2542,
+      "residual": 0.0778,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": -0.102,
+      "predicted": 0.0616,
+      "residual": 0.1636,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": 1.467,
+      "predicted": -0.0731,
+      "residual": -1.5401,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.616,
+      "predicted": -0.1693,
+      "residual": -0.7853,
+      "compound": "HARD",
+      "tyre_age": 32
+    },
+    {
+      "actual": -0.734,
+      "predicted": -0.8465,
+      "residual": -0.1125,
+      "compound": "SOFT",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.119,
+      "predicted": 0.4591,
+      "residual": 0.3401,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.143,
+      "predicted": -0.4402,
+      "residual": -0.5832,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.3195,
+      "predicted": 0.2001,
+      "residual": 0.5196,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 1.693,
+      "predicted": 0.2389,
+      "residual": -1.4541,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.406,
+      "predicted": 0.2439,
+      "residual": -0.1621,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": 0.538,
+      "predicted": 0.5137,
+      "residual": -0.0243,
+      "compound": "MEDIUM",
+      "tyre_age": 10
+    },
+    {
+      "actual": 0.2075,
+      "predicted": -0.1978,
+      "residual": -0.4053,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": 0.943,
+      "predicted": 0.3331,
+      "residual": -0.6099,
+      "compound": "MEDIUM",
+      "tyre_age": 15
+    },
+    {
+      "actual": 0.3575,
+      "predicted": 0.2118,
+      "residual": -0.1457,
+      "compound": "HARD",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.705,
+      "predicted": -0.1576,
+      "residual": 0.5474,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": -1.1955,
+      "predicted": -0.7659,
+      "residual": 0.4296,
+      "compound": "HARD",
+      "tyre_age": 5
+    },
+    {
+      "actual": -0.912,
+      "predicted": -0.0091,
+      "residual": 0.9029,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.294,
+      "predicted": 0.4216,
+      "residual": 0.1276,
+      "compound": "SOFT",
+      "tyre_age": 10
+    },
+    {
+      "actual": -0.217,
+      "predicted": 0.0736,
+      "residual": 0.2906,
+      "compound": "MEDIUM",
+      "tyre_age": 6
+    },
+    {
+      "actual": 1.511,
+      "predicted": 0.2082,
+      "residual": -1.3028,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.963,
+      "predicted": -0.6696,
+      "residual": 0.2934,
+      "compound": "SOFT",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.305,
+      "predicted": -0.1767,
+      "residual": 0.1283,
+      "compound": "MEDIUM",
+      "tyre_age": 12
+    },
+    {
+      "actual": -0.66,
+      "predicted": 0.0291,
+      "residual": 0.6891,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": 3.057,
+      "predicted": 0.2655,
+      "residual": -2.7915,
+      "compound": "HARD",
+      "tyre_age": 27
+    },
+    {
+      "actual": -0.875,
+      "predicted": -0.7936,
+      "residual": 0.0814,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": -0.444,
+      "predicted": -0.1203,
+      "residual": 0.3237,
+      "compound": "MEDIUM",
+      "tyre_age": 14
+    },
+    {
+      "actual": 0.037,
+      "predicted": -0.202,
+      "residual": -0.239,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.204,
+      "predicted": 0.1285,
+      "residual": -0.0755,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.56,
+      "predicted": -0.7589,
+      "residual": -0.1989,
+      "compound": "MEDIUM",
+      "tyre_age": 4
+    },
+    {
+      "actual": 0.086,
+      "predicted": 0.1444,
+      "residual": 0.0584,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.479,
+      "predicted": 0.0806,
+      "residual": -0.3984,
+      "compound": "SOFT",
+      "tyre_age": 26
+    },
+    {
+      "actual": -0.0095,
+      "predicted": 0.3153,
+      "residual": 0.3248,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.2625,
+      "predicted": 0.0346,
+      "residual": 0.2971,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": -0.27,
+      "predicted": -0.622,
+      "residual": -0.352,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 0.274,
+      "predicted": 0.1752,
+      "residual": -0.0988,
+      "compound": "HARD",
+      "tyre_age": 23
+    },
+    {
+      "actual": -0.2645,
+      "predicted": 0.172,
+      "residual": 0.4365,
+      "compound": "SOFT",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.2895,
+      "predicted": -0.2663,
+      "residual": 0.0232,
+      "compound": "HARD",
+      "tyre_age": 8
+    },
+    {
+      "actual": -0.262,
+      "predicted": 0.1545,
+      "residual": 0.4165,
+      "compound": "SOFT",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.32,
+      "predicted": 0.2069,
+      "residual": -0.1131,
+      "compound": "MEDIUM",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.122,
+      "predicted": -0.0669,
+      "residual": -0.1889,
+      "compound": "HARD",
+      "tyre_age": 15
+    },
+    {
+      "actual": -1.091,
+      "predicted": -0.4971,
+      "residual": 0.5939,
+      "compound": "HARD",
+      "tyre_age": 3
+    },
+    {
+      "actual": 1.154,
+      "predicted": 0.1967,
+      "residual": -0.9573,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": 0.364,
+      "predicted": 0.1029,
+      "residual": -0.2611,
+      "compound": "SOFT",
+      "tyre_age": 2
+    },
+    {
+      "actual": 1.03,
+      "predicted": -0.3065,
+      "residual": -1.3365,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.3725,
+      "predicted": -0.0626,
+      "residual": -0.4351,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.483,
+      "predicted": -0.2767,
+      "residual": 0.2063,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": -0.4645,
+      "predicted": -0.4535,
+      "residual": 0.011,
+      "compound": "MEDIUM",
+      "tyre_age": 8
+    },
+    {
+      "actual": -1.058,
+      "predicted": 0.4537,
+      "residual": 1.5117,
+      "compound": "MEDIUM",
+      "tyre_age": 31
+    },
+    {
+      "actual": 0.4905,
+      "predicted": 0.1567,
+      "residual": -0.3338,
+      "compound": "MEDIUM",
+      "tyre_age": 11
+    },
+    {
+      "actual": 0.1235,
+      "predicted": -0.0436,
+      "residual": -0.1671,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": -1.213,
+      "predicted": -0.7876,
+      "residual": 0.4254,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": 2.823,
+      "predicted": 0.3156,
+      "residual": -2.5074,
+      "compound": "MEDIUM",
+      "tyre_age": 5
+    },
+    {
+      "actual": -1.379,
+      "predicted": -0.5627,
+      "residual": 0.8163,
+      "compound": "HARD",
+      "tyre_age": 6
+    },
+    {
+      "actual": -0.6435,
+      "predicted": -0.2744,
+      "residual": 0.3691,
+      "compound": "MEDIUM",
+      "tyre_age": 3
+    },
+    {
+      "actual": -0.4255,
+      "predicted": 0.2994,
+      "residual": 0.7249,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.277,
+      "predicted": -0.0015,
+      "residual": 0.2755,
+      "compound": "HARD",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.299,
+      "predicted": -0.6829,
+      "residual": -0.3839,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.208,
+      "predicted": -0.5913,
+      "residual": -0.3833,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.2695,
+      "predicted": 0.2237,
+      "residual": 0.4932,
+      "compound": "MEDIUM",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.0195,
+      "predicted": 0.4392,
+      "residual": 0.4197,
+      "compound": "MEDIUM",
+      "tyre_age": 19
+    },
+    {
+      "actual": -0.718,
+      "predicted": -0.7076,
+      "residual": 0.0104,
+      "compound": "HARD",
+      "tyre_age": 2
+    },
+    {
+      "actual": 0.636,
+      "predicted": 0.0138,
+      "residual": -0.6222,
+      "compound": "MEDIUM",
+      "tyre_age": 27
+    },
+    {
+      "actual": 0.0105,
+      "predicted": -0.0648,
+      "residual": -0.0753,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.024,
+      "predicted": -0.2022,
+      "residual": -0.2262,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": -0.37,
+      "predicted": 0.3109,
+      "residual": 0.6809,
+      "compound": "HARD",
+      "tyre_age": 38
+    },
+    {
+      "actual": 0.0925,
+      "predicted": 0.3278,
+      "residual": 0.2353,
+      "compound": "MEDIUM",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.33,
+      "predicted": 0.2476,
+      "residual": -0.0824,
+      "compound": "SOFT",
+      "tyre_age": 14
+    },
+    {
+      "actual": -0.2435,
+      "predicted": -0.0222,
+      "residual": 0.2213,
+      "compound": "HARD",
+      "tyre_age": 7
+    },
+    {
+      "actual": -1.305,
+      "predicted": -0.6438,
+      "residual": 0.6612,
+      "compound": "SOFT",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.077,
+      "predicted": 0.1121,
+      "residual": 0.1891,
+      "compound": "HARD",
+      "tyre_age": 16
+    },
+    {
+      "actual": 0.6195,
+      "predicted": 0.4135,
+      "residual": -0.206,
+      "compound": "MEDIUM",
+      "tyre_age": 21
+    },
+    {
+      "actual": -0.02,
+      "predicted": 0.1557,
+      "residual": 0.1757,
+      "compound": "HARD",
+      "tyre_age": 17
+    },
+    {
+      "actual": 0.042,
+      "predicted": -0.0347,
+      "residual": -0.0767,
+      "compound": "SOFT",
+      "tyre_age": 13
+    },
+    {
+      "actual": 0.231,
+      "predicted": -0.2119,
+      "residual": -0.4429,
+      "compound": "HARD",
+      "tyre_age": 13
+    },
+    {
+      "actual": -0.556,
+      "predicted": 0.2952,
+      "residual": 0.8512,
+      "compound": "HARD",
+      "tyre_age": 35
+    },
+    {
+      "actual": -0.0195,
+      "predicted": 0.1285,
+      "residual": 0.148,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.344,
+      "predicted": -0.5412,
+      "residual": -0.1972,
+      "compound": "MEDIUM",
+      "tyre_age": 7
+    },
+    {
+      "actual": -0.189,
+      "predicted": -0.4024,
+      "residual": -0.2134,
+      "compound": "HARD",
+      "tyre_age": 12
+    },
+    {
+      "actual": 0.277,
+      "predicted": 0.1327,
+      "residual": -0.1443,
+      "compound": "HARD",
+      "tyre_age": 11
+    },
+    {
+      "actual": -0.7335,
+      "predicted": -0.5728,
+      "residual": 0.1607,
+      "compound": "SOFT",
+      "tyre_age": 9
+    },
+    {
+      "actual": -0.35,
+      "predicted": -0.2022,
+      "residual": 0.1478,
+      "compound": "HARD",
+      "tyre_age": 20
+    },
+    {
+      "actual": -0.984,
+      "predicted": -0.5644,
+      "residual": 0.4196,
+      "compound": "SOFT",
+      "tyre_age": 14
+    },
+    {
+      "actual": 1.311,
+      "predicted": -0.1893,
+      "residual": -1.5003,
+      "compound": "HARD",
+      "tyre_age": 9
+    },
+    {
+      "actual": 0.414,
+      "predicted": 0.0638,
+      "residual": -0.3502,
+      "compound": "HARD",
+      "tyre_age": 22
+    },
+    {
+      "actual": 0.551,
+      "predicted": 0.4881,
+      "residual": -0.0629,
+      "compound": "SOFT",
+      "tyre_age": 9
+    }
+  ],
+  "residual_histogram": [
+    {
+      "bin_start": -4.414,
+      "bin_end": -4.218,
+      "label": "-4.41",
+      "count": 11
+    },
+    {
+      "bin_start": -4.218,
+      "bin_end": -4.022,
+      "label": "-4.22",
+      "count": 7
+    },
+    {
+      "bin_start": -4.022,
+      "bin_end": -3.826,
+      "label": "-4.02",
+      "count": 4
+    },
+    {
+      "bin_start": -3.826,
+      "bin_end": -3.63,
+      "label": "-3.83",
+      "count": 10
+    },
+    {
+      "bin_start": -3.63,
+      "bin_end": -3.434,
+      "label": "-3.63",
+      "count": 10
+    },
+    {
+      "bin_start": -3.434,
+      "bin_end": -3.238,
+      "label": "-3.43",
+      "count": 8
+    },
+    {
+      "bin_start": -3.238,
+      "bin_end": -3.042,
+      "label": "-3.24",
+      "count": 11
+    },
+    {
+      "bin_start": -3.042,
+      "bin_end": -2.846,
+      "label": "-3.04",
+      "count": 15
+    },
+    {
+      "bin_start": -2.846,
+      "bin_end": -2.65,
+      "label": "-2.85",
+      "count": 17
+    },
+    {
+      "bin_start": -2.65,
+      "bin_end": -2.454,
+      "label": "-2.65",
+      "count": 29
+    },
+    {
+      "bin_start": -2.454,
+      "bin_end": -2.258,
+      "label": "-2.45",
+      "count": 35
+    },
+    {
+      "bin_start": -2.258,
+      "bin_end": -2.062,
+      "label": "-2.26",
+      "count": 37
+    },
+    {
+      "bin_start": -2.062,
+      "bin_end": -1.866,
+      "label": "-2.06",
+      "count": 63
+    },
+    {
+      "bin_start": -1.866,
+      "bin_end": -1.67,
+      "label": "-1.87",
+      "count": 71
+    },
+    {
+      "bin_start": -1.67,
+      "bin_end": -1.474,
+      "label": "-1.67",
+      "count": 108
+    },
+    {
+      "bin_start": -1.474,
+      "bin_end": -1.278,
+      "label": "-1.47",
+      "count": 155
+    },
+    {
+      "bin_start": -1.278,
+      "bin_end": -1.082,
+      "label": "-1.28",
+      "count": 219
+    },
+    {
+      "bin_start": -1.082,
+      "bin_end": -0.886,
+      "label": "-1.08",
+      "count": 288
+    },
+    {
+      "bin_start": -0.886,
+      "bin_end": -0.69,
+      "label": "-0.89",
+      "count": 423
+    },
+    {
+      "bin_start": -0.69,
+      "bin_end": -0.494,
+      "label": "-0.69",
+      "count": 667
+    },
+    {
+      "bin_start": -0.494,
+      "bin_end": -0.298,
+      "label": "-0.49",
+      "count": 999
+    },
+    {
+      "bin_start": -0.298,
+      "bin_end": -0.102,
+      "label": "-0.30",
+      "count": 1484
+    },
+    {
+      "bin_start": -0.102,
+      "bin_end": 0.094,
+      "label": "-0.10",
+      "count": 1706
+    },
+    {
+      "bin_start": 0.094,
+      "bin_end": 0.29,
+      "label": "0.09",
+      "count": 1608
+    },
+    {
+      "bin_start": 0.29,
+      "bin_end": 0.486,
+      "label": "0.29",
+      "count": 1232
+    },
+    {
+      "bin_start": 0.486,
+      "bin_end": 0.682,
+      "label": "0.49",
+      "count": 803
+    },
+    {
+      "bin_start": 0.682,
+      "bin_end": 0.878,
+      "label": "0.68",
+      "count": 471
+    },
+    {
+      "bin_start": 0.878,
+      "bin_end": 1.074,
+      "label": "0.88",
+      "count": 275
+    },
+    {
+      "bin_start": 1.074,
+      "bin_end": 1.27,
+      "label": "1.07",
+      "count": 138
+    },
+    {
+      "bin_start": 1.27,
+      "bin_end": 1.466,
+      "label": "1.27",
+      "count": 65
+    }
+  ]
+}
