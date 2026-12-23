@@ -63,10 +63,13 @@ C:\pytorch_project\.venv\Scripts\python.exe -m src.evaluate
 # 4. Export static JSONs & regenerate AST code map for the dashboard
 C:\pytorch_project\.venv\Scripts\python.exe -m src.export_results
 
-# 5. Start the dashboard & prediction API
+# 5. Export model weights & preprocessor for in-browser prediction (Vercel/static)
+C:\pytorch_project\.venv\Scripts\python.exe -m src.export_model_js
+
+# 6. Start the dashboard & prediction API
 C:\pytorch_project\.venv\Scripts\python.exe -m src.server
 
-# 6. Start the MLflow UI (separate terminal)
+# 7. Start the MLflow UI (separate terminal)
 C:\pytorch_project\.venv\Scripts\mlflow.exe ui --backend-store-uri sqlite:///mlflow.db
 ```
 

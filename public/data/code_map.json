@@ -396,6 +396,28 @@
       "docstring": "",
       "snippet": "def main() -> None:\n    parser = argparse.ArgumentParser(description=\"Evaluate best MLflow model on TEST set once.\")\n    parser.add_argument(\"--run-id\", type=str, default=None, help=\"Explicit MLflow run ID to load.\")\n    args = parser.parse_args()\n    evaluate_once(best_run_id=args.run_id)"
     },
+    "src/export_model_js.py:export_model_for_browser": {
+      "file": "src/export_model_js.py",
+      "abs_path": "C:/pytorch_project/src/export_model_js.py",
+      "name": "export_model_for_browser",
+      "kind": "function",
+      "start_line": 19,
+      "end_line": 97,
+      "signature": "export_model_for_browser(run_id=None, out_path=None)",
+      "docstring": "Export the best MLflow run's preprocessor parameters and Linear/ReLU weights\nto public/data/model_export.json. Dropout is ignored at inference (eval mode).",
+      "snippet": "def export_model_for_browser(\n    run_id: str | None = None,\n    out_path: Path | None = None,\n) -> dict:\n    \"\"\"\n    Export the best MLflow run's preprocessor parameters and Linear/ReLU weights\n    to public/data/model_export.json. Dropout is ignored at inference (eval mode).\n    \"\"\"\n    target_run_id = run_id or find_best_model_run()\n    if target_run_id is None:\n        raise FileNotFoundError(\"No trained MLflow model found. Run `python -m src.tune` first.\")\n\n    model, preprocessor = load_bundle(target_run_id)\n    feature_order = get_feature_names(preprocessor)\n"
+    },
+    "src/export_model_js.py:main": {
+      "file": "src/export_model_js.py",
+      "abs_path": "C:/pytorch_project/src/export_model_js.py",
+      "name": "main",
+      "kind": "function",
+      "start_line": 100,
+      "end_line": 101,
+      "signature": "main()",
+      "docstring": "",
+      "snippet": "def main() -> None:\n    export_model_for_browser()"
+    },
     "src/export_results.py:_read_json": {
       "file": "src/export_results.py",
       "abs_path": "C:/pytorch_project/src/export_results.py",
@@ -2029,11 +2051,58 @@
         "docstring": "Generate what-if predicted delta_s curves (tyre_age 1..35) for each dry compound\nusing the best MLflow model across representative circuits.",
         "snippet": "def build_degradation_curves(best_run_id: str | None) -> dict:\n    \"\"\"\n    Generate what-if predicted delta_s curves (tyre_age 1..35) for each dry compound\n    using the best MLflow model across representative circuits.\n    \"\"\"\n    df = load_lap_table()\n    circuits = sorted(df[\"circuit\"].dropna().unique().tolist())\n    defaults = {\n        \"lap_number\": 25,\n        \"track_temperature\": round(float(df[\"track_temperature\"].median()), 1),\n        \"air_temperature\": round(float(df[\"air_temperature\"].median()), 1),\n        \"humidity\": round(float(df[\"humidity\"].median()), 1),\n    }\n\n    # Empirical mean curve from the clean dataset (for reference comparison)"
       }
+    },
+    "export_model_js": {
+      "id": "export_model_js",
+      "title": "In-Browser Model Export",
+      "description": "Exports the best MLflow model's Linear weights, ReLU activations, and train-only preprocessor stats to model_export.json.",
+      "why": "Allows the Predict tab to run exact inference in pure JavaScript on static hosts (e.g. Vercel) without a Python server.",
+      "formula": "z = (x - mean)/scale;  h = ReLU(W*x + b);  y_hat = W_out*h + b_out",
+      "symbols": {
+        "W, b": "Exported Linear layer weight matrix and bias vector",
+        "ReLU": "max(0, x); Dropout is ignored in eval mode"
+      },
+      "limitation": "Static snapshot of the winning run; re-run export_model_js.py after retraining.",
+      "ref": "src/export_model_js.py:export_model_for_browser",
+      "source": {
+        "file": "src/export_model_js.py",
+        "abs_path": "C:/pytorch_project/src/export_model_js.py",
+        "name": "export_model_for_browser",
+        "kind": "function",
+        "start_line": 19,
+        "end_line": 97,
+        "signature": "export_model_for_browser(run_id=None, out_path=None)",
+        "docstring": "Export the best MLflow run's preprocessor parameters and Linear/ReLU weights\nto public/data/model_export.json. Dropout is ignored at inference (eval mode).",
+        "snippet": "def export_model_for_browser(\n    run_id: str | None = None,\n    out_path: Path | None = None,\n) -> dict:\n    \"\"\"\n    Export the best MLflow run's preprocessor parameters and Linear/ReLU weights\n    to public/data/model_export.json. Dropout is ignored at inference (eval mode).\n    \"\"\"\n    target_run_id = run_id or find_best_model_run()\n    if target_run_id is None:\n        raise FileNotFoundError(\"No trained MLflow model found. Run `python -m src.tune` first.\")\n\n    model, preprocessor = load_bundle(target_run_id)\n    feature_order = get_feature_names(preprocessor)\n"
+      }
+    },
+    "browser_predict_note": {
+      "id": "browser_predict_note",
+      "title": "Computed in Browser (Static Fallback)",
+      "description": "When /api/predict is unreachable on a static host, app.js runs the exact exported preprocessor and MLP forward pass in JavaScript.",
+      "why": "Keeps the Predict tab fully functional on Vercel or GitHub Pages without requiring a live Python backend.",
+      "formula": "y_hat_js = forward(preprocess_js(input, model_export.json))",
+      "symbols": {
+        "model_export.json": "Exported weights, biases, medians, means, scales, and categories"
+      },
+      "limitation": "Uses float64 JS numbers vs float32 PyTorch tensors (max difference < 1e-4 s).",
+      "ref": "src/export_model_js.py:export_model_for_browser",
+      "source": {
+        "file": "src/export_model_js.py",
+        "abs_path": "C:/pytorch_project/src/export_model_js.py",
+        "name": "export_model_for_browser",
+        "kind": "function",
+        "start_line": 19,
+        "end_line": 97,
+        "signature": "export_model_for_browser(run_id=None, out_path=None)",
+        "docstring": "Export the best MLflow run's preprocessor parameters and Linear/ReLU weights\nto public/data/model_export.json. Dropout is ignored at inference (eval mode).",
+        "snippet": "def export_model_for_browser(\n    run_id: str | None = None,\n    out_path: Path | None = None,\n) -> dict:\n    \"\"\"\n    Export the best MLflow run's preprocessor parameters and Linear/ReLU weights\n    to public/data/model_export.json. Dropout is ignored at inference (eval mode).\n    \"\"\"\n    target_run_id = run_id or find_best_model_run()\n    if target_run_id is None:\n        raise FileNotFoundError(\"No trained MLflow model found. Run `python -m src.tune` first.\")\n\n    model, preprocessor = load_bundle(target_run_id)\n    feature_order = get_feature_names(preprocessor)\n"
+      }
     }
   },
   "counts": {
-    "files": 13,
-    "symbols": 74,
-    "glossary_entries": 51
+    "files": 14,
+    "symbols": 76,
+    "glossary_entries": 53
   }
 }

@@ -1290,6 +1290,110 @@
     registerChartCard(ageSpec);
   }
 
+  function validateLapInputJs(payload, modelExport) {
+    if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+      throw new Error("Input must be a JSON object.");
+    }
+    const bounds = modelExport?.bounds || {
+      tyre_age: [1, 70],
+      lap_number: [1, 100],
+      track_temperature: [-5.0, 80.0],
+      air_temperature: [-5.0, 60.0],
+      humidity: [0.0, 100.0],
+    };
+    const dryCompounds = modelExport?.dry_compounds || ["SOFT", "MEDIUM", "HARD"];
+    const cleaned = {};
+
+    for (const col of ["tyre_age", "lap_number", "track_temperature", "air_temperature", "humidity"]) {
+      const raw = payload[col];
+      if (raw === undefined || raw === null || raw === "") {
+        throw new Error(`Missing required numeric field '${col}'.`);
+      }
+      const val = Number(raw);
+      if (typeof raw === "boolean" || Number.isNaN(val)) {
+        throw new Error(`Field '${col}' must be a number, got ${JSON.stringify(raw)}.`);
+      }
+      if (!Number.isFinite(val)) {
+        throw new Error(`Field '${col}' must be finite (got ${val}).`);
+      }
+      const [lo, hi] = bounds[col];
+      if (val < lo || val > hi) {
+        throw new Error(`Field '${col}'=${val} is outside valid physical range [${lo}, ${hi}].`);
+      }
+      if (col === "tyre_age" || col === "lap_number") {
+        if (Math.abs(val - Math.round(val)) > 1e-9) {
+          throw new Error(`Field '${col}' must be a whole integer (got ${val}).`);
+        }
+        cleaned[col] = Math.round(val);
+      } else {
+        cleaned[col] = val;
+      }
+    }
+
+    const compound = String(payload.compound ?? "").trim().toUpperCase();
+    if (!dryCompounds.includes(compound)) {
+      throw new Error(`Field 'compound' must be one of ${JSON.stringify(dryCompounds)}, got ${JSON.stringify(payload.compound)}.`);
+    }
+    cleaned.compound = compound;
+
+    const circuit = String(payload.circuit ?? "").trim();
+    if (!circuit) {
+      throw new Error("Field 'circuit' must be a non-empty string.");
+    }
+    cleaned.circuit = circuit;
+    return cleaned;
+  }
+
+  function predictInBrowser(payload, modelExport) {
+    if (!modelExport || !modelExport.layers) {
+      throw new Error("Browser model export (data/model_export.json) is not available.");
+    }
+    const cleaned = validateLapInputJs(payload, modelExport);
+    const vec = [];
+
+    for (const num of modelExport.numeric || []) {
+      const raw = cleaned[num.name];
+      const v = (raw === undefined || raw === null || Number.isNaN(Number(raw))) ? num.median : Number(raw);
+      vec.push((v - num.mean) / num.scale);
+    }
+
+    for (const cat of modelExport.categorical || []) {
+      const raw = cleaned[cat.name];
+      const v = (raw === undefined || raw === null || String(raw).trim() === "") ? cat.fill_value : String(raw);
+      for (const category of cat.categories) {
+        vec.push(v === category ? 1.0 : 0.0);
+      }
+    }
+
+    let cur = vec;
+    for (const layer of modelExport.layers) {
+      if (layer.type === "Linear") {
+        const next = new Array(layer.out_features);
+        for (let i = 0; i < layer.out_features; i++) {
+          let sum = layer.bias[i];
+          const wRow = layer.weight[i];
+          for (let j = 0; j < layer.in_features; j++) {
+            sum += wRow[j] * cur[j];
+          }
+          next[i] = sum;
+        }
+        cur = next;
+      } else if (layer.type === "ReLU") {
+        for (let i = 0; i < cur.length; i++) {
+          if (cur[i] < 0) cur[i] = 0;
+        }
+      }
+    }
+
+    return {
+      predicted_delta_s: Number(cur[0].toFixed(4)),
+      run_id: modelExport.run_id,
+      input: cleaned,
+      in_browser: true,
+      note: "Predicted fuel-adjusted lap time delta vs driver median (s). What-if estimate, not a race forecast.",
+    };
+  }
+
   // ---- TAB 7: Predict ---------------------------------------------------------
   function renderPredict(main) {
     const dc = state.data.degradation || {};
@@ -1341,8 +1445,9 @@
            <div class="muted">Predicted delta_s (what-if, not a forecast)</div>
            <div class="big">${fmt(state.lastPredictResult.predicted_delta_s, 4)} s</div>
            <div class="muted">Run <code>${esc(state.lastPredictResult.run_id)}</code> · ${esc(state.lastPredictResult.note)}</div>
+           ${state.lastPredictResult.in_browser ? `<div style="margin-top:6px;"><span class="badge ok" data-ref="browser_predict_note" tabindex="0">computed in your browser</span></div>` : ""}
          </div>`
-      : `<div class="predict-out muted">Submit the form above to call <code>POST /api/predict</code>. ${state.apiLive ? "Live server connected." : "Static preview mode: start <code>python -m src.server</code> for live predictions."}</div>`;
+      : `<div class="predict-out muted">Submit the form above to predict <code>delta_s</code>. ${state.apiLive ? "Live server connected." : "Static mode: predictions run directly in your browser."}</div>`;
 
     main.innerHTML = `
       <div class="page-head">
@@ -1387,17 +1492,30 @@
     const submitPayload = async (payload) => {
       state.lastPredictError = null;
       state.lastPredictResult = null;
+      let useBrowserFallback = false;
       try {
         const res = await fetch("/api/predict", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
         });
-        const json = await res.json();
-        if (!res.ok) state.lastPredictError = `HTTP ${res.status}: ${json.error || "Request failed"}`;
-        else state.lastPredictResult = json;
-      } catch (err) {
-        state.lastPredictError = `Server unreachable (run python -m src.server): ${err.message}`;
+        if (res.status === 404 || res.status === 405 || res.status === 501) {
+          useBrowserFallback = true;
+        } else {
+          const json = await res.json();
+          if (!res.ok) state.lastPredictError = `HTTP ${res.status}: ${json.error || "Request failed"}`;
+          else state.lastPredictResult = json;
+        }
+      } catch (_err) {
+        useBrowserFallback = true;
+      }
+
+      if (useBrowserFallback) {
+        try {
+          state.lastPredictResult = predictInBrowser(payload, state.data.modelExport);
+        } catch (valErr) {
+          state.lastPredictError = valErr.message;
+        }
       }
       renderPredict(main);
     };
@@ -1602,7 +1720,7 @@
 
   async function boot() {
     bindExplanations();
-    const [summary, dataQuality, modelInfo, training, tuning, mlflowRuns, results, degradation, explain, codeMap, status] =
+    const [summary, dataQuality, modelInfo, training, tuning, mlflowRuns, results, degradation, explain, codeMap, modelExport, status] =
       await Promise.all([
         fetchJson("data/summary.json", {}),
         fetchJson("data/data_quality.json", {}),
@@ -1614,10 +1732,11 @@
         fetchJson("data/degradation_curves.json", {}),
         fetchJson("data/explain.json", {}),
         fetchJson("data/code_map.json", { glossary: {} }),
+        fetchJson("data/model_export.json", null),
         fetchJson("/api/status", null),
       ]);
 
-    state.data = { summary, dataQuality, modelInfo, training, tuning, mlflowRuns, results, degradation, explain, codeMap };
+    state.data = { summary, dataQuality, modelInfo, training, tuning, mlflowRuns, results, degradation, explain, codeMap, modelExport };
     if (status && status.ok) {
       state.apiLive = true;
       state.apiModelAvailable = !!status.model_available;

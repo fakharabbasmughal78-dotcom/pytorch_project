@@ -579,4 +579,25 @@ GLOSSARY: dict[str, dict] = {
         "limitation": "Circuits unseen during training fall back to an all-zero one-hot vector.",
         "ref": "src/export_results.py:build_degradation_curves",
     },
+    "export_model_js": {
+        "title": "In-Browser Model Export",
+        "description": "Exports the best MLflow model's Linear weights, ReLU activations, and train-only preprocessor stats to model_export.json.",
+        "why": "Allows the Predict tab to run exact inference in pure JavaScript on static hosts (e.g. Vercel) without a Python server.",
+        "formula": "z = (x - mean)/scale;  h = ReLU(W*x + b);  y_hat = W_out*h + b_out",
+        "symbols": {
+            "W, b": "Exported Linear layer weight matrix and bias vector",
+            "ReLU": "max(0, x); Dropout is ignored in eval mode",
+        },
+        "limitation": "Static snapshot of the winning run; re-run export_model_js.py after retraining.",
+        "ref": "src/export_model_js.py:export_model_for_browser",
+    },
+    "browser_predict_note": {
+        "title": "Computed in Browser (Static Fallback)",
+        "description": "When /api/predict is unreachable on a static host, app.js runs the exact exported preprocessor and MLP forward pass in JavaScript.",
+        "why": "Keeps the Predict tab fully functional on Vercel or GitHub Pages without requiring a live Python backend.",
+        "formula": "y_hat_js = forward(preprocess_js(input, model_export.json))",
+        "symbols": {"model_export.json": "Exported weights, biases, medians, means, scales, and categories"},
+        "limitation": "Uses float64 JS numbers vs float32 PyTorch tensors (max difference < 1e-4 s).",
+        "ref": "src/export_model_js.py:export_model_for_browser",
+    },
 }
