@@ -248,9 +248,10 @@ def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.M
 
     exp_id = setup_mlflow()
     git_commit = get_git_commit()
+    dataset_version = config.get_dataset_version()
     common_tags = {
         "model_type": "TyreMLP",
-        "dataset_version": config.DATASET_VERSION,
+        "dataset_version": dataset_version,
         "git_commit": git_commit,
         "seed": str(config.SEED),
     }
@@ -428,7 +429,7 @@ def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.M
                 "baseline": meta["baseline"],
                 "param_importances": importances,
                 "git_commit": git_commit,
-                "dataset_version": config.DATASET_VERSION,
+                "dataset_version": dataset_version,
                 "trials": trial_records,
             }
             config.TUNING_SUMMARY_PATH.write_text(json.dumps(summary, indent=2), encoding="utf-8")

@@ -12,6 +12,7 @@
     { id: "predict", label: "Predict" },
     { id: "explain", label: "Explain" },
     { id: "quality", label: "Data quality" },
+    { id: "update", label: "Update" },
   ];
 
   const COLORS = {
@@ -1634,6 +1635,74 @@
     registerChartCard(ruleSpec);
   }
 
+  // ---- TAB 10: Update (Local-only) --------------------------------------------
+  function renderUpdate(main) {
+    const isLocalHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    const upd = state.data.updateStatus;
+    const canRun = isLocalHost && upd && !upd.error;
+
+    if (!canRun) {
+      main.innerHTML = `
+        <div class="page-head">
+          <h2>Local Pipeline Update</h2>
+          <p class="muted" data-ref="update_pipeline" tabindex="0">Updates run on the local server only.</p>
+        </div>
+        <div class="callout warn" data-ref="update_pipeline" tabindex="0">
+          Updates run on the local server only. Start <code>python -m src.server</code> on <code>127.0.0.1</code> to trigger <code>scripts/update_all.ps1</code>.
+        </div>`;
+      return;
+    }
+
+    const summary = upd.last_summary;
+    main.innerHTML = `
+      <div class="page-head">
+        <h2>Local Pipeline Update</h2>
+        <p class="muted" data-ref="update_pipeline" tabindex="0">Runs Project 1's OpenF1 loader, rebuilds the dataset, retunes 30 trials, evaluates once, and exports JSONs.</p>
+        <div class="pills">
+          <span class="badge ${upd.running ? "warn" : "ok"}" data-ref="update_status" tabindex="0">${upd.running ? "running" : "idle"}</span>
+          <span class="badge" data-ref="update_status" tabindex="0">step: ${esc(upd.current_step)}</span>
+          ${upd.cooldown_remaining_s > 0 ? `<span class="badge warn">cooldown ${upd.cooldown_remaining_s}s</span>` : ""}
+        </div>
+      </div>
+      <div class="card wide">
+        <header><h2 data-ref="update_button" tabindex="0">Run scripts/update_all.ps1</h2></header>
+        <div class="toolbar">
+          ${upd.requires_key ? `<input id="upd-key" type="password" placeholder="UPDATE_KEY password" data-ref="update_button">` : ""}
+          <button type="button" class="primary" id="upd-run-btn" ${upd.running ? "disabled" : ""} data-ref="update_button">
+            ${upd.running ? "Update running..." : "Run Update"}
+          </button>
+          <button type="button" class="small" id="upd-refresh-btn" data-ref="update_status">Refresh status</button>
+        </div>
+        ${state.updateError ? `<div class="predict-out err">${esc(state.updateError)}</div>` : ""}
+        ${summary ? `
+          <div class="callout">
+            <b>Last run:</b> exit=${summary.exit_code} · old test MAE=${fmt(summary.old_test_mae, 4)} s · new test MAE=${fmt(summary.new_test_mae, 4)} s
+          </div>` : ""}
+        <h3>Log tail</h3>
+        <pre class="pin-code" data-ref="update_status" tabindex="0">${esc((upd.log_tail || []).join("\n") || "No log output yet.")}</pre>
+      </div>`;
+
+    $("#upd-run-btn").onclick = async () => {
+      state.updateError = null;
+      const keyEl = $("#upd-key");
+      const headers = { "Content-Type": "application/json" };
+      if (keyEl && keyEl.value) headers["X-Update-Key"] = keyEl.value;
+      try {
+        const res = await fetch("/api/update", { method: "POST", headers, body: JSON.stringify({}) });
+        const json = await res.json();
+        if (!res.ok) state.updateError = `HTTP ${res.status}: ${json.error || "Failed"}`;
+        else state.data.updateStatus = json.status;
+      } catch (err) {
+        state.updateError = err.message;
+      }
+      renderUpdate(main);
+    };
+    $("#upd-refresh-btn").onclick = async () => {
+      state.data.updateStatus = await fetchJson("/api/update/status", null);
+      renderUpdate(main);
+    };
+  }
+
   // ---- tab rendering & boot ---------------------------------------------------
   function renderTabs() {
     const nav = $("#tabs");
@@ -1662,6 +1731,7 @@
     else if (state.tab === "predict") renderPredict(main);
     else if (state.tab === "explain") renderExplain(main);
     else if (state.tab === "quality") renderQuality(main);
+    else if (state.tab === "update") renderUpdate(main);
   }
 
   function populateSelectors() {
@@ -1720,7 +1790,7 @@
 
   async function boot() {
     bindExplanations();
-    const [summary, dataQuality, modelInfo, training, tuning, mlflowRuns, results, degradation, explain, codeMap, modelExport, status] =
+    const [summary, dataQuality, modelInfo, training, tuning, mlflowRuns, results, degradation, explain, codeMap, modelExport, status, updateStatus] =
       await Promise.all([
         fetchJson("data/summary.json", {}),
         fetchJson("data/data_quality.json", {}),
@@ -1734,9 +1804,10 @@
         fetchJson("data/code_map.json", { glossary: {} }),
         fetchJson("data/model_export.json", null),
         fetchJson("/api/status", null),
+        fetchJson("/api/update/status", null),
       ]);
 
-    state.data = { summary, dataQuality, modelInfo, training, tuning, mlflowRuns, results, degradation, explain, codeMap, modelExport };
+    state.data = { summary, dataQuality, modelInfo, training, tuning, mlflowRuns, results, degradation, explain, codeMap, modelExport, updateStatus };
     if (status && status.ok) {
       state.apiLive = true;
       state.apiModelAvailable = !!status.model_available;

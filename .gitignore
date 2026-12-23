@@ -8,3 +8,5 @@ outputs/*.png
 .env
 data/f1.db
 data/*.csv
+data/backup/
+logs/

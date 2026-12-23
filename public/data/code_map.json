@@ -60,8 +60,8 @@
       "abs_path": "C:/pytorch_project/src/build_dataset.py",
       "name": "_to_bool",
       "kind": "function",
-      "start_line": 27,
-      "end_line": 32,
+      "start_line": 28,
+      "end_line": 33,
       "signature": "_to_bool(series)",
       "docstring": "Parse SQLite TEXT/numeric boolean values reliably.",
       "snippet": "def _to_bool(series: pd.Series) -> pd.Series:\n    \"\"\"Parse SQLite TEXT/numeric boolean values reliably.\"\"\"\n    if pd.api.types.is_bool_dtype(series):\n        return series.fillna(False)\n    s = series.astype(str).str.strip().str.lower()\n    return s.isin({\"1\", \"1.0\", \"true\", \"t\", \"yes\"})"
@@ -71,8 +71,8 @@
       "abs_path": "C:/pytorch_project/src/build_dataset.py",
       "name": "load_tables",
       "kind": "function",
-      "start_line": 35,
-      "end_line": 47,
+      "start_line": 36,
+      "end_line": 48,
       "signature": "load_tables(db_path)",
       "docstring": "Read validated tables from data/f1.db in read-only mode.",
       "snippet": "def load_tables(db_path: Path) -> dict[str, pd.DataFrame]:\n    \"\"\"Read validated tables from data/f1.db in read-only mode.\"\"\"\n    if not db_path.exists():\n        raise FileNotFoundError(f\"Database not found at {db_path}\")\n    uri = f\"file:{db_path.as_posix()}?mode=ro\"\n    con = sqlite3.connect(uri, uri=True)\n    try:\n        tables = {}\n        for name in (\"sessions\", \"laps\", \"stints\", \"pit\", \"weather\", \"drivers\", \"counts\", \"rejected\"):\n            tables[name] = pd.read_sql_query(f'SELECT * FROM \"{name}\"', con)\n        return tables\n    finally:\n        con.close()"
@@ -82,8 +82,8 @@
       "abs_path": "C:/pytorch_project/src/build_dataset.py",
       "name": "_cast_tables",
       "kind": "function",
-      "start_line": 50,
-      "end_line": 94,
+      "start_line": 51,
+      "end_line": 95,
       "signature": "_cast_tables(raw)",
       "docstring": "Convert SQLite TEXT columns into proper numeric, bool, and datetime types.",
       "snippet": "def _cast_tables(raw: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:\n    \"\"\"Convert SQLite TEXT columns into proper numeric, bool, and datetime types.\"\"\"\n    sessions = raw[\"sessions\"].copy()\n    sessions[\"session_key\"] = pd.to_numeric(sessions[\"session_key\"], errors=\"raise\").astype(int)\n    sessions[\"year\"] = pd.to_numeric(sessions[\"year\"], errors=\"raise\").astype(int)\n\n    laps = raw[\"laps\"].copy()\n    for col in (\"session_key\", \"driver_number\", \"lap_number\"):\n        laps[col] = pd.to_numeric(laps[col], errors=\"coerce\").astype(\"Int64\")\n    laps[\"lap_duration\"] = pd.to_numeric(laps[\"lap_duration\"], errors=\"coerce\")\n    laps[\"is_pit_out_lap\"] = _to_bool(laps[\"is_pit_out_lap\"])\n    laps[\"t_start\"] = pd.to_datetime(laps[\"date_start\"], utc=True, format=\"ISO8601\", errors=\"coerce\")\n\n    stints = raw[\"stints\"].copy()\n    for col in (\"session_key\", \"driver_number\", \"stint_number\", \"lap_start\", \"lap_end\"):"
@@ -93,8 +93,8 @@
       "abs_path": "C:/pytorch_project/src/build_dataset.py",
       "name": "join_stints",
       "kind": "function",
-      "start_line": 97,
-      "end_line": 109,
+      "start_line": 98,
+      "end_line": 110,
       "signature": "join_stints(laps, stints)",
       "docstring": "Attach stint_number, compound, and tyre_age to each lap.",
       "snippet": "def join_stints(laps: pd.DataFrame, stints: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Attach stint_number, compound, and tyre_age to each lap.\"\"\"\n    merged = laps.merge(\n        stints[[\"session_key\", \"driver_number\", \"stint_number\", \"compound\", \"lap_start\", \"lap_end\", \"tyre_age_at_start\"]],\n        on=[\"session_key\", \"driver_number\"],\n        how=\"left\",\n    )\n    in_stint = (merged[\"lap_number\"] >= merged[\"lap_start\"]) & (merged[\"lap_number\"] <= merged[\"lap_end\"])\n    matched = merged[in_stint].copy()\n    matched[\"tyre_age\"] = matched[\"tyre_age_at_start\"] + matched[\"lap_number\"] - matched[\"lap_start\"] + 1\n    matched = matched.drop_duplicates([\"session_key\", \"driver_number\", \"lap_number\"])\n    cols = [\"session_key\", \"driver_number\", \"lap_number\", \"stint_number\", \"compound\", \"tyre_age\"]\n    return laps.merge(matched[cols], on=[\"session_key\", \"driver_number\", \"lap_number\"], how=\"left\")"
@@ -104,8 +104,8 @@
       "abs_path": "C:/pytorch_project/src/build_dataset.py",
       "name": "join_earlier_weather",
       "kind": "function",
-      "start_line": 112,
-      "end_line": 135,
+      "start_line": 113,
+      "end_line": 136,
       "signature": "join_earlier_weather(laps, weather)",
       "docstring": "Attach the nearest EARLIER weather sample inside the same session_key.",
       "snippet": "def join_earlier_weather(laps: pd.DataFrame, weather: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Attach the nearest EARLIER weather sample inside the same session_key.\"\"\"\n    wx = weather.dropna(subset=[\"session_key\", \"w_time\"]).copy()\n    wx[\"session_key\"] = wx[\"session_key\"].astype(int)\n    wx = wx.sort_values([\"w_time\", \"session_key\"]).reset_index(drop=True)\n    wx_cols = [\"session_key\", \"w_time\", \"track_temperature\", \"air_temperature\", \"humidity\", \"rainfall\"]\n\n    has_t = laps[\"t_start\"].notna()\n    left = laps[has_t].copy()\n    left[\"session_key\"] = left[\"session_key\"].astype(int)\n    left = left.sort_values([\"t_start\", \"session_key\"])\n    joined = pd.merge_asof(\n        left,\n        wx[wx_cols],\n        left_on=\"t_start\","
@@ -115,8 +115,8 @@
       "abs_path": "C:/pytorch_project/src/build_dataset.py",
       "name": "build_lap_table",
       "kind": "function",
-      "start_line": 138,
-      "end_line": 328,
+      "start_line": 139,
+      "end_line": 334,
       "signature": "build_lap_table(db_path=config.DB_PATH)",
       "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
       "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
@@ -126,8 +126,8 @@
       "abs_path": "C:/pytorch_project/src/build_dataset.py",
       "name": "write_schema_md",
       "kind": "function",
-      "start_line": 331,
-      "end_line": 408,
+      "start_line": 337,
+      "end_line": 414,
       "signature": "write_schema_md(stats, path)",
       "docstring": "Write human-readable schema documentation to data/lap_table_schema.md.",
       "snippet": "def write_schema_md(stats: dict, path: Path) -> None:\n    \"\"\"Write human-readable schema documentation to data/lap_table_schema.md.\"\"\"\n    role_map = {\n        \"session_key\": \"Group key (one race) \u2014 used for GroupShuffleSplit\",\n        \"year\": \"Metadata (season)\",\n        \"meeting_name\": \"Metadata (Grand Prix name)\",\n        \"circuit\": \"Categorical feature\",\n        \"country\": \"Metadata\",\n        \"session_date_start\": \"Metadata (UTC race start)\",\n        \"driver_number\": \"Metadata (driver car number)\",\n        \"driver_code\": \"Metadata (3-letter acronym)\",\n        \"team_name\": \"Metadata\",\n        \"lap_number\": \"Numeric feature (also used in fuel correction)\",\n        \"stint_number\": \"Metadata (stint index in race)\",\n        \"compound\": \"Categorical feature (SOFT, MEDIUM, HARD)\","
@@ -137,11 +137,22 @@
       "abs_path": "C:/pytorch_project/src/build_dataset.py",
       "name": "main",
       "kind": "function",
-      "start_line": 411,
-      "end_line": 432,
+      "start_line": 417,
+      "end_line": 448,
       "signature": "main()",
       "docstring": "",
-      "snippet": "def main() -> None:\n    df, stats = build_lap_table(config.DB_PATH)\n    config.DATA_DIR.mkdir(parents=True, exist_ok=True)\n    df.to_csv(config.LAP_TABLE_PATH, index=False)\n    write_schema_md(stats, config.SCHEMA_PATH)\n    config.BUILD_STATS_PATH.write_text(json.dumps(stats, indent=2), encoding=\"utf-8\")\n\n    print(\"=== Dataset Build Complete ===\")\n    print(f\"DB laps received (Race sessions): {stats['db_laps_received']}\")\n    print(f\"DB validation rejected:           {stats['db_laps_rejected_validation']}\")\n    print(f\"Validated Race laps:              {stats['validated_race_laps']}\")\n    print(\"Rows removed per cleaning rule:\")\n    for rule, cnt in stats[\"removed_per_rule\"].items():\n        print(f\"  {rule:30s} {cnt}\")\n    print(f\"Final rows:   {stats['final_rows']}\")"
+      "snippet": "def main() -> None:\n    prev_races = None\n    if config.BUILD_STATS_PATH.exists():\n        try:\n            prev_races = int(json.loads(config.BUILD_STATS_PATH.read_text(encoding=\"utf-8\")).get(\"races\", 0))\n        except Exception:\n            prev_races = None\n\n    df, stats = build_lap_table(config.DB_PATH)\n    config.DATA_DIR.mkdir(parents=True, exist_ok=True)\n    df.to_csv(config.LAP_TABLE_PATH, index=False)\n    write_schema_md(stats, config.SCHEMA_PATH)\n    config.BUILD_STATS_PATH.write_text(json.dumps(stats, indent=2), encoding=\"utf-8\")\n\n    new_races = (stats[\"races\"] - prev_races) if prev_races is not None else stats[\"races\"]"
+    },
+    "src/config.py:get_dataset_version": {
+      "file": "src/config.py",
+      "abs_path": "C:/pytorch_project/src/config.py",
+      "name": "get_dataset_version",
+      "kind": "function",
+      "start_line": 44,
+      "end_line": 55,
+      "signature": "get_dataset_version()",
+      "docstring": "Return dynamic dataset_version (date + row count + race count) from build_stats.json.",
+      "snippet": "def get_dataset_version() -> str:\n    \"\"\"Return dynamic dataset_version (date + row count + race count) from build_stats.json.\"\"\"\n    if BUILD_STATS_PATH.exists():\n        try:\n            stats = json.loads(BUILD_STATS_PATH.read_text(encoding=\"utf-8\"))\n            if \"dataset_version\" in stats and stats[\"dataset_version\"] != DATASET_VERSION:\n                return str(stats[\"dataset_version\"])\n            today = datetime.now(timezone.utc).strftime(\"%Y-%m-%d\")\n            return f\"{today}_{stats.get('final_rows', 0)}rows_{stats.get('races', 0)}races\"\n        except Exception:\n            pass\n    return DATASET_VERSION"
     },
     "src/data.py:seed_everything": {
       "file": "src/data.py",
@@ -308,35 +319,57 @@
       "docstring": "End-to-end leak-free data preparation:\n  split first -> fit preprocessor on train only -> transform all splits.\nReturns (splits_arrays, preprocessor, metadata).",
       "snippet": "def prepare_data(\n    save_artifacts: bool = True,\n) -> tuple[dict, ColumnTransformer, dict]:\n    \"\"\"\n    End-to-end leak-free data preparation:\n      split first -> fit preprocessor on train only -> transform all splits.\n    Returns (splits_arrays, preprocessor, metadata).\n    \"\"\"\n    seed_everything(config.SEED)\n    df = load_lap_table()\n    train_df, val_df, test_df = split_races(df)\n    split_summary = summarize_splits(train_df, val_df, test_df)\n\n    print(\n        f\"Race split (GroupShuffleSplit on {config.GROUP_COL}, seed={config.SEED}): \""
     },
+    "src/db_stats.py:count_race_sessions": {
+      "file": "src/db_stats.py",
+      "abs_path": "C:/pytorch_project/src/db_stats.py",
+      "name": "count_race_sessions",
+      "kind": "function",
+      "start_line": 14,
+      "end_line": 28,
+      "signature": "count_race_sessions(db_path)",
+      "docstring": "Count distinct Race session_keys in a validated f1.db (read-only).",
+      "snippet": "def count_race_sessions(db_path: Path) -> int:\n    \"\"\"Count distinct Race session_keys in a validated f1.db (read-only).\"\"\"\n    if not db_path.exists():\n        return 0\n    uri = f\"file:{db_path.as_posix()}?mode=ro\"\n    con = sqlite3.connect(uri, uri=True)\n    try:\n        cur = con.execute(\n            \"SELECT COUNT(DISTINCT session_key) FROM sessions WHERE session_name = ?\",\n            (config.SESSION_TYPE,),\n        )\n        row = cur.fetchone()\n        return int(row[0]) if row and row[0] is not None else 0\n    finally:\n        con.close()"
+    },
+    "src/db_stats.py:main": {
+      "file": "src/db_stats.py",
+      "abs_path": "C:/pytorch_project/src/db_stats.py",
+      "name": "main",
+      "kind": "function",
+      "start_line": 31,
+      "end_line": 41,
+      "signature": "main()",
+      "docstring": "",
+      "snippet": "def main() -> None:\n    parser = argparse.ArgumentParser(description=\"Count Race sessions in an f1.db file.\")\n    parser.add_argument(\"db_path\", type=Path, help=\"Path to SQLite f1.db\")\n    parser.add_argument(\"--json\", action=\"store_true\", help=\"Print JSON output.\")\n    args = parser.parse_args()\n\n    count = count_race_sessions(args.db_path)\n    if args.json:\n        print(json.dumps({\"db_path\": str(args.db_path), \"race_sessions\": count}))\n    else:\n        print(count)"
+    },
     "src/evaluate.py:check_test_guard": {
       "file": "src/evaluate.py",
       "abs_path": "C:/pytorch_project/src/evaluate.py",
       "name": "check_test_guard",
       "kind": "function",
       "start_line": 29,
-      "end_line": 37,
-      "signature": "check_test_guard(guard_path=config.TEST_GUARD_PATH)",
-      "docstring": "Raise RuntimeError if the test set has already been evaluated.",
-      "snippet": "def check_test_guard(guard_path: Path = config.TEST_GUARD_PATH) -> None:\n    \"\"\"Raise RuntimeError if the test set has already been evaluated.\"\"\"\n    if guard_path.exists():\n        info = json.loads(guard_path.read_text(encoding=\"utf-8\"))\n        raise RuntimeError(\n            f\"Test set was already evaluated in MLflow run {info.get('run_id')} \"\n            f\"at {info.get('timestamp')}. Refusing to touch the test set a second time. \"\n            f\"Delete {guard_path} only if intentionally resetting the entire experiment.\"\n        )"
+      "end_line": 47,
+      "signature": "check_test_guard(guard_path=config.TEST_GUARD_PATH, best_run_id=None, dataset_version=None)",
+      "docstring": "Raise RuntimeError if this (best_run_id, dataset_version) has already been evaluated.\nAllows evaluating a new dataset version or new tuning run once.",
+      "snippet": "def check_test_guard(\n    guard_path: Path = config.TEST_GUARD_PATH,\n    best_run_id: str | None = None,\n    dataset_version: str | None = None,\n) -> None:\n    \"\"\"\n    Raise RuntimeError if this (best_run_id, dataset_version) has already been evaluated.\n    Allows evaluating a new dataset version or new tuning run once.\n    \"\"\"\n    if guard_path.exists():\n        info = json.loads(guard_path.read_text(encoding=\"utf-8\"))\n        same_run = best_run_id is None or info.get(\"best_run_id\") == best_run_id\n        same_ds = dataset_version is None or info.get(\"dataset_version\") == dataset_version\n        if same_run and same_ds:\n            raise RuntimeError("
     },
     "src/evaluate.py:write_test_guard": {
       "file": "src/evaluate.py",
       "abs_path": "C:/pytorch_project/src/evaluate.py",
       "name": "write_test_guard",
       "kind": "function",
-      "start_line": 40,
-      "end_line": 52,
-      "signature": "write_test_guard(run_id, best_run_id, guard_path=config.TEST_GUARD_PATH)",
+      "start_line": 50,
+      "end_line": 64,
+      "signature": "write_test_guard(run_id, best_run_id, guard_path=config.TEST_GUARD_PATH, dataset_version=None)",
       "docstring": "Record that the single permitted test-set evaluation has occurred.",
-      "snippet": "def write_test_guard(\n    run_id: str,\n    best_run_id: str,\n    guard_path: Path = config.TEST_GUARD_PATH,\n) -> None:\n    \"\"\"Record that the single permitted test-set evaluation has occurred.\"\"\"\n    guard_path.parent.mkdir(parents=True, exist_ok=True)\n    payload = {\n        \"run_id\": run_id,\n        \"best_run_id\": best_run_id,\n        \"timestamp\": datetime.now(timezone.utc).isoformat(),\n    }\n    guard_path.write_text(json.dumps(payload, indent=2), encoding=\"utf-8\")"
+      "snippet": "def write_test_guard(\n    run_id: str,\n    best_run_id: str,\n    guard_path: Path = config.TEST_GUARD_PATH,\n    dataset_version: str | None = None,\n) -> None:\n    \"\"\"Record that the single permitted test-set evaluation has occurred.\"\"\"\n    guard_path.parent.mkdir(parents=True, exist_ok=True)\n    payload = {\n        \"run_id\": run_id,\n        \"best_run_id\": best_run_id,\n        \"dataset_version\": dataset_version or config.get_dataset_version(),\n        \"timestamp\": datetime.now(timezone.utc).isoformat(),\n    }\n    guard_path.write_text(json.dumps(payload, indent=2), encoding=\"utf-8\")"
     },
     "src/evaluate.py:find_best_run_id": {
       "file": "src/evaluate.py",
       "abs_path": "C:/pytorch_project/src/evaluate.py",
       "name": "find_best_run_id",
       "kind": "function",
-      "start_line": 55,
-      "end_line": 77,
+      "start_line": 67,
+      "end_line": 89,
       "signature": "find_best_run_id()",
       "docstring": "Find the best tuned run (lowest best_val_mae tagged as best trial).",
       "snippet": "def find_best_run_id() -> str:\n    \"\"\"Find the best tuned run (lowest best_val_mae tagged as best trial).\"\"\"\n    setup_mlflow()\n    exp = mlflow.get_experiment_by_name(config.MLFLOW_EXPERIMENT)\n    if exp is None:\n        raise FileNotFoundError(f\"MLflow experiment '{config.MLFLOW_EXPERIMENT}' not found.\")\n\n    runs = mlflow.search_runs(\n        experiment_ids=[exp.experiment_id],\n        filter_string=\"tags.is_best_trial = 'true'\",\n        order_by=[\"metrics.best_val_mae ASC\"],\n        max_results=1,\n    )\n    if runs.empty:\n        runs = mlflow.search_runs("
@@ -346,8 +379,8 @@
       "abs_path": "C:/pytorch_project/src/evaluate.py",
       "name": "plot_pred_vs_actual",
       "kind": "function",
-      "start_line": 80,
-      "end_line": 107,
+      "start_line": 92,
+      "end_line": 119,
       "signature": "plot_pred_vs_actual(y_true, y_pred, save_path)",
       "docstring": "Save predicted-vs-actual scatter plot on test laps.",
       "snippet": "def plot_pred_vs_actual(y_true: np.ndarray, y_pred: np.ndarray, save_path: Path) -> Path:\n    \"\"\"Save predicted-vs-actual scatter plot on test laps.\"\"\"\n    rng = np.random.default_rng(config.SEED)\n    n = len(y_true)\n    idx = rng.choice(n, size=min(n, 4000), replace=False)\n\n    fig, ax = plt.subplots(figsize=(6.4, 5.4), facecolor=\"#171a21\")\n    ax.set_facecolor(\"#171a21\")\n    ax.scatter(y_true[idx], y_pred[idx], s=8, alpha=0.45, color=\"#56B4E9\", edgecolors=\"none\", label=\"Test laps (sample)\")\n    lo = float(np.quantile(y_true, 0.005))\n    hi = float(np.quantile(y_true, 0.995))\n    ax.plot([lo, hi], [lo, hi], color=\"#e10600\", linestyle=\"--\", linewidth=1.6, label=\"Perfect (y = x)\")\n    ax.set_xlim(lo, hi)\n    ax.set_ylim(min(lo, float(y_pred.min()) - 0.2), max(hi, float(y_pred.max()) + 0.2))\n    ax.set_title(\"Predicted vs Actual delta_s (Test Set)\", color=\"#e8eaf0\")"
@@ -357,8 +390,8 @@
       "abs_path": "C:/pytorch_project/src/evaluate.py",
       "name": "plot_residuals",
       "kind": "function",
-      "start_line": 110,
-      "end_line": 132,
+      "start_line": 122,
+      "end_line": 144,
       "signature": "plot_residuals(residuals, save_path)",
       "docstring": "Save residual histogram (prediction - actual) on test laps.",
       "snippet": "def plot_residuals(residuals: np.ndarray, save_path: Path) -> Path:\n    \"\"\"Save residual histogram (prediction - actual) on test laps.\"\"\"\n    lo, hi = np.quantile(residuals, [0.005, 0.995])\n    clipped = residuals[(residuals >= lo) & (residuals <= hi)]\n\n    fig, ax = plt.subplots(figsize=(6.8, 4.4), facecolor=\"#171a21\")\n    ax.set_facecolor(\"#171a21\")\n    ax.hist(clipped, bins=50, color=\"#E69F00\", edgecolor=\"#171a21\", alpha=0.9)\n    ax.axvline(0.0, color=\"#e10600\", linestyle=\"--\", linewidth=1.6, label=\"Zero error\")\n    ax.set_title(\"Residual Distribution (pred - actual, Test Set)\", color=\"#e8eaf0\")\n    ax.set_xlabel(\"Residual (s)\", color=\"#98a0b3\")\n    ax.set_ylabel(\"Lap count\", color=\"#98a0b3\")\n    ax.tick_params(colors=\"#98a0b3\")\n    for spine in ax.spines.values():\n        spine.set_color(\"#2a2f3a\")"
@@ -368,8 +401,8 @@
       "abs_path": "C:/pytorch_project/src/evaluate.py",
       "name": "_error_breakdowns",
       "kind": "function",
-      "start_line": 135,
-      "end_line": 167,
+      "start_line": 147,
+      "end_line": 179,
       "signature": "_error_breakdowns(test_df, y_true, y_pred)",
       "docstring": "Compute MAE and RMSE grouped by tyre compound and tyre age bucket.",
       "snippet": "def _error_breakdowns(test_df: pd.DataFrame, y_true: np.ndarray, y_pred: np.ndarray) -> tuple[list[dict], list[dict]]:\n    \"\"\"Compute MAE and RMSE grouped by tyre compound and tyre age bucket.\"\"\"\n    work = test_df[[\"compound\", \"tyre_age\"]].copy()\n    work[\"err\"] = y_pred - y_true\n    work[\"abs_err\"] = np.abs(work[\"err\"])\n    work[\"sq_err\"] = work[\"err\"] ** 2\n\n    by_compound = []\n    for comp, grp in work.groupby(\"compound\"):\n        by_compound.append({\n            \"compound\": str(comp),\n            \"n\": int(len(grp)),\n            \"mae\": round(float(grp[\"abs_err\"].mean()), 5),\n            \"rmse\": round(float(np.sqrt(grp[\"sq_err\"].mean())), 5),\n            \"mean_bias\": round(float(grp[\"err\"].mean()), 5),"
@@ -379,19 +412,19 @@
       "abs_path": "C:/pytorch_project/src/evaluate.py",
       "name": "evaluate_once",
       "kind": "function",
-      "start_line": 170,
-      "end_line": 295,
+      "start_line": 182,
+      "end_line": 308,
       "signature": "evaluate_once(best_run_id=None, guard_path=config.TEST_GUARD_PATH)",
-      "docstring": "Load the best MLflow model and evaluate it on TEST exactly once.",
-      "snippet": "def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST_GUARD_PATH) -> dict:\n    \"\"\"Load the best MLflow model and evaluate it on TEST exactly once.\"\"\"\n    check_test_guard(guard_path)\n    seed_everything(config.SEED)\n\n    run_id = best_run_id or find_best_run_id()\n    exp_id = setup_mlflow()\n\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=False)\n    baseline = compute_baseline(arrays[\"y_train\"], arrays[\"y_val\"], arrays[\"y_test\"])\n\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    test_loader = make_test_loader(arrays[\"X_test\"], arrays[\"y_test\"])\n    loss_fn = make_loss_fn()\n    eval_res = evaluate_loader(model, test_loader, loss_fn)"
+      "docstring": "Load the best MLflow model and evaluate it on TEST exactly once per (run, dataset_version).",
+      "snippet": "def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST_GUARD_PATH) -> dict:\n    \"\"\"Load the best MLflow model and evaluate it on TEST exactly once per (run, dataset_version).\"\"\"\n    seed_everything(config.SEED)\n\n    run_id = best_run_id or find_best_run_id()\n    dataset_version = config.get_dataset_version()\n    check_test_guard(guard_path, best_run_id=run_id, dataset_version=dataset_version)\n    exp_id = setup_mlflow()\n\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=False)\n    baseline = compute_baseline(arrays[\"y_train\"], arrays[\"y_val\"], arrays[\"y_test\"])\n\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    test_loader = make_test_loader(arrays[\"X_test\"], arrays[\"y_test\"])\n    loss_fn = make_loss_fn()"
     },
     "src/evaluate.py:main": {
       "file": "src/evaluate.py",
       "abs_path": "C:/pytorch_project/src/evaluate.py",
       "name": "main",
       "kind": "function",
-      "start_line": 298,
-      "end_line": 302,
+      "start_line": 311,
+      "end_line": 315,
       "signature": "main()",
       "docstring": "",
       "snippet": "def main() -> None:\n    parser = argparse.ArgumentParser(description=\"Evaluate best MLflow model on TEST set once.\")\n    parser.add_argument(\"--run-id\", type=str, default=None, help=\"Explicit MLflow run ID to load.\")\n    args = parser.parse_args()\n    evaluate_once(best_run_id=args.run_id)"
@@ -638,24 +671,79 @@
       "docstring": "",
       "snippet": "def main() -> None:\n    parser = argparse.ArgumentParser(description=\"Predict delta_s for one F1 lap from MLflow model.\")\n    parser.add_argument(\"--json\", type=str, default=None, help=\"JSON string describing one lap.\")\n    parser.add_argument(\"--example\", action=\"store_true\", help=\"Run prediction on a valid example lap.\")\n    parser.add_argument(\"--run-id\", type=str, default=None, help=\"Optional MLflow run ID.\")\n    parser.add_argument(\"--tyre-age\", type=int, default=None)\n    parser.add_argument(\"--lap-number\", type=int, default=None)\n    parser.add_argument(\"--track-temperature\", type=float, default=None)\n    parser.add_argument(\"--air-temperature\", type=float, default=None)\n    parser.add_argument(\"--humidity\", type=float, default=None)\n    parser.add_argument(\"--compound\", type=str, default=None)\n    parser.add_argument(\"--circuit\", type=str, default=None)\n    args = parser.parse_args()\n\n    if args.example:"
     },
+    "src/server.py:UpdateManager": {
+      "file": "src/server.py",
+      "abs_path": "C:/pytorch_project/src/server.py",
+      "name": "UpdateManager",
+      "kind": "class",
+      "start_line": 24,
+      "end_line": 120,
+      "signature": "class UpdateManager",
+      "docstring": "Thread-safe manager for local-only scripts/update_all.ps1 execution.",
+      "snippet": "class UpdateManager:\n    \"\"\"Thread-safe manager for local-only scripts/update_all.ps1 execution.\"\"\"\n\n    def __init__(self, script_path: Path | None = None, cooldown_s: int | None = None):\n        self.script_path = script_path or (config.ROOT / \"scripts\" / \"update_all.ps1\")\n        self.cooldown_s = config.UPDATE_COOLDOWN_S if cooldown_s is None else cooldown_s\n        self.lock = threading.Lock()\n        self.running = False\n        self.last_finished_at = 0.0\n        self.current_step = \"idle\"\n        self.log_tail: list[str] = []\n        self.last_summary: dict | None = None\n\n    def status(self) -> dict:\n        with self.lock:"
+    },
+    "src/server.py:UpdateManager.__init__": {
+      "file": "src/server.py",
+      "abs_path": "C:/pytorch_project/src/server.py",
+      "name": "UpdateManager.__init__",
+      "kind": "method",
+      "start_line": 27,
+      "end_line": 35,
+      "signature": "__init__(self, script_path=None, cooldown_s=None)",
+      "docstring": "",
+      "snippet": "    def __init__(self, script_path: Path | None = None, cooldown_s: int | None = None):\n        self.script_path = script_path or (config.ROOT / \"scripts\" / \"update_all.ps1\")\n        self.cooldown_s = config.UPDATE_COOLDOWN_S if cooldown_s is None else cooldown_s\n        self.lock = threading.Lock()\n        self.running = False\n        self.last_finished_at = 0.0\n        self.current_step = \"idle\"\n        self.log_tail: list[str] = []\n        self.last_summary: dict | None = None"
+    },
+    "src/server.py:UpdateManager.status": {
+      "file": "src/server.py",
+      "abs_path": "C:/pytorch_project/src/server.py",
+      "name": "UpdateManager.status",
+      "kind": "method",
+      "start_line": 37,
+      "end_line": 47,
+      "signature": "status(self)",
+      "docstring": "",
+      "snippet": "    def status(self) -> dict:\n        with self.lock:\n            rem = max(0.0, self.cooldown_s - (time.time() - self.last_finished_at)) if self.last_finished_at else 0.0\n            return {\n                \"running\": self.running,\n                \"current_step\": self.current_step,\n                \"log_tail\": list(self.log_tail[-25:]),\n                \"last_summary\": self.last_summary,\n                \"cooldown_remaining_s\": round(rem, 1),\n                \"requires_key\": bool(os.environ.get(\"UPDATE_KEY\")),\n            }"
+    },
+    "src/server.py:UpdateManager.start": {
+      "file": "src/server.py",
+      "abs_path": "C:/pytorch_project/src/server.py",
+      "name": "UpdateManager.start",
+      "kind": "method",
+      "start_line": 49,
+      "end_line": 62,
+      "signature": "start(self, limit=3, trials=30, force=False)",
+      "docstring": "",
+      "snippet": "    def start(self, limit: int = 3, trials: int = 30, force: bool = False) -> tuple[int, dict]:\n        with self.lock:\n            if self.running:\n                return HTTPStatus.CONFLICT, {\"error\": \"An update is already running.\"}\n            if self.last_finished_at and (time.time() - self.last_finished_at) < self.cooldown_s:\n                rem = int(self.cooldown_s - (time.time() - self.last_finished_at)) + 1\n                return HTTPStatus.TOO_MANY_REQUESTS, {\"error\": f\"Update cooldown active. Wait {rem}s.\"}\n            self.running = True\n            self.current_step = \"starting\"\n            self.log_tail = []\n\n        t = threading.Thread(target=self._run_worker, args=(limit, trials, force), daemon=True)\n        t.start()\n        return HTTPStatus.OK, {\"ok\": True, \"message\": \"Update started.\", \"status\": self.status()}"
+    },
+    "src/server.py:UpdateManager._run_worker": {
+      "file": "src/server.py",
+      "abs_path": "C:/pytorch_project/src/server.py",
+      "name": "UpdateManager._run_worker",
+      "kind": "method",
+      "start_line": 64,
+      "end_line": 120,
+      "signature": "_run_worker(self, limit, trials, force)",
+      "docstring": "",
+      "snippet": "    def _run_worker(self, limit: int, trials: int, force: bool) -> None:\n        old_mae = None\n        if config.TEST_RESULTS_PATH.exists():\n            try:\n                old_mae = json.loads(config.TEST_RESULTS_PATH.read_text(encoding=\"utf-8\")).get(\"test_mae\")\n            except Exception:\n                pass\n\n        cmd = [\n            \"powershell\", \"-NoProfile\", \"-ExecutionPolicy\", \"Bypass\",\n            \"-File\", str(self.script_path),\n            \"-Limit\", str(limit),\n            \"-Trials\", str(trials),\n        ]\n        if force:"
+    },
     "src/server.py:make_handler": {
       "file": "src/server.py",
       "abs_path": "C:/pytorch_project/src/server.py",
       "name": "make_handler",
       "kind": "function",
-      "start_line": 21,
-      "end_line": 99,
-      "signature": "make_handler(public_dir=config.PUBLIC_DIR, predictor_fn=predict_one, best_run_finder=find_best_model_run)",
+      "start_line": 126,
+      "end_line": 232,
+      "signature": "make_handler(public_dir=config.PUBLIC_DIR, predictor_fn=predict_one, best_run_finder=find_best_model_run, update_manager=None)",
       "docstring": "Build an HTTP request handler class with injectable dependencies for tests.",
-      "snippet": "def make_handler(\n    public_dir: Path = config.PUBLIC_DIR,\n    predictor_fn: Callable[[dict], dict] = predict_one,\n    best_run_finder: Callable[[], str | None] = find_best_model_run,\n):\n    \"\"\"Build an HTTP request handler class with injectable dependencies for tests.\"\"\"\n\n    class LabHandler(SimpleHTTPRequestHandler):\n        def __init__(self, *args, **kwargs):\n            super().__init__(*args, directory=str(public_dir), **kwargs)\n\n        def end_headers(self):\n            # Disable caching so updated JSON/JS/CSS always reload immediately.\n            self.send_header(\"Cache-Control\", \"no-store, no-cache, must-revalidate, max-age=0\")\n            self.send_header(\"Pragma\", \"no-cache\")"
+      "snippet": "def make_handler(\n    public_dir: Path = config.PUBLIC_DIR,\n    predictor_fn: Callable[[dict], dict] = predict_one,\n    best_run_finder: Callable[[], str | None] = find_best_model_run,\n    update_manager: UpdateManager | None = None,\n):\n    \"\"\"Build an HTTP request handler class with injectable dependencies for tests.\"\"\"\n    upd_mgr = update_manager or _DEFAULT_UPDATE_MANAGER\n\n    class LabHandler(SimpleHTTPRequestHandler):\n        def __init__(self, *args, **kwargs):\n            super().__init__(*args, directory=str(public_dir), **kwargs)\n\n        def end_headers(self):\n            # Disable caching so updated JSON/JS/CSS always reload immediately."
     },
     "src/server.py:create_server": {
       "file": "src/server.py",
       "abs_path": "C:/pytorch_project/src/server.py",
       "name": "create_server",
       "kind": "function",
-      "start_line": 102,
-      "end_line": 105,
+      "start_line": 235,
+      "end_line": 238,
       "signature": "create_server(host='127.0.0.1', port=8000, **handler_kwargs)",
       "docstring": "Create a ThreadingHTTPServer bound to (host, port).",
       "snippet": "def create_server(host: str = \"127.0.0.1\", port: int = 8000, **handler_kwargs) -> ThreadingHTTPServer:\n    \"\"\"Create a ThreadingHTTPServer bound to (host, port).\"\"\"\n    handler_cls = make_handler(**handler_kwargs)\n    return ThreadingHTTPServer((host, port), handler_cls)"
@@ -665,8 +753,8 @@
       "abs_path": "C:/pytorch_project/src/server.py",
       "name": "main",
       "kind": "function",
-      "start_line": 108,
-      "end_line": 121,
+      "start_line": 241,
+      "end_line": 254,
       "signature": "main()",
       "docstring": "",
       "snippet": "def main() -> None:\n    parser = argparse.ArgumentParser(description=\"Serve F1 Tyre Lab dashboard and /api/predict.\")\n    parser.add_argument(\"--host\", default=\"127.0.0.1\")\n    parser.add_argument(\"--port\", type=int, default=8000)\n    args = parser.parse_args()\n\n    srv = create_server(args.host, args.port)\n    print(f\"F1 Tyre Lab serving http://{args.host}:{args.port} (Ctrl+C to stop)\")\n    try:\n        srv.serve_forever()\n    except KeyboardInterrupt:\n        print(\"\\nShutting down server.\")\n    finally:\n        srv.server_close()"
@@ -820,18 +908,18 @@
       "name": "run_tuning",
       "kind": "function",
       "start_line": 242,
-      "end_line": 466,
+      "end_line": 467,
       "signature": "run_tuning(n_trials=config.DEFAULT_TRIALS, max_epochs=config.MAX_EPOCHS)",
       "docstring": "Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.",
-      "snippet": "def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.MAX_EPOCHS) -> dict:\n    \"\"\"Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.\"\"\"\n    seed_everything(config.SEED)\n    config.OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=True)\n    input_dim = meta[\"input_dim\"]\n\n    exp_id = setup_mlflow()\n    git_commit = get_git_commit()\n    common_tags = {\n        \"model_type\": \"TyreMLP\",\n        \"dataset_version\": config.DATASET_VERSION,\n        \"git_commit\": git_commit,\n        \"seed\": str(config.SEED),\n    }"
+      "snippet": "def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.MAX_EPOCHS) -> dict:\n    \"\"\"Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.\"\"\"\n    seed_everything(config.SEED)\n    config.OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=True)\n    input_dim = meta[\"input_dim\"]\n\n    exp_id = setup_mlflow()\n    git_commit = get_git_commit()\n    dataset_version = config.get_dataset_version()\n    common_tags = {\n        \"model_type\": \"TyreMLP\",\n        \"dataset_version\": dataset_version,\n        \"git_commit\": git_commit,\n        \"seed\": str(config.SEED),"
     },
     "src/tune.py:main": {
       "file": "src/tune.py",
       "abs_path": "C:/pytorch_project/src/tune.py",
       "name": "main",
       "kind": "function",
-      "start_line": 469,
-      "end_line": 474,
+      "start_line": 470,
+      "end_line": 475,
       "signature": "main()",
       "docstring": "",
       "snippet": "def main() -> None:\n    parser = argparse.ArgumentParser(description=\"Tune F1 Tyre Degradation MLP with Optuna + MLflow.\")\n    parser.add_argument(\"--trials\", type=int, default=config.DEFAULT_TRIALS, help=\"Number of Optuna trials.\")\n    parser.add_argument(\"--max-epochs\", type=int, default=config.MAX_EPOCHS, help=\"Max epochs per trial.\")\n    args = parser.parse_args()\n    run_tuning(n_trials=args.trials, max_epochs=args.max_epochs)"
@@ -856,8 +944,8 @@
         "abs_path": "C:/pytorch_project/src/build_dataset.py",
         "name": "build_lap_table",
         "kind": "function",
-        "start_line": 138,
-        "end_line": 328,
+        "start_line": 139,
+        "end_line": 334,
         "signature": "build_lap_table(db_path=config.DB_PATH)",
         "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
         "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
@@ -880,8 +968,8 @@
         "abs_path": "C:/pytorch_project/src/build_dataset.py",
         "name": "build_lap_table",
         "kind": "function",
-        "start_line": 138,
-        "end_line": 328,
+        "start_line": 139,
+        "end_line": 334,
         "signature": "build_lap_table(db_path=config.DB_PATH)",
         "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
         "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
@@ -926,8 +1014,8 @@
         "abs_path": "C:/pytorch_project/src/build_dataset.py",
         "name": "build_lap_table",
         "kind": "function",
-        "start_line": 138,
-        "end_line": 328,
+        "start_line": 139,
+        "end_line": 334,
         "signature": "build_lap_table(db_path=config.DB_PATH)",
         "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
         "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
@@ -949,8 +1037,8 @@
         "abs_path": "C:/pytorch_project/src/build_dataset.py",
         "name": "build_lap_table",
         "kind": "function",
-        "start_line": 138,
-        "end_line": 328,
+        "start_line": 139,
+        "end_line": 334,
         "signature": "build_lap_table(db_path=config.DB_PATH)",
         "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
         "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
@@ -1339,10 +1427,10 @@
         "name": "run_tuning",
         "kind": "function",
         "start_line": 242,
-        "end_line": 466,
+        "end_line": 467,
         "signature": "run_tuning(n_trials=config.DEFAULT_TRIALS, max_epochs=config.MAX_EPOCHS)",
         "docstring": "Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.",
-        "snippet": "def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.MAX_EPOCHS) -> dict:\n    \"\"\"Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.\"\"\"\n    seed_everything(config.SEED)\n    config.OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=True)\n    input_dim = meta[\"input_dim\"]\n\n    exp_id = setup_mlflow()\n    git_commit = get_git_commit()\n    common_tags = {\n        \"model_type\": \"TyreMLP\",\n        \"dataset_version\": config.DATASET_VERSION,\n        \"git_commit\": git_commit,\n        \"seed\": str(config.SEED),\n    }"
+        "snippet": "def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.MAX_EPOCHS) -> dict:\n    \"\"\"Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.\"\"\"\n    seed_everything(config.SEED)\n    config.OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=True)\n    input_dim = meta[\"input_dim\"]\n\n    exp_id = setup_mlflow()\n    git_commit = get_git_commit()\n    dataset_version = config.get_dataset_version()\n    common_tags = {\n        \"model_type\": \"TyreMLP\",\n        \"dataset_version\": dataset_version,\n        \"git_commit\": git_commit,\n        \"seed\": str(config.SEED),"
       }
     },
     "optuna_search_space": {
@@ -1386,10 +1474,10 @@
         "name": "run_tuning",
         "kind": "function",
         "start_line": 242,
-        "end_line": 466,
+        "end_line": 467,
         "signature": "run_tuning(n_trials=config.DEFAULT_TRIALS, max_epochs=config.MAX_EPOCHS)",
         "docstring": "Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.",
-        "snippet": "def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.MAX_EPOCHS) -> dict:\n    \"\"\"Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.\"\"\"\n    seed_everything(config.SEED)\n    config.OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=True)\n    input_dim = meta[\"input_dim\"]\n\n    exp_id = setup_mlflow()\n    git_commit = get_git_commit()\n    common_tags = {\n        \"model_type\": \"TyreMLP\",\n        \"dataset_version\": config.DATASET_VERSION,\n        \"git_commit\": git_commit,\n        \"seed\": str(config.SEED),\n    }"
+        "snippet": "def run_tuning(n_trials: int = config.DEFAULT_TRIALS, max_epochs: int = config.MAX_EPOCHS) -> dict:\n    \"\"\"Execute the Optuna study, log parent + child MLflow runs, and run overfitting ablation.\"\"\"\n    seed_everything(config.SEED)\n    config.OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=True)\n    input_dim = meta[\"input_dim\"]\n\n    exp_id = setup_mlflow()\n    git_commit = get_git_commit()\n    dataset_version = config.get_dataset_version()\n    common_tags = {\n        \"model_type\": \"TyreMLP\",\n        \"dataset_version\": dataset_version,\n        \"git_commit\": git_commit,\n        \"seed\": str(config.SEED),"
       }
     },
     "param_importance": {
@@ -1504,10 +1592,10 @@
         "name": "check_test_guard",
         "kind": "function",
         "start_line": 29,
-        "end_line": 37,
-        "signature": "check_test_guard(guard_path=config.TEST_GUARD_PATH)",
-        "docstring": "Raise RuntimeError if the test set has already been evaluated.",
-        "snippet": "def check_test_guard(guard_path: Path = config.TEST_GUARD_PATH) -> None:\n    \"\"\"Raise RuntimeError if the test set has already been evaluated.\"\"\"\n    if guard_path.exists():\n        info = json.loads(guard_path.read_text(encoding=\"utf-8\"))\n        raise RuntimeError(\n            f\"Test set was already evaluated in MLflow run {info.get('run_id')} \"\n            f\"at {info.get('timestamp')}. Refusing to touch the test set a second time. \"\n            f\"Delete {guard_path} only if intentionally resetting the entire experiment.\"\n        )"
+        "end_line": 47,
+        "signature": "check_test_guard(guard_path=config.TEST_GUARD_PATH, best_run_id=None, dataset_version=None)",
+        "docstring": "Raise RuntimeError if this (best_run_id, dataset_version) has already been evaluated.\nAllows evaluating a new dataset version or new tuning run once.",
+        "snippet": "def check_test_guard(\n    guard_path: Path = config.TEST_GUARD_PATH,\n    best_run_id: str | None = None,\n    dataset_version: str | None = None,\n) -> None:\n    \"\"\"\n    Raise RuntimeError if this (best_run_id, dataset_version) has already been evaluated.\n    Allows evaluating a new dataset version or new tuning run once.\n    \"\"\"\n    if guard_path.exists():\n        info = json.loads(guard_path.read_text(encoding=\"utf-8\"))\n        same_run = best_run_id is None or info.get(\"best_run_id\") == best_run_id\n        same_ds = dataset_version is None or info.get(\"dataset_version\") == dataset_version\n        if same_run and same_ds:\n            raise RuntimeError("
       }
     },
     "test_mae": {
@@ -1528,11 +1616,11 @@
         "abs_path": "C:/pytorch_project/src/evaluate.py",
         "name": "evaluate_once",
         "kind": "function",
-        "start_line": 170,
-        "end_line": 295,
+        "start_line": 182,
+        "end_line": 308,
         "signature": "evaluate_once(best_run_id=None, guard_path=config.TEST_GUARD_PATH)",
-        "docstring": "Load the best MLflow model and evaluate it on TEST exactly once.",
-        "snippet": "def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST_GUARD_PATH) -> dict:\n    \"\"\"Load the best MLflow model and evaluate it on TEST exactly once.\"\"\"\n    check_test_guard(guard_path)\n    seed_everything(config.SEED)\n\n    run_id = best_run_id or find_best_run_id()\n    exp_id = setup_mlflow()\n\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=False)\n    baseline = compute_baseline(arrays[\"y_train\"], arrays[\"y_val\"], arrays[\"y_test\"])\n\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    test_loader = make_test_loader(arrays[\"X_test\"], arrays[\"y_test\"])\n    loss_fn = make_loss_fn()\n    eval_res = evaluate_loader(model, test_loader, loss_fn)"
+        "docstring": "Load the best MLflow model and evaluate it on TEST exactly once per (run, dataset_version).",
+        "snippet": "def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST_GUARD_PATH) -> dict:\n    \"\"\"Load the best MLflow model and evaluate it on TEST exactly once per (run, dataset_version).\"\"\"\n    seed_everything(config.SEED)\n\n    run_id = best_run_id or find_best_run_id()\n    dataset_version = config.get_dataset_version()\n    check_test_guard(guard_path, best_run_id=run_id, dataset_version=dataset_version)\n    exp_id = setup_mlflow()\n\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=False)\n    baseline = compute_baseline(arrays[\"y_train\"], arrays[\"y_val\"], arrays[\"y_test\"])\n\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    test_loader = make_test_loader(arrays[\"X_test\"], arrays[\"y_test\"])\n    loss_fn = make_loss_fn()"
       }
     },
     "test_rmse": {
@@ -1552,11 +1640,11 @@
         "abs_path": "C:/pytorch_project/src/evaluate.py",
         "name": "evaluate_once",
         "kind": "function",
-        "start_line": 170,
-        "end_line": 295,
+        "start_line": 182,
+        "end_line": 308,
         "signature": "evaluate_once(best_run_id=None, guard_path=config.TEST_GUARD_PATH)",
-        "docstring": "Load the best MLflow model and evaluate it on TEST exactly once.",
-        "snippet": "def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST_GUARD_PATH) -> dict:\n    \"\"\"Load the best MLflow model and evaluate it on TEST exactly once.\"\"\"\n    check_test_guard(guard_path)\n    seed_everything(config.SEED)\n\n    run_id = best_run_id or find_best_run_id()\n    exp_id = setup_mlflow()\n\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=False)\n    baseline = compute_baseline(arrays[\"y_train\"], arrays[\"y_val\"], arrays[\"y_test\"])\n\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    test_loader = make_test_loader(arrays[\"X_test\"], arrays[\"y_test\"])\n    loss_fn = make_loss_fn()\n    eval_res = evaluate_loader(model, test_loader, loss_fn)"
+        "docstring": "Load the best MLflow model and evaluate it on TEST exactly once per (run, dataset_version).",
+        "snippet": "def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST_GUARD_PATH) -> dict:\n    \"\"\"Load the best MLflow model and evaluate it on TEST exactly once per (run, dataset_version).\"\"\"\n    seed_everything(config.SEED)\n\n    run_id = best_run_id or find_best_run_id()\n    dataset_version = config.get_dataset_version()\n    check_test_guard(guard_path, best_run_id=run_id, dataset_version=dataset_version)\n    exp_id = setup_mlflow()\n\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=False)\n    baseline = compute_baseline(arrays[\"y_train\"], arrays[\"y_val\"], arrays[\"y_test\"])\n\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    test_loader = make_test_loader(arrays[\"X_test\"], arrays[\"y_test\"])\n    loss_fn = make_loss_fn()"
       }
     },
     "improvement_pct": {
@@ -1576,11 +1664,11 @@
         "abs_path": "C:/pytorch_project/src/evaluate.py",
         "name": "evaluate_once",
         "kind": "function",
-        "start_line": 170,
-        "end_line": 295,
+        "start_line": 182,
+        "end_line": 308,
         "signature": "evaluate_once(best_run_id=None, guard_path=config.TEST_GUARD_PATH)",
-        "docstring": "Load the best MLflow model and evaluate it on TEST exactly once.",
-        "snippet": "def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST_GUARD_PATH) -> dict:\n    \"\"\"Load the best MLflow model and evaluate it on TEST exactly once.\"\"\"\n    check_test_guard(guard_path)\n    seed_everything(config.SEED)\n\n    run_id = best_run_id or find_best_run_id()\n    exp_id = setup_mlflow()\n\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=False)\n    baseline = compute_baseline(arrays[\"y_train\"], arrays[\"y_val\"], arrays[\"y_test\"])\n\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    test_loader = make_test_loader(arrays[\"X_test\"], arrays[\"y_test\"])\n    loss_fn = make_loss_fn()\n    eval_res = evaluate_loader(model, test_loader, loss_fn)"
+        "docstring": "Load the best MLflow model and evaluate it on TEST exactly once per (run, dataset_version).",
+        "snippet": "def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST_GUARD_PATH) -> dict:\n    \"\"\"Load the best MLflow model and evaluate it on TEST exactly once per (run, dataset_version).\"\"\"\n    seed_everything(config.SEED)\n\n    run_id = best_run_id or find_best_run_id()\n    dataset_version = config.get_dataset_version()\n    check_test_guard(guard_path, best_run_id=run_id, dataset_version=dataset_version)\n    exp_id = setup_mlflow()\n\n    arrays, _preprocessor, meta = prepare_data(save_artifacts=False)\n    baseline = compute_baseline(arrays[\"y_train\"], arrays[\"y_val\"], arrays[\"y_test\"])\n\n    model = mlflow.pytorch.load_model(f\"runs:/{run_id}/model\")\n    test_loader = make_test_loader(arrays[\"X_test\"], arrays[\"y_test\"])\n    loss_fn = make_loss_fn()"
       }
     },
     "pred_vs_actual": {
@@ -1599,8 +1687,8 @@
         "abs_path": "C:/pytorch_project/src/evaluate.py",
         "name": "plot_pred_vs_actual",
         "kind": "function",
-        "start_line": 80,
-        "end_line": 107,
+        "start_line": 92,
+        "end_line": 119,
         "signature": "plot_pred_vs_actual(y_true, y_pred, save_path)",
         "docstring": "Save predicted-vs-actual scatter plot on test laps.",
         "snippet": "def plot_pred_vs_actual(y_true: np.ndarray, y_pred: np.ndarray, save_path: Path) -> Path:\n    \"\"\"Save predicted-vs-actual scatter plot on test laps.\"\"\"\n    rng = np.random.default_rng(config.SEED)\n    n = len(y_true)\n    idx = rng.choice(n, size=min(n, 4000), replace=False)\n\n    fig, ax = plt.subplots(figsize=(6.4, 5.4), facecolor=\"#171a21\")\n    ax.set_facecolor(\"#171a21\")\n    ax.scatter(y_true[idx], y_pred[idx], s=8, alpha=0.45, color=\"#56B4E9\", edgecolors=\"none\", label=\"Test laps (sample)\")\n    lo = float(np.quantile(y_true, 0.005))\n    hi = float(np.quantile(y_true, 0.995))\n    ax.plot([lo, hi], [lo, hi], color=\"#e10600\", linestyle=\"--\", linewidth=1.6, label=\"Perfect (y = x)\")\n    ax.set_xlim(lo, hi)\n    ax.set_ylim(min(lo, float(y_pred.min()) - 0.2), max(hi, float(y_pred.max()) + 0.2))\n    ax.set_title(\"Predicted vs Actual delta_s (Test Set)\", color=\"#e8eaf0\")"
@@ -1623,8 +1711,8 @@
         "abs_path": "C:/pytorch_project/src/evaluate.py",
         "name": "plot_residuals",
         "kind": "function",
-        "start_line": 110,
-        "end_line": 132,
+        "start_line": 122,
+        "end_line": 144,
         "signature": "plot_residuals(residuals, save_path)",
         "docstring": "Save residual histogram (prediction - actual) on test laps.",
         "snippet": "def plot_residuals(residuals: np.ndarray, save_path: Path) -> Path:\n    \"\"\"Save residual histogram (prediction - actual) on test laps.\"\"\"\n    lo, hi = np.quantile(residuals, [0.005, 0.995])\n    clipped = residuals[(residuals >= lo) & (residuals <= hi)]\n\n    fig, ax = plt.subplots(figsize=(6.8, 4.4), facecolor=\"#171a21\")\n    ax.set_facecolor(\"#171a21\")\n    ax.hist(clipped, bins=50, color=\"#E69F00\", edgecolor=\"#171a21\", alpha=0.9)\n    ax.axvline(0.0, color=\"#e10600\", linestyle=\"--\", linewidth=1.6, label=\"Zero error\")\n    ax.set_title(\"Residual Distribution (pred - actual, Test Set)\", color=\"#e8eaf0\")\n    ax.set_xlabel(\"Residual (s)\", color=\"#98a0b3\")\n    ax.set_ylabel(\"Lap count\", color=\"#98a0b3\")\n    ax.tick_params(colors=\"#98a0b3\")\n    for spine in ax.spines.values():\n        spine.set_color(\"#2a2f3a\")"
@@ -1647,8 +1735,8 @@
         "abs_path": "C:/pytorch_project/src/evaluate.py",
         "name": "_error_breakdowns",
         "kind": "function",
-        "start_line": 135,
-        "end_line": 167,
+        "start_line": 147,
+        "end_line": 179,
         "signature": "_error_breakdowns(test_df, y_true, y_pred)",
         "docstring": "Compute MAE and RMSE grouped by tyre compound and tyre age bucket.",
         "snippet": "def _error_breakdowns(test_df: pd.DataFrame, y_true: np.ndarray, y_pred: np.ndarray) -> tuple[list[dict], list[dict]]:\n    \"\"\"Compute MAE and RMSE grouped by tyre compound and tyre age bucket.\"\"\"\n    work = test_df[[\"compound\", \"tyre_age\"]].copy()\n    work[\"err\"] = y_pred - y_true\n    work[\"abs_err\"] = np.abs(work[\"err\"])\n    work[\"sq_err\"] = work[\"err\"] ** 2\n\n    by_compound = []\n    for comp, grp in work.groupby(\"compound\"):\n        by_compound.append({\n            \"compound\": str(comp),\n            \"n\": int(len(grp)),\n            \"mae\": round(float(grp[\"abs_err\"].mean()), 5),\n            \"rmse\": round(float(np.sqrt(grp[\"sq_err\"].mean())), 5),\n            \"mean_bias\": round(float(grp[\"err\"].mean()), 5),"
@@ -1671,8 +1759,8 @@
         "abs_path": "C:/pytorch_project/src/evaluate.py",
         "name": "_error_breakdowns",
         "kind": "function",
-        "start_line": 135,
-        "end_line": 167,
+        "start_line": 147,
+        "end_line": 179,
         "signature": "_error_breakdowns(test_df, y_true, y_pred)",
         "docstring": "Compute MAE and RMSE grouped by tyre compound and tyre age bucket.",
         "snippet": "def _error_breakdowns(test_df: pd.DataFrame, y_true: np.ndarray, y_pred: np.ndarray) -> tuple[list[dict], list[dict]]:\n    \"\"\"Compute MAE and RMSE grouped by tyre compound and tyre age bucket.\"\"\"\n    work = test_df[[\"compound\", \"tyre_age\"]].copy()\n    work[\"err\"] = y_pred - y_true\n    work[\"abs_err\"] = np.abs(work[\"err\"])\n    work[\"sq_err\"] = work[\"err\"] ** 2\n\n    by_compound = []\n    for comp, grp in work.groupby(\"compound\"):\n        by_compound.append({\n            \"compound\": str(comp),\n            \"n\": int(len(grp)),\n            \"mae\": round(float(grp[\"abs_err\"].mean()), 5),\n            \"rmse\": round(float(np.sqrt(grp[\"sq_err\"].mean())), 5),\n            \"mean_bias\": round(float(grp[\"err\"].mean()), 5),"
@@ -1764,11 +1852,11 @@
         "abs_path": "C:/pytorch_project/src/server.py",
         "name": "make_handler",
         "kind": "function",
-        "start_line": 21,
-        "end_line": 99,
-        "signature": "make_handler(public_dir=config.PUBLIC_DIR, predictor_fn=predict_one, best_run_finder=find_best_model_run)",
+        "start_line": 126,
+        "end_line": 232,
+        "signature": "make_handler(public_dir=config.PUBLIC_DIR, predictor_fn=predict_one, best_run_finder=find_best_model_run, update_manager=None)",
         "docstring": "Build an HTTP request handler class with injectable dependencies for tests.",
-        "snippet": "def make_handler(\n    public_dir: Path = config.PUBLIC_DIR,\n    predictor_fn: Callable[[dict], dict] = predict_one,\n    best_run_finder: Callable[[], str | None] = find_best_model_run,\n):\n    \"\"\"Build an HTTP request handler class with injectable dependencies for tests.\"\"\"\n\n    class LabHandler(SimpleHTTPRequestHandler):\n        def __init__(self, *args, **kwargs):\n            super().__init__(*args, directory=str(public_dir), **kwargs)\n\n        def end_headers(self):\n            # Disable caching so updated JSON/JS/CSS always reload immediately.\n            self.send_header(\"Cache-Control\", \"no-store, no-cache, must-revalidate, max-age=0\")\n            self.send_header(\"Pragma\", \"no-cache\")"
+        "snippet": "def make_handler(\n    public_dir: Path = config.PUBLIC_DIR,\n    predictor_fn: Callable[[dict], dict] = predict_one,\n    best_run_finder: Callable[[], str | None] = find_best_model_run,\n    update_manager: UpdateManager | None = None,\n):\n    \"\"\"Build an HTTP request handler class with injectable dependencies for tests.\"\"\"\n    upd_mgr = update_manager or _DEFAULT_UPDATE_MANAGER\n\n    class LabHandler(SimpleHTTPRequestHandler):\n        def __init__(self, *args, **kwargs):\n            super().__init__(*args, directory=str(public_dir), **kwargs)\n\n        def end_headers(self):\n            # Disable caching so updated JSON/JS/CSS always reload immediately."
       }
     },
     "api_predict": {
@@ -1787,11 +1875,11 @@
         "abs_path": "C:/pytorch_project/src/server.py",
         "name": "make_handler",
         "kind": "function",
-        "start_line": 21,
-        "end_line": 99,
-        "signature": "make_handler(public_dir=config.PUBLIC_DIR, predictor_fn=predict_one, best_run_finder=find_best_model_run)",
+        "start_line": 126,
+        "end_line": 232,
+        "signature": "make_handler(public_dir=config.PUBLIC_DIR, predictor_fn=predict_one, best_run_finder=find_best_model_run, update_manager=None)",
         "docstring": "Build an HTTP request handler class with injectable dependencies for tests.",
-        "snippet": "def make_handler(\n    public_dir: Path = config.PUBLIC_DIR,\n    predictor_fn: Callable[[dict], dict] = predict_one,\n    best_run_finder: Callable[[], str | None] = find_best_model_run,\n):\n    \"\"\"Build an HTTP request handler class with injectable dependencies for tests.\"\"\"\n\n    class LabHandler(SimpleHTTPRequestHandler):\n        def __init__(self, *args, **kwargs):\n            super().__init__(*args, directory=str(public_dir), **kwargs)\n\n        def end_headers(self):\n            # Disable caching so updated JSON/JS/CSS always reload immediately.\n            self.send_header(\"Cache-Control\", \"no-store, no-cache, must-revalidate, max-age=0\")\n            self.send_header(\"Pragma\", \"no-cache\")"
+        "snippet": "def make_handler(\n    public_dir: Path = config.PUBLIC_DIR,\n    predictor_fn: Callable[[dict], dict] = predict_one,\n    best_run_finder: Callable[[], str | None] = find_best_model_run,\n    update_manager: UpdateManager | None = None,\n):\n    \"\"\"Build an HTTP request handler class with injectable dependencies for tests.\"\"\"\n    upd_mgr = update_manager or _DEFAULT_UPDATE_MANAGER\n\n    class LabHandler(SimpleHTTPRequestHandler):\n        def __init__(self, *args, **kwargs):\n            super().__init__(*args, directory=str(public_dir), **kwargs)\n\n        def end_headers(self):\n            # Disable caching so updated JSON/JS/CSS always reload immediately."
       }
     },
     "cleaning_fuel": {
@@ -1812,8 +1900,8 @@
         "abs_path": "C:/pytorch_project/src/build_dataset.py",
         "name": "build_lap_table",
         "kind": "function",
-        "start_line": 138,
-        "end_line": 328,
+        "start_line": 139,
+        "end_line": 334,
         "signature": "build_lap_table(db_path=config.DB_PATH)",
         "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
         "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
@@ -1835,8 +1923,8 @@
         "abs_path": "C:/pytorch_project/src/build_dataset.py",
         "name": "build_lap_table",
         "kind": "function",
-        "start_line": 138,
-        "end_line": 328,
+        "start_line": 139,
+        "end_line": 334,
         "signature": "build_lap_table(db_path=config.DB_PATH)",
         "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
         "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
@@ -1860,8 +1948,8 @@
         "abs_path": "C:/pytorch_project/src/build_dataset.py",
         "name": "join_stints",
         "kind": "function",
-        "start_line": 97,
-        "end_line": 109,
+        "start_line": 98,
+        "end_line": 110,
         "signature": "join_stints(laps, stints)",
         "docstring": "Attach stint_number, compound, and tyre_age to each lap.",
         "snippet": "def join_stints(laps: pd.DataFrame, stints: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Attach stint_number, compound, and tyre_age to each lap.\"\"\"\n    merged = laps.merge(\n        stints[[\"session_key\", \"driver_number\", \"stint_number\", \"compound\", \"lap_start\", \"lap_end\", \"tyre_age_at_start\"]],\n        on=[\"session_key\", \"driver_number\"],\n        how=\"left\",\n    )\n    in_stint = (merged[\"lap_number\"] >= merged[\"lap_start\"]) & (merged[\"lap_number\"] <= merged[\"lap_end\"])\n    matched = merged[in_stint].copy()\n    matched[\"tyre_age\"] = matched[\"tyre_age_at_start\"] + matched[\"lap_number\"] - matched[\"lap_start\"] + 1\n    matched = matched.drop_duplicates([\"session_key\", \"driver_number\", \"lap_number\"])\n    cols = [\"session_key\", \"driver_number\", \"lap_number\", \"stint_number\", \"compound\", \"tyre_age\"]\n    return laps.merge(matched[cols], on=[\"session_key\", \"driver_number\", \"lap_number\"], how=\"left\")"
@@ -1884,8 +1972,8 @@
         "abs_path": "C:/pytorch_project/src/build_dataset.py",
         "name": "join_earlier_weather",
         "kind": "function",
-        "start_line": 112,
-        "end_line": 135,
+        "start_line": 113,
+        "end_line": 136,
         "signature": "join_earlier_weather(laps, weather)",
         "docstring": "Attach the nearest EARLIER weather sample inside the same session_key.",
         "snippet": "def join_earlier_weather(laps: pd.DataFrame, weather: pd.DataFrame) -> pd.DataFrame:\n    \"\"\"Attach the nearest EARLIER weather sample inside the same session_key.\"\"\"\n    wx = weather.dropna(subset=[\"session_key\", \"w_time\"]).copy()\n    wx[\"session_key\"] = wx[\"session_key\"].astype(int)\n    wx = wx.sort_values([\"w_time\", \"session_key\"]).reset_index(drop=True)\n    wx_cols = [\"session_key\", \"w_time\", \"track_temperature\", \"air_temperature\", \"humidity\", \"rainfall\"]\n\n    has_t = laps[\"t_start\"].notna()\n    left = laps[has_t].copy()\n    left[\"session_key\"] = left[\"session_key\"].astype(int)\n    left = left.sort_values([\"t_start\", \"session_key\"])\n    joined = pd.merge_asof(\n        left,\n        wx[wx_cols],\n        left_on=\"t_start\","
@@ -2022,8 +2110,8 @@
         "abs_path": "C:/pytorch_project/src/build_dataset.py",
         "name": "build_lap_table",
         "kind": "function",
-        "start_line": 138,
-        "end_line": 328,
+        "start_line": 139,
+        "end_line": 334,
         "signature": "build_lap_table(db_path=config.DB_PATH)",
         "docstring": "Run the full deterministic ETL cleaning pipeline and return (df, stats).",
         "snippet": "def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]:\n    \"\"\"Run the full deterministic ETL cleaning pipeline and return (df, stats).\"\"\"\n    t = _cast_tables(load_tables(db_path))\n\n    # 1. Race sessions only\n    race_sessions = t[\"sessions\"][t[\"sessions\"][\"session_name\"] == config.SESSION_TYPE].copy()\n    race_keys = set(race_sessions[\"session_key\"].astype(int).tolist())\n    laps = t[\"laps\"][t[\"laps\"][\"session_key\"].isin(race_keys)].copy()\n    laps[\"session_key\"] = laps[\"session_key\"].astype(int)\n    laps[\"driver_number\"] = laps[\"driver_number\"].astype(int)\n    laps[\"lap_number\"] = laps[\"lap_number\"].astype(int)\n\n    # Track validation accounting from DB counts table\n    counts_df = t[\"counts\"].copy()\n    counts_df[\"session_key\"] = pd.to_numeric(counts_df[\"session_key\"], errors=\"coerce\")"
@@ -2098,11 +2186,80 @@
         "docstring": "Export the best MLflow run's preprocessor parameters and Linear/ReLU weights\nto public/data/model_export.json. Dropout is ignored at inference (eval mode).",
         "snippet": "def export_model_for_browser(\n    run_id: str | None = None,\n    out_path: Path | None = None,\n) -> dict:\n    \"\"\"\n    Export the best MLflow run's preprocessor parameters and Linear/ReLU weights\n    to public/data/model_export.json. Dropout is ignored at inference (eval mode).\n    \"\"\"\n    target_run_id = run_id or find_best_model_run()\n    if target_run_id is None:\n        raise FileNotFoundError(\"No trained MLflow model found. Run `python -m src.tune` first.\")\n\n    model, preprocessor = load_bundle(target_run_id)\n    feature_order = get_feature_names(preprocessor)\n"
       }
+    },
+    "update_pipeline": {
+      "id": "update_pipeline",
+      "title": "Local-Only Update Pipeline",
+      "description": "Triggers Project 1's OpenF1 loader, copies f1.db if new races exist, rebuilds lap_table.csv, retunes 30 trials, evaluates once, exports JSONs, and runs pytest.",
+      "why": "Keeps Project 3 strictly offline from OpenF1 while allowing one-click local refreshes when new races finish.",
+      "formula": "OpenF1 -> Project 1 f1.db -> copy -> build -> tune -> evaluate -> export -> pytest -> commit",
+      "symbols": {
+        "MAX_REGRESSION": "0.05 (5% max allowed test MAE regression before keeping old public/data)"
+      },
+      "limitation": "Runs only on localhost / 127.0.0.1; never available on static hosts.",
+      "ref": "src/server.py:UpdateManager",
+      "source": {
+        "file": "src/server.py",
+        "abs_path": "C:/pytorch_project/src/server.py",
+        "name": "UpdateManager",
+        "kind": "class",
+        "start_line": 24,
+        "end_line": 120,
+        "signature": "class UpdateManager",
+        "docstring": "Thread-safe manager for local-only scripts/update_all.ps1 execution.",
+        "snippet": "class UpdateManager:\n    \"\"\"Thread-safe manager for local-only scripts/update_all.ps1 execution.\"\"\"\n\n    def __init__(self, script_path: Path | None = None, cooldown_s: int | None = None):\n        self.script_path = script_path or (config.ROOT / \"scripts\" / \"update_all.ps1\")\n        self.cooldown_s = config.UPDATE_COOLDOWN_S if cooldown_s is None else cooldown_s\n        self.lock = threading.Lock()\n        self.running = False\n        self.last_finished_at = 0.0\n        self.current_step = \"idle\"\n        self.log_tail: list[str] = []\n        self.last_summary: dict | None = None\n\n    def status(self) -> dict:\n        with self.lock:"
+      }
+    },
+    "update_button": {
+      "id": "update_button",
+      "title": "Run Update Button",
+      "description": "Sends POST /api/update to start scripts/update_all.ps1 in the background.",
+      "why": "Enforces single-run lock (409), cooldown (429), and optional UPDATE_KEY password (401).",
+      "formula": "POST /api/update -> 200 OK | 401 Unauthorized | 409 Conflict | 429 Cooldown",
+      "symbols": {
+        "UPDATE_KEY": "Optional environment variable password required when set"
+      },
+      "limitation": "Disabled on non-local hosts.",
+      "ref": "src/server.py:UpdateManager.start",
+      "source": {
+        "file": "src/server.py",
+        "abs_path": "C:/pytorch_project/src/server.py",
+        "name": "UpdateManager.start",
+        "kind": "method",
+        "start_line": 49,
+        "end_line": 62,
+        "signature": "start(self, limit=3, trials=30, force=False)",
+        "docstring": "",
+        "snippet": "    def start(self, limit: int = 3, trials: int = 30, force: bool = False) -> tuple[int, dict]:\n        with self.lock:\n            if self.running:\n                return HTTPStatus.CONFLICT, {\"error\": \"An update is already running.\"}\n            if self.last_finished_at and (time.time() - self.last_finished_at) < self.cooldown_s:\n                rem = int(self.cooldown_s - (time.time() - self.last_finished_at)) + 1\n                return HTTPStatus.TOO_MANY_REQUESTS, {\"error\": f\"Update cooldown active. Wait {rem}s.\"}\n            self.running = True\n            self.current_step = \"starting\"\n            self.log_tail = []\n\n        t = threading.Thread(target=self._run_worker, args=(limit, trials, force), daemon=True)\n        t.start()\n        return HTTPStatus.OK, {\"ok\": True, \"message\": \"Update started.\", \"status\": self.status()}"
+      }
+    },
+    "update_status": {
+      "id": "update_status",
+      "title": "Update Status & Log Tail",
+      "description": "Polls GET /api/update/status for current step, last 25 log lines, and old vs new test MAE.",
+      "why": "Gives live visibility into the multi-minute tuning and evaluation run.",
+      "formula": "GET /api/update/status -> {running, current_step, log_tail, last_summary}",
+      "symbols": {
+        "last_summary": "exit_code, old_test_mae, new_test_mae"
+      },
+      "limitation": "Polls every 3 seconds while an update is active.",
+      "ref": "src/server.py:UpdateManager.status",
+      "source": {
+        "file": "src/server.py",
+        "abs_path": "C:/pytorch_project/src/server.py",
+        "name": "UpdateManager.status",
+        "kind": "method",
+        "start_line": 37,
+        "end_line": 47,
+        "signature": "status(self)",
+        "docstring": "",
+        "snippet": "    def status(self) -> dict:\n        with self.lock:\n            rem = max(0.0, self.cooldown_s - (time.time() - self.last_finished_at)) if self.last_finished_at else 0.0\n            return {\n                \"running\": self.running,\n                \"current_step\": self.current_step,\n                \"log_tail\": list(self.log_tail[-25:]),\n                \"last_summary\": self.last_summary,\n                \"cooldown_remaining_s\": round(rem, 1),\n                \"requires_key\": bool(os.environ.get(\"UPDATE_KEY\")),\n            }"
+      }
     }
   },
   "counts": {
-    "files": 14,
-    "symbols": 76,
-    "glossary_entries": 53
+    "files": 15,
+    "symbols": 84,
+    "glossary_entries": 56
   }
 }

@@ -26,27 +26,39 @@ from src.train import evaluate_loader, make_loss_fn
 from src.tune import get_git_commit, setup_mlflow
 
 
-def check_test_guard(guard_path: Path = config.TEST_GUARD_PATH) -> None:
-    """Raise RuntimeError if the test set has already been evaluated."""
+def check_test_guard(
+    guard_path: Path = config.TEST_GUARD_PATH,
+    best_run_id: str | None = None,
+    dataset_version: str | None = None,
+) -> None:
+    """
+    Raise RuntimeError if this (best_run_id, dataset_version) has already been evaluated.
+    Allows evaluating a new dataset version or new tuning run once.
+    """
     if guard_path.exists():
         info = json.loads(guard_path.read_text(encoding="utf-8"))
-        raise RuntimeError(
-            f"Test set was already evaluated in MLflow run {info.get('run_id')} "
-            f"at {info.get('timestamp')}. Refusing to touch the test set a second time. "
-            f"Delete {guard_path} only if intentionally resetting the entire experiment."
-        )
+        same_run = best_run_id is None or info.get("best_run_id") == best_run_id
+        same_ds = dataset_version is None or info.get("dataset_version") == dataset_version
+        if same_run and same_ds:
+            raise RuntimeError(
+                f"Test set was already evaluated for run {info.get('best_run_id')} "
+                f"(dataset {info.get('dataset_version')}) in MLflow run {info.get('run_id')} "
+                f"at {info.get('timestamp')}. Refusing to touch the test set a second time."
+            )
 
 
 def write_test_guard(
     run_id: str,
     best_run_id: str,
     guard_path: Path = config.TEST_GUARD_PATH,
+    dataset_version: str | None = None,
 ) -> None:
     """Record that the single permitted test-set evaluation has occurred."""
     guard_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "run_id": run_id,
         "best_run_id": best_run_id,
+        "dataset_version": dataset_version or config.get_dataset_version(),
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
     guard_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
@@ -168,11 +180,12 @@ def _error_breakdowns(test_df: pd.DataFrame, y_true: np.ndarray, y_pred: np.ndar
 
 
 def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST_GUARD_PATH) -> dict:
-    """Load the best MLflow model and evaluate it on TEST exactly once."""
-    check_test_guard(guard_path)
+    """Load the best MLflow model and evaluate it on TEST exactly once per (run, dataset_version)."""
     seed_everything(config.SEED)
 
     run_id = best_run_id or find_best_run_id()
+    dataset_version = config.get_dataset_version()
+    check_test_guard(guard_path, best_run_id=run_id, dataset_version=dataset_version)
     exp_id = setup_mlflow()
 
     arrays, _preprocessor, meta = prepare_data(save_artifacts=False)
@@ -233,7 +246,7 @@ def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST
         mlflow.set_tags({
             "run_kind": "final_test",
             "model_type": "TyreMLP",
-            "dataset_version": config.DATASET_VERSION,
+            "dataset_version": dataset_version,
             "git_commit": get_git_commit(),
             "seed": str(config.SEED),
             "source_best_run_id": run_id,
@@ -278,8 +291,8 @@ def evaluate_once(best_run_id: str | None = None, guard_path: Path = config.TEST
         config.TEST_RESULTS_PATH.write_text(json.dumps(results, indent=2), encoding="utf-8")
         mlflow.log_artifact(str(config.TEST_RESULTS_PATH))
 
-    # Persist guard so test set can never be evaluated a second time
-    write_test_guard(test_run_id, run_id, guard_path=guard_path)
+    # Persist guard so test set can never be evaluated a second time for this run/dataset
+    write_test_guard(test_run_id, run_id, guard_path=guard_path, dataset_version=dataset_version)
 
     # Refresh AST code map
     from src.build_code_map import build_code_map

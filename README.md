@@ -97,3 +97,19 @@ C:\pytorch_project\.venv\Scripts\mlflow.exe ui --backend-store-uri sqlite:///mlf
 - **Confounded signals:** Tyre degradation is mixed with the assumed `0.03 s/lap` fuel-burn correction and natural track evolution (rubbering-in makes the circuit faster over a race).
 - **Unmodeled race events:** Traffic, DRS trains, minor off-track excursions, and virtual/safety-car laps that stay below `1.07x` of a driver's median pace remain in the training data as irreducible noise.
 - **Static weather station:** One weather sensor per circuit (~1 sample/min); 18 early laps lacked a prior sample and were median-imputed on train.
+
+## How to Update (Local-Only)
+
+Project 3 never calls OpenF1 directly. New races are pulled through Project 1's loader:
+
+```text
+OpenF1 ─▶ Project 1 loader ─▶ Project 1 f1.db ─▶ copy to data/f1.db
+  ─▶ build_dataset ─▶ tune (30) ─▶ evaluate (1x) ─▶ export + pytest ─▶ local git commit
+```
+
+```powershell
+# Run full local update (stops cleanly if no new races; backs up f1.db & public/data)
+powershell -ExecutionPolicy Bypass -File scripts\update_all.ps1
+
+# Optional flags: -Limit 5 -Trials 30 -Force
+```

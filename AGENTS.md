@@ -1,5 +1,6 @@
 - Use the .venv interpreter (Python 3.14, CPU-only torch). Seed everything with 42.
 - Read data only from data/. Never download anything from OpenF1.
+- Project 3 source code never calls OpenF1. The only allowed download is `scripts/update_all.ps1` starting Project 1's own pipeline as a separate process. Do not copy or modify any Project 1 file.
 - No data leakage: split first, fit scalers/encoders on train only.
 - Test set is used exactly once, in evaluate.py.
 - Short, readable functions with comments explaining each training step.

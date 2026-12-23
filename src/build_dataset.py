@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -293,9 +294,14 @@ def build_lap_table(db_path: Path = config.DB_PATH) -> tuple[pd.DataFrame, dict]
     compound_counts = {str(k): int(v) for k, v in final_df["compound"].value_counts().items()}
     years = sorted(int(y) for y in final_df["year"].unique().tolist())
 
+    races_count = int(final_df["session_key"].nunique())
+    rows_count = int(len(final_df))
+    today_str = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    dyn_version = f"{today_str}_{rows_count}rows_{races_count}races"
+
     stats = {
         "db_path": str(db_path.name),
-        "dataset_version": config.DATASET_VERSION,
+        "dataset_version": dyn_version,
         "db_laps_received": db_laps_received,
         "db_laps_rejected_validation": db_laps_rejected,
         "validation_rules": validation_rules,
@@ -409,13 +415,23 @@ def write_schema_md(stats: dict, path: Path) -> None:
 
 
 def main() -> None:
+    prev_races = None
+    if config.BUILD_STATS_PATH.exists():
+        try:
+            prev_races = int(json.loads(config.BUILD_STATS_PATH.read_text(encoding="utf-8")).get("races", 0))
+        except Exception:
+            prev_races = None
+
     df, stats = build_lap_table(config.DB_PATH)
     config.DATA_DIR.mkdir(parents=True, exist_ok=True)
     df.to_csv(config.LAP_TABLE_PATH, index=False)
     write_schema_md(stats, config.SCHEMA_PATH)
     config.BUILD_STATS_PATH.write_text(json.dumps(stats, indent=2), encoding="utf-8")
 
+    new_races = (stats["races"] - prev_races) if prev_races is not None else stats["races"]
     print("=== Dataset Build Complete ===")
+    print(f"Dataset version:                  {stats['dataset_version']}")
+    print(f"New races vs previous build:      {new_races}")
     print(f"DB laps received (Race sessions): {stats['db_laps_received']}")
     print(f"DB validation rejected:           {stats['db_laps_rejected_validation']}")
     print(f"Validated Race laps:              {stats['validated_race_laps']}")

@@ -7,8 +7,11 @@ plus JSON endpoints:
 from __future__ import annotations
 
 import argparse
-import functools
 import json
+import os
+import subprocess
+import threading
+import time
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -18,12 +21,116 @@ from src import config
 from src.predict import find_best_model_run, predict_one
 
 
+class UpdateManager:
+    """Thread-safe manager for local-only scripts/update_all.ps1 execution."""
+
+    def __init__(self, script_path: Path | None = None, cooldown_s: int | None = None):
+        self.script_path = script_path or (config.ROOT / "scripts" / "update_all.ps1")
+        self.cooldown_s = config.UPDATE_COOLDOWN_S if cooldown_s is None else cooldown_s
+        self.lock = threading.Lock()
+        self.running = False
+        self.last_finished_at = 0.0
+        self.current_step = "idle"
+        self.log_tail: list[str] = []
+        self.last_summary: dict | None = None
+
+    def status(self) -> dict:
+        with self.lock:
+            rem = max(0.0, self.cooldown_s - (time.time() - self.last_finished_at)) if self.last_finished_at else 0.0
+            return {
+                "running": self.running,
+                "current_step": self.current_step,
+                "log_tail": list(self.log_tail[-25:]),
+                "last_summary": self.last_summary,
+                "cooldown_remaining_s": round(rem, 1),
+                "requires_key": bool(os.environ.get("UPDATE_KEY")),
+            }
+
+    def start(self, limit: int = 3, trials: int = 30, force: bool = False) -> tuple[int, dict]:
+        with self.lock:
+            if self.running:
+                return HTTPStatus.CONFLICT, {"error": "An update is already running."}
+            if self.last_finished_at and (time.time() - self.last_finished_at) < self.cooldown_s:
+                rem = int(self.cooldown_s - (time.time() - self.last_finished_at)) + 1
+                return HTTPStatus.TOO_MANY_REQUESTS, {"error": f"Update cooldown active. Wait {rem}s."}
+            self.running = True
+            self.current_step = "starting"
+            self.log_tail = []
+
+        t = threading.Thread(target=self._run_worker, args=(limit, trials, force), daemon=True)
+        t.start()
+        return HTTPStatus.OK, {"ok": True, "message": "Update started.", "status": self.status()}
+
+    def _run_worker(self, limit: int, trials: int, force: bool) -> None:
+        old_mae = None
+        if config.TEST_RESULTS_PATH.exists():
+            try:
+                old_mae = json.loads(config.TEST_RESULTS_PATH.read_text(encoding="utf-8")).get("test_mae")
+            except Exception:
+                pass
+
+        cmd = [
+            "powershell", "-NoProfile", "-ExecutionPolicy", "Bypass",
+            "-File", str(self.script_path),
+            "-Limit", str(limit),
+            "-Trials", str(trials),
+        ]
+        if force:
+            cmd.append("-Force")
+
+        rc = 1
+        try:
+            proc = subprocess.Popen(
+                cmd,
+                cwd=str(config.ROOT),
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+            )
+            assert proc.stdout is not None
+            for line in proc.stdout:
+                txt = line.rstrip()
+                with self.lock:
+                    self.log_tail.append(txt)
+                    if len(self.log_tail) > 100:
+                        self.log_tail = self.log_tail[-100:]
+                    if txt.startswith("=== ["):
+                        self.current_step = txt.strip("= ")
+            rc = proc.wait()
+        except Exception as exc:
+            with self.lock:
+                self.log_tail.append(f"ERROR: {exc}")
+        finally:
+            new_mae = None
+            if config.TEST_RESULTS_PATH.exists():
+                try:
+                    new_mae = json.loads(config.TEST_RESULTS_PATH.read_text(encoding="utf-8")).get("test_mae")
+                except Exception:
+                    pass
+            with self.lock:
+                self.running = False
+                self.last_finished_at = time.time()
+                self.current_step = "completed" if rc == 0 else f"failed (exit {rc})"
+                self.last_summary = {
+                    "exit_code": rc,
+                    "old_test_mae": old_mae,
+                    "new_test_mae": new_mae,
+                }
+
+
+_DEFAULT_UPDATE_MANAGER = UpdateManager()
+
+
 def make_handler(
     public_dir: Path = config.PUBLIC_DIR,
     predictor_fn: Callable[[dict], dict] = predict_one,
     best_run_finder: Callable[[], str | None] = find_best_model_run,
+    update_manager: UpdateManager | None = None,
 ):
     """Build an HTTP request handler class with injectable dependencies for tests."""
+    upd_mgr = update_manager or _DEFAULT_UPDATE_MANAGER
 
     class LabHandler(SimpleHTTPRequestHandler):
         def __init__(self, *args, **kwargs):
@@ -48,7 +155,8 @@ def make_handler(
             self.wfile.write(body)
 
         def do_GET(self):
-            if self.path.split("?", 1)[0] == "/api/status":
+            path = self.path.split("?", 1)[0]
+            if path == "/api/status":
                 run_id = best_run_finder()
                 self._send_json(HTTPStatus.OK, {
                     "ok": True,
@@ -58,10 +166,35 @@ def make_handler(
                     "experiment": config.MLFLOW_EXPERIMENT,
                 })
                 return
+            if path == "/api/update/status":
+                self._send_json(HTTPStatus.OK, upd_mgr.status())
+                return
             super().do_GET()
 
         def do_POST(self):
-            if self.path.split("?", 1)[0] != "/api/predict":
+            path = self.path.split("?", 1)[0]
+            if path == "/api/update":
+                try:
+                    length = int(self.headers.get("Content-Length", "0"))
+                    raw = self.rfile.read(length) if length > 0 else b"{}"
+                    body = json.loads(raw.decode("utf-8")) if raw else {}
+                except Exception:
+                    body = {}
+                expected_key = os.environ.get("UPDATE_KEY")
+                if expected_key:
+                    given = self.headers.get("X-Update-Key") or body.get("password")
+                    if given != expected_key:
+                        self._send_json(HTTPStatus.UNAUTHORIZED, {"error": "Invalid or missing UPDATE_KEY."})
+                        return
+                code, resp = upd_mgr.start(
+                    limit=int(body.get("limit", 3)),
+                    trials=int(body.get("trials", 30)),
+                    force=bool(body.get("force", False)),
+                )
+                self._send_json(code, resp)
+                return
+
+            if path != "/api/predict":
                 self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown endpoint {self.path}"})
                 return
 
