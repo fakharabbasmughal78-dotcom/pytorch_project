@@ -55,6 +55,8 @@
     trialSortDir: "asc",
     lastPredictResult: null,
     lastPredictError: null,
+    predictForm: null,
+    predictDirty: false,
   };
 
   // ---- helpers ----------------------------------------------------------------
@@ -1396,11 +1398,54 @@
   }
 
   // ---- TAB 7: Predict ---------------------------------------------------------
-  function renderPredict(main) {
+  function initPredictFormDefaults() {
+    if (state.predictForm) return;
     const dc = state.data.degradation || {};
     const circuits = dc.circuits || [];
-    const activeCircuit = state.selectedCircuit || circuits[0] || "Bahrain";
     const def = dc.defaults || { lap_number: 25, track_temperature: 34.0, air_temperature: 24.0, humidity: 48.0 };
+    state.predictForm = {
+      tyre_age: 12,
+      lap_number: def.lap_number,
+      track_temperature: def.track_temperature,
+      air_temperature: def.air_temperature,
+      humidity: def.humidity,
+      compound: "MEDIUM",
+      circuit: state.selectedCircuit || circuits[0] || "Bahrain",
+    };
+  }
+
+  function formatInputsSummary(inp) {
+    if (!inp) return "";
+    return `tyre age ${inp.tyre_age}, lap ${inp.lap_number}, track ${inp.track_temperature}, air ${inp.air_temperature}, humidity ${inp.humidity}, ${inp.compound}, ${inp.circuit}`;
+  }
+
+  function renderPredictOutputHtml() {
+    if (state.lastPredictError) {
+      return `<div class="predict-out err"><b>Validation / Server Error:</b> ${esc(state.lastPredictError)}</div>`;
+    }
+    if (state.lastPredictResult) {
+      const r = state.lastPredictResult;
+      const staleHtml = state.predictDirty
+        ? `<div id="predict-stale-note" class="badge warn" style="margin-top:6px;">inputs changed, press Predict</div>`
+        : `<div id="predict-stale-note" hidden></div>`;
+      return `<div class="predict-out">
+           <div class="muted">Predicted delta_s (what-if, not a forecast)</div>
+           <div class="big">${fmt(r.predicted_delta_s, 4)} s</div>
+           <div class="muted" id="predict-inputs-used">${esc(formatInputsSummary(r.input))}</div>
+           <div class="muted">Run <code>${esc(r.run_id)}</code> · ${esc(r.note)}</div>
+           ${r.in_browser ? `<div style="margin-top:6px;"><span class="badge ok" data-ref="browser_predict_note" tabindex="0">computed in your browser</span></div>` : ""}
+           ${staleHtml}
+         </div>`;
+    }
+    return `<div class="predict-out muted">Submit the form above to predict <code>delta_s</code>. ${state.apiLive ? "Live server connected." : "Static mode: predictions run directly in your browser."}</div>`;
+  }
+
+  function renderPredict(main) {
+    initPredictFormDefaults();
+    const dc = state.data.degradation || {};
+    const circuits = dc.circuits || [];
+    const pf = state.predictForm;
+    const activeCircuit = pf.circuit || state.selectedCircuit || circuits[0] || "Bahrain";
     const curveRows = (dc.curves || {})[activeCircuit] || [];
     const ages = Array.from(new Set(curveRows.map((c) => c.tyre_age))).sort((a, b) => a - b);
 
@@ -1439,16 +1484,7 @@
       },
     };
 
-    const outHtml = state.lastPredictError
-      ? `<div class="predict-out err"><b>Validation / Server Error:</b> ${esc(state.lastPredictError)}</div>`
-      : state.lastPredictResult
-      ? `<div class="predict-out">
-           <div class="muted">Predicted delta_s (what-if, not a forecast)</div>
-           <div class="big">${fmt(state.lastPredictResult.predicted_delta_s, 4)} s</div>
-           <div class="muted">Run <code>${esc(state.lastPredictResult.run_id)}</code> · ${esc(state.lastPredictResult.note)}</div>
-           ${state.lastPredictResult.in_browser ? `<div style="margin-top:6px;"><span class="badge ok" data-ref="browser_predict_note" tabindex="0">computed in your browser</span></div>` : ""}
-         </div>`
-      : `<div class="predict-out muted">Submit the form above to predict <code>delta_s</code>. ${state.apiLive ? "Live server connected." : "Static mode: predictions run directly in your browser."}</div>`;
+    const outHtml = `<div id="predict-result-box">${renderPredictOutputHtml()}</div>`;
 
     main.innerHTML = `
       <div class="page-head">
@@ -1462,16 +1498,16 @@
           body: `
             <form id="predict-form">
               <div class="form-grid">
-                <div class="field"><label for="f-age" data-ref="cleaning_tyre_age" tabindex="0">Tyre age (1-70)</label><input id="f-age" name="tyre_age" type="number" value="12" data-ref="predict_input_validation"></div>
-                <div class="field"><label for="f-lap" data-ref="cleaning_fuel" tabindex="0">Lap number (1-100)</label><input id="f-lap" name="lap_number" type="number" value="${def.lap_number}" data-ref="predict_input_validation"></div>
-                <div class="field"><label for="f-track" data-ref="cleaning_weather" tabindex="0">Track temp (C)</label><input id="f-track" name="track_temperature" type="number" step="0.1" value="${def.track_temperature}" data-ref="predict_input_validation"></div>
-                <div class="field"><label for="f-air" data-ref="cleaning_weather" tabindex="0">Air temp (C)</label><input id="f-air" name="air_temperature" type="number" step="0.1" value="${def.air_temperature}" data-ref="predict_input_validation"></div>
-                <div class="field"><label for="f-hum" data-ref="cleaning_weather" tabindex="0">Humidity (%)</label><input id="f-hum" name="humidity" type="number" step="0.1" value="${def.humidity}" data-ref="predict_input_validation"></div>
+                <div class="field"><label for="f-age" data-ref="cleaning_tyre_age" tabindex="0">Tyre age (1-70)</label><input id="f-age" name="tyre_age" type="number" value="${esc(pf.tyre_age)}" data-ref="predict_input_validation"></div>
+                <div class="field"><label for="f-lap" data-ref="cleaning_fuel" tabindex="0">Lap number (1-100)</label><input id="f-lap" name="lap_number" type="number" value="${esc(pf.lap_number)}" data-ref="predict_input_validation"></div>
+                <div class="field"><label for="f-track" data-ref="cleaning_weather" tabindex="0">Track temp (C)</label><input id="f-track" name="track_temperature" type="number" step="0.1" value="${esc(pf.track_temperature)}" data-ref="predict_input_validation"></div>
+                <div class="field"><label for="f-air" data-ref="cleaning_weather" tabindex="0">Air temp (C)</label><input id="f-air" name="air_temperature" type="number" step="0.1" value="${esc(pf.air_temperature)}" data-ref="predict_input_validation"></div>
+                <div class="field"><label for="f-hum" data-ref="cleaning_weather" tabindex="0">Humidity (%)</label><input id="f-hum" name="humidity" type="number" step="0.1" value="${esc(pf.humidity)}" data-ref="predict_input_validation"></div>
                 <div class="field"><label for="f-comp" data-ref="selector_compound" tabindex="0">Compound</label>
                   <select id="f-comp" name="compound" data-ref="predict_input_validation">
-                    <option value="SOFT">SOFT</option>
-                    <option value="MEDIUM" selected>MEDIUM</option>
-                    <option value="HARD">HARD</option>
+                    <option value="SOFT" ${pf.compound === "SOFT" ? "selected" : ""}>SOFT</option>
+                    <option value="MEDIUM" ${pf.compound === "MEDIUM" ? "selected" : ""}>MEDIUM</option>
+                    <option value="HARD" ${pf.compound === "HARD" ? "selected" : ""}>HARD</option>
                   </select>
                 </div>
                 <div class="field"><label for="f-circ" data-ref="selector_circuit" tabindex="0">Circuit</label>
@@ -1490,9 +1526,37 @@
 
     registerChartCard(curveSpec);
 
+    const markDirty = () => {
+      state.predictForm = {
+        tyre_age: $("#f-age").value,
+        lap_number: $("#f-lap").value,
+        track_temperature: $("#f-track").value,
+        air_temperature: $("#f-air").value,
+        humidity: $("#f-hum").value,
+        compound: $("#f-comp").value,
+        circuit: $("#f-circ").value,
+      };
+      if (state.lastPredictResult) {
+        state.predictDirty = true;
+        const stale = $("#predict-stale-note");
+        if (stale) {
+          stale.className = "badge warn";
+          stale.style.marginTop = "6px";
+          stale.textContent = "inputs changed, press Predict";
+          stale.hidden = false;
+        }
+      }
+    };
+
+    ["#f-age", "#f-lap", "#f-track", "#f-air", "#f-hum", "#f-comp"].forEach((sel) => {
+      const el = $(sel);
+      if (el) el.addEventListener("input", markDirty);
+    });
+
     const submitPayload = async (payload) => {
       state.lastPredictError = null;
       state.lastPredictResult = null;
+      state.predictDirty = false;
       let useBrowserFallback = false;
       try {
         const res = await fetch("/api/predict", {
@@ -1518,7 +1582,9 @@
           state.lastPredictError = valErr.message;
         }
       }
-      renderPredict(main);
+      // Update only the result box so form inputs are never overwritten
+      const box = $("#predict-result-box");
+      if (box) box.innerHTML = renderPredictOutputHtml();
     };
 
     $("#predict-form").onsubmit = (e) => {
@@ -1536,6 +1602,7 @@
     };
     $("#bad-input-btn").onclick = () => submitPayload({ tyre_age: -5, lap_number: 25, track_temperature: 30, air_temperature: 22, humidity: 50, compound: "WET", circuit: activeCircuit });
     $("#f-circ").onchange = (e) => {
+      markDirty();
       state.selectedCircuit = e.target.value;
       const topCirc = $("#sel-circuit");
       if (topCirc) topCirc.value = state.selectedCircuit;
@@ -1704,17 +1771,19 @@
   }
 
   // ---- tab rendering & boot ---------------------------------------------------
+  function setActiveTab(tabId) {
+    state.tab = tabId;
+    renderTabs();
+    renderCurrentTab();
+  }
+
   function renderTabs() {
     const nav = $("#tabs");
     nav.innerHTML = TABS.map((t) =>
       `<button type="button" role="tab" aria-selected="${state.tab === t.id}" class="${state.tab === t.id ? "on" : ""}" data-tab="${t.id}">${esc(t.label)}</button>`
     ).join("");
     nav.querySelectorAll("button[data-tab]").forEach((btn) => {
-      btn.onclick = () => {
-        state.tab = btn.dataset.tab;
-        renderTabs();
-        renderCurrentTab();
-      };
+      btn.onclick = () => setActiveTab(btn.dataset.tab);
     });
   }
 
