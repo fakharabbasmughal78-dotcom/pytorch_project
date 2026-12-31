@@ -113,4 +113,3 @@ powershell -ExecutionPolicy Bypass -File scripts\update_all.ps1
 
 # Optional flags: -Limit 5 -Trials 30 -Force
 ```
-.
